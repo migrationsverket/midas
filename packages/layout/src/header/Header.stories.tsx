@@ -12,7 +12,10 @@ type Story = StoryObj<typeof Header>
 
 const { Primary: PrimaryHeaderActions, Vertical: VerticalHeaderActions } =
   composeStories(headerActionsStories)
-const { Primary: PrimaryMobileMenu } = composeStories(MobileMenuStories)
+const {
+  PlacementRight: MobileMenuPlacementRight,
+  VerticalRight: VerticalMobileMenuRight,
+} = composeStories(MobileMenuStories)
 
 export default {
   component: Header,
@@ -35,10 +38,10 @@ export const Mobile: Story = {
   globals: { viewport: { value: 'small' } },
   render: () => (
     <Header>
-      <PrimaryMobileMenu />
       <HeaderLogo />
       <HeaderTitle>System name</HeaderTitle>
       <PrimaryHeaderActions />
+      <MobileMenuPlacementRight />
     </Header>
   ),
 }
@@ -58,12 +61,23 @@ export const MobileVerticalActions: Story = {
   globals: { viewport: { value: 'smallest' } },
   render: () => (
     <Header>
-      <PrimaryMobileMenu />
       <HeaderLogo />
       <HeaderActions orientation='vertical'>
         <HeaderAction icon={<Search size={20} />}>Sök</HeaderAction>
         <HeaderAction icon={<Globe size={20} />}>Språk</HeaderAction>
       </HeaderActions>
+      <VerticalMobileMenuRight />
+    </Header>
+  ),
+}
+
+export const MobileMenuWithoutActions: Story = {
+  globals: { viewport: { value: 'small' } },
+  render: () => (
+    <Header>
+      <HeaderLogo />
+      <HeaderTitle>System name</HeaderTitle>
+      <MobileMenuPlacementRight />
     </Header>
   ),
 }
