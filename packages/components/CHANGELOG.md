@@ -1,3 +1,26 @@
+## 17.39.0 (2026-11-30)
+
+### 🚀 Features
+
+- **components:** re-export SubmenuTrigger and Keyboard ([d37fcbdb222](https://github.com/migrationsverket/midas/commit/d37fcbdb222))
+
+### 🩹 Fixes
+
+- **components:** keep React Aria's docs on the named re-exports ([43b0abdfcef](https://github.com/migrationsverket/midas/commit/43b0abdfcef))
+- **components:** name the components re-exported from React Aria ([4026b8f9708](https://github.com/migrationsverket/midas/commit/4026b8f9708))
+
+### 🏭 Refactoring
+
+- **components:** gather the React Aria pass-through components in the aria module ([85aaa4a11c6](https://github.com/migrationsverket/midas/commit/85aaa4a11c6))
+
+### 📖 Documentation changes
+
+- **components,menu,select,list-box,breadcrumbs,popover:** show runnable code in the Storybook snippets ([d2cba1ef567](https://github.com/migrationsverket/midas/commit/d2cba1ef567))
+
+### 🧪 Tests updated
+
+- update visual regression screenshots ([e0a3ac00cf3](https://github.com/migrationsverket/midas/commit/e0a3ac00cf3))
+
 ## 17.38.3 (2026-11-27)
 
 ### 🩹 Fixes
