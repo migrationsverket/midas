@@ -39,7 +39,7 @@ export const SectionedExample = () => {
     <ComboBox
       label='Välj din favoritfrukt eller grönsak'
       description='Du kan bara välja en'
-      items={[
+      defaultItems={[
         {
           name: 'Grönsaker',
           children: [
@@ -74,34 +74,52 @@ export const SectionedExample = () => {
   )
 }
 
-export const AsyncExample = () => {
-  const list = useAsyncList<{ name: string }>({
-    async load({ signal, cursor, filterText }) {
-      if (cursor) {
-        cursor = cursor.replace(/^http:\/\//i, 'https://')
-      }
+const countries = [
+  { id: 'SE', name: 'Sverige' },
+  { id: 'NO', name: 'Norge' },
+  { id: 'DK', name: 'Danmark' },
+  { id: 'FI', name: 'Finland' },
+  { id: 'IS', name: 'Island' },
+  { id: 'EE', name: 'Estland' },
+  { id: 'DE', name: 'Tyskland' },
+]
 
+export const NameAndCodeExample = () => (
+  <ComboBox
+    label='Land'
+    description='Sök på namn eller landskod'
+    defaultItems={countries}
+  >
+    {country => (
+      <ListBoxItem
+        id={country.id}
+      >{`${country.name} (${country.id})`}</ListBoxItem>
+    )}
+  </ComboBox>
+)
+
+type Product = { id: number; title: string }
+
+export const AsyncExample = () => {
+  const list = useAsyncList<Product>({
+    async load({ signal, filterText = '' }) {
       const res = await fetch(
-        cursor || `https://swapi.py4e.com/api/people/?search=${filterText}`,
+        `https://dummyjson.com/products/search?q=${encodeURIComponent(filterText)}&limit=10&select=title`,
         { signal },
       )
+      const { products } = await res.json()
 
-      const { results, next } = await res.json()
-
-      return {
-        items: results,
-        cursor: next,
-      }
+      return { items: products }
     },
   })
 
   return (
     <ComboBox
-      label='Star Wars Character Lookup'
-      placeholder='Välj eller sök karaktär'
-      description='Anropar ett externt API'
+      label='Produkt'
+      description='Sök på namn eller typ av produkt, t.ex. laptop'
       inputValue={list.filterText}
       onInputChange={list.setFilterText}
+      defaultFilter={() => true}
       allowsEmptyCollection
       listBoxProps={{
         renderEmptyState: () =>
@@ -111,9 +129,9 @@ export const AsyncExample = () => {
       }}
     >
       <Collection items={list.items}>
-        {item => <ListBoxItem id={item.name}>{item.name}</ListBoxItem>}
+        {product => <ListBoxItem id={product.id}>{product.title}</ListBoxItem>}
       </Collection>
-      {list.isLoading && <ListBoxLoadMoreItem isLoading={list.isLoading} />}
+      {list.isLoading && <ListBoxLoadMoreItem isLoading />}
     </ComboBox>
   )
 }
