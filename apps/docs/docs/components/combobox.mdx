@@ -9,6 +9,7 @@ import {
   ControlledExample,
   SectionedExample,
   AsyncExample,
+  NameAndCodeExample,
   ItemActionExample,
 } from '@site/src/components/examples/combobox/ComboboxExamples'
 import { PropTable } from '@site/src/components/PropsTable'
@@ -115,7 +116,7 @@ return (
   <ComboBox
     label='Välj din favoritfrukt eller grönsak'
     description='Du kan bara välja en'
-    items={options}
+    defaultItems={options}
   >
     {section => (
       <ListBoxSection id={section.name}>
@@ -139,66 +140,91 @@ return (
 `ListBox` renderas alltid via React Arias `Virtualizer`, vilket kräver en riktig webbläsares layoutmotor. I miljöer utan detta (t.ex. `happy-dom` eller `jsdom`, vanligt vid testning) kan sektionerade listor sluta rendera alternativ efter den första sektionens rubrik. Sätt `listBoxProps={{ virtualized: false }}` för att stänga av virtualisering, av testskäl eller andra anledningar.
 :::
 
-## Asynkron laddning
+## Namn och kod
 
-Om data finns på en server kan en laddningsindikator visas med en `ListBoxLoadMoreItem`-komponent.
+Texten i alternativet är också det som hamnar i fältet efter ett val, och det som sökningen matchar mot. Visa koden i texten, så kan användaren söka på både namn och kod.
 
-Använd `allowsEmptyCollection` hos `ComboBox` och rendera bara `ListBoxLoadMoreItem` vid laddning för att visa ett "inga-träffar"-meddelande om sökfrågan inte gav något resultat.
+```tsx
+const countries = [
+  { id: 'SE', name: 'Sverige' },
+  { id: 'NO', name: 'Norge' },
+  { id: 'DK', name: 'Danmark' },
+  { id: 'FI', name: 'Finland' },
+]
+
+return (
+  <ComboBox
+    label='Land'
+    description='Sök på namn eller landskod'
+    defaultItems={countries}
+  >
+    {country => (
+      // highlight-next-line
+      <ListBoxItem id={country.id}>{`${country.name} (${country.id})`}</ListBoxItem>
+    )}
+  </ComboBox>
+)
+```
+
+<div className='card'>
+  <NameAndCodeExample />
+</div>
+
+## Sökning på servern \{#asynkron-laddning\}
+
+När alternativen hämtas från en server sköter servern sökningen. Som standard filtrerar ComboBox ändå alternativen på söktexten, och då försvinner träffar där sökningen matchade något som inte syns i alternativet, till exempel en kod eller ett id. Stäng av filtreringen med `defaultFilter={() => true}`.
+
+I exemplet söker API:et även i produktbeskrivningen. En sökning på "laptop" ger bland annat Lenovo Yoga 920, fast namnet inte innehåller söktexten.
 
 ```tsx
 import { useAsyncList } from 'react-stately'
-import { Collection, ComboBox, ListBoxItem, ListBoxLoadMoreItem, ListBoxEmptyState } from '@midas-ds/components'
+import { Collection, ComboBox, ListBoxEmptyState, ListBoxItem, ListBoxLoadMoreItem } from '@midas-ds/components'
 
-const list = useAsyncList<{ name: string }>({
-  async load({ signal, cursor, filterText }) {
-    if (cursor) {
-      cursor = cursor.replace(/^http:\/\//i, 'https://')
-    }
+type Product = { id: number; title: string }
 
-    const res = await fetch(cursor || `https://swapi.py4e.com/api/people/?search=${filterText}`, { signal })
+const list = useAsyncList<Product>({
+  async load({ signal, filterText = '' }) {
+    const res = await fetch(
+      `https://dummyjson.com/products/search?q=${encodeURIComponent(filterText)}&limit=10&select=title`,
+      { signal },
+    )
+    const { products } = await res.json()
 
-    const { results, next } = await res.json()
-
-    return {
-      items: results,
-      cursor: next,
-    }
+    return { items: products }
   },
 })
 
 return (
   <ComboBox
-    label='Star Wars Character Lookup'
-    placeholder='Välj eller sök karaktär'
-    description='Anropar ett externt API'
+    label='Produkt'
+    description='Sök på namn eller typ av produkt, t.ex. laptop'
     inputValue={list.filterText}
     onInputChange={list.setFilterText}
     // highlight-next-line
+    defaultFilter={() => true}
     allowsEmptyCollection
     listBoxProps={{
       renderEmptyState: () =>
-        list.isLoading ? null : (
-          <ListBoxEmptyState>Inga träffar</ListBoxEmptyState>
-        )
+        list.isLoading ? null : <ListBoxEmptyState>Inga träffar</ListBoxEmptyState>,
     }}
   >
-    // highlight-start
     <Collection items={list.items}>
-      {item => {
-        return <ListBoxItem id={item.name}>{item.name}</ListBoxItem>
-      }}
+      {product => <ListBoxItem id={product.id}>{product.title}</ListBoxItem>}
     </Collection>
-    {list.isLoading && <ListBoxLoadMoreItem isLoading={list.isLoading} />}
-    // highlight-end
+    {list.isLoading && <ListBoxLoadMoreItem isLoading />}
   </ComboBox>
 )
 ```
 
-Fler exempel med bland annat infinite scroll finns i [React Arias dokumentation för ComboBox](https://react-spectrum.adobe.com/react-aria/ComboBox.html#asynchronous-loading)
-
 <div className='card'>
   <AsyncExample />
 </div>
+
+`allowsEmptyCollection` gör att "Inga träffar" visas när sökningen inte ger något resultat, och `ListBoxLoadMoreItem` visar en laddningsindikator medan svaret hämtas. Fler exempel, bland annat med infinite scroll, finns i [React Arias dokumentation för ComboBox](https://react-spectrum.adobe.com/react-aria/ComboBox.html#asynchronous-loading).
+
+:::info
+Till skillnad från i React Aria filtreras även `items` på söktexten. Från nästa major-version filtreras `items` inte längre, precis som i React Aria. Använd `defaultItems` för statiska listor som ska filtreras, så påverkas du inte av ändringen. Läs mer i [#1523](https://github.com/migrationsverket/midas/issues/1523).
+:::
 
 ## Skapa alternativ
 
