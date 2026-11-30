@@ -11,7 +11,7 @@ import styles from './NavbarExamples.module.css'
 export const BasicExample: React.FC = () => (
   <div className='card'>
     <p className={styles.desktopNotice}>
-      Navbar visas endast på skärmar smalare än 640px. Förminska
+      Navbar visas endast på skärmar smalare än 768px. Förminska
       webbläsarfönstret för att se exemplet.
     </p>
     <Navbar>

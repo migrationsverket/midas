@@ -3,7 +3,7 @@
   position: relative;
 }
 
-@media (width <= 768px) {
+@media (width < 768px) {
   .label {
     position: absolute;
     width: 1px;
