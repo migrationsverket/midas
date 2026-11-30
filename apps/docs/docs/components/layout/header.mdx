@@ -63,7 +63,7 @@ import { Bell, House } from 'lucide-react'
 
 ## Logotyp
 
-Logotypen läggs till i Header via `<HeaderLogo>`. Header hanterar responsiv storlek automatiskt och visar en kompakt variant på små skärmar (≤ 640px). Logotypen kan länka till startsidan genom att wrappas i den routing-komponent som används i applikationen.
+Logotypen läggs till i Header via `<HeaderLogo>`. Header hanterar responsiv storlek automatiskt och visar en kompakt variant på små skärmar (< 768px). Logotypen kan länka till startsidan genom att wrappas i den routing-komponent som används i applikationen.
 
 ```tsx
 // No router
@@ -168,7 +168,7 @@ function AppHeader() {
 
 ## Navigering på små skärmar/fönster
 
-Navigering på små skärmar/webbläsarfönster (≤ 640px) görs via Header och komponenten `MobileMenu`. `MobileMenu` renderar ingenting på desktop eftersom den är villkorsstyrd via `useIsMobileDevice()`. Det är därmed säkert att alltid inkludera den i trädet.
+Navigering på små skärmar/webbläsarfönster (< 768px) görs via Header och komponenten `MobileMenu`. `MobileMenu` renderar ingenting på desktop eftersom den är villkorsstyrd via `useIsMobileDevice()`. Det är därmed säkert att alltid inkludera den i trädet.
 
 ```tsx
 import {

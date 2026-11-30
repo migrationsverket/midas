@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { page } from 'vitest/browser'
 import { composeStories } from '@storybook/react-vite'
 import { Navbar } from './Navbar'
 import { Header } from '../header'
+import { Sidebar } from '../sidebar'
 import navbarStyles from './Navbar.module.css'
 import headerStyles from '../header/Header.module.css'
 import * as stories from './Navbar.stories'
@@ -65,5 +66,47 @@ describe('Navbar', () => {
     expect(Number(activeStyle.fontWeight)).toBeGreaterThan(
       Number(inactiveStyle.fontWeight),
     )
+  })
+})
+
+// The test projects only run at 1024 and 320, so the widths around the
+// 768px breakpoint are checked here, where Navbar and Sidebar must hand over
+// to each other without a gap or an overlap
+describe.each([
+  { width: 700, visible: 'Navbar' },
+  { width: 767, visible: 'Navbar' },
+  { width: 768, visible: 'Sidebar' },
+  { width: 800, visible: 'Sidebar' },
+])('given Sidebar and Navbar at $width px', ({ width, visible }) => {
+  let original: { width: number; height: number }
+
+  beforeEach(() => {
+    original = { width: window.innerWidth, height: window.innerHeight }
+  })
+
+  afterEach(async () => {
+    await page.viewport(original.width, original.height)
+  })
+
+  it(`should show only ${visible}`, async () => {
+    await page.viewport(width, 768)
+    await render(
+      <>
+        <Sidebar title='Sidebar'>Sidebar content</Sidebar>
+        <Navbar>Navbar content</Navbar>
+      </>,
+    )
+
+    // Sidebar renders nothing on mobile, while Navbar is hidden with CSS on
+    // desktop, so "not shown" covers both an absent and a hidden element
+    const isShown = (text: string) =>
+      page.getByText(text).query()?.checkVisibility() ?? false
+
+    await expect
+      .poll(() => isShown('Navbar content'))
+      .toBe(visible === 'Navbar')
+    await expect
+      .poll(() => isShown('Sidebar content'))
+      .toBe(visible === 'Sidebar')
   })
 })

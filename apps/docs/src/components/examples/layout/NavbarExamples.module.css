@@ -3,7 +3,7 @@
   color: var(--ifm-color-emphasis-700);
 }
 
-@media (width > 640px) {
+@media (width >= 768px) {
   .desktopNotice {
     display: block;
   }
