@@ -1,3 +1,10 @@
+## 0.2.76 (2026-11-30)
+
+### 🩹 Fixes
+
+- **layout:** align navbar and breakpoint to 768px ([cd1be411503](https://github.com/migrationsverket/midas/commit/cd1be411503))
+- **layout:** sync media queries to windowSizes.md ([611a15d9bce](https://github.com/migrationsverket/midas/commit/611a15d9bce))
+
 ## 0.2.75 (2026-11-27)
 
 ### 🧱 Updated Dependencies
