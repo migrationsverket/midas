@@ -25,12 +25,9 @@ export interface ComboBoxProps<T extends object> extends Omit<
   label?: string
   description?: string
   errorMessage?: string | ((validation: ValidationResult) => string)
-  /** The options in the list. They are filtered by the search text, use
-   * `defaultFilter={() => true}` if they are already filtered elsewhere, for
-   * example on a server.
-   *
-   * In the next major version, `items` will no longer be filtered, as in React
-   * Aria. Use `defaultItems` for a static list that should be filtered */
+  /** The options in the list, when the consumer controls them, for example
+   * after filtering on a server. They are not filtered by the search text. Use
+   * `defaultItems` for a static list that should be filtered */
   items?: Iterable<T>
   children: ReactNode | ((item: T) => ReactNode)
   placeholder?: string
@@ -72,6 +69,7 @@ export function ComboBox<T extends object>({
   return (
     <AriaComboBox
       className={clsx(styles.combobox, className)}
+      items={items}
       {...props}
       data-readonly={props.isReadOnly || undefined}
     >
@@ -113,7 +111,6 @@ export function ComboBox<T extends object>({
       )}
       <ListBoxPopover offset={4}>
         <ListBox
-          items={items}
           renderEmptyState={() => (
             <ListBoxEmptyState>
               {strings.format('noResultsFound')}

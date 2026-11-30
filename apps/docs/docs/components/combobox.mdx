@@ -232,10 +232,6 @@ return (
 
 `allowsEmptyCollection` gör att "Inga träffar" visas när sökningen inte ger något resultat, och `ListBoxLoadMoreItem` visar en laddningsindikator medan svaret hämtas. Fler exempel, bland annat med infinite scroll, finns i [React Arias dokumentation för ComboBox](https://react-spectrum.adobe.com/react-aria/ComboBox.html#asynchronous-loading).
 
-:::info
-Till skillnad från i React Aria filtreras även `items` på söktexten. Från nästa major-version filtreras `items` inte längre, precis som i React Aria. Använd `defaultItems` för statiska listor som ska filtreras, så påverkas du inte av ändringen. Läs mer i [#1523](https://github.com/migrationsverket/midas/issues/1523).
-:::
-
 ## Skapa alternativ
 
 Använd `onAction` på `<ListBoxItem>` för att utföra valfria handlingar när användaren klickar eller trycker enter. Detta exempel visar hur användaren kan skapa ett nytt alternativ för angivet `inputValue`.
