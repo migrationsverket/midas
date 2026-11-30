@@ -259,9 +259,9 @@ const searchMunicipalities = (query: string) =>
     ),
   )
 
-/** The server has already filtered the items, so the ComboBox's own
- * filtering is turned off with `defaultFilter`. Search for "128" to find
- * items whose label doesn't contain the search text */
+/** The server has already filtered the items, and `items` are never
+ * filtered by the ComboBox. Search for "128" to find items whose label
+ * doesn't contain the search text */
 export const ServerSideFiltering: Story<(typeof municipalities)[0]> = {
   tags: ['!snapshot'],
   args: {
@@ -278,11 +278,9 @@ export const ServerSideFiltering: Story<(typeof municipalities)[0]> = {
         {...args}
         inputValue={inputValue}
         onInputChange={setInputValue}
-        defaultFilter={() => true}
+        items={searchMunicipalities(inputValue)}
       >
-        <Collection items={searchMunicipalities(inputValue)}>
-          {municipality => <ListBoxItem>{municipality.name}</ListBoxItem>}
-        </Collection>
+        {municipality => <ListBoxItem>{municipality.name}</ListBoxItem>}
       </ComboBox>
     )
   },
