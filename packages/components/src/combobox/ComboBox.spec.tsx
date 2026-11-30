@@ -8,8 +8,14 @@ import { ComboBox } from './ComboBox'
 import { ListBoxItem } from '../list-box'
 import { I18nProvider } from '../aria'
 
-const { Primary, Required, Sectioned, NotVirtualized, WithHelpPopover } =
-  composeStories(stories)
+const {
+  Primary,
+  Required,
+  Sectioned,
+  NotVirtualized,
+  WithHelpPopover,
+  ServerSideFiltering,
+} = composeStories(stories)
 
 describe('given a primary ComboBox', async () => {
   it('it should preserve its classNames when being passed new ones', async () => {
@@ -124,6 +130,70 @@ describe('given an async ComboBox with allowsEmptyCollection', async () => {
     await userEvent.keyboard('[ArrowDown]')
 
     await expect.element(page.getByText('No results found')).toBeInTheDocument()
+  })
+})
+
+describe('given a ComboBox with a static list', async () => {
+  it('should filter the options by the search text', async () => {
+    const { getByRole } = await render(<Primary />)
+
+    await userEvent.click(getByRole('combobox'))
+    await userEvent.keyboard('apel')
+
+    await expect.element(getByRole('option', { name: 'Apelsin' })).toBeVisible()
+    expect(getByRole('option').elements()).toHaveLength(1)
+  })
+})
+
+describe('given a ComboBox with static items passed via items', async () => {
+  it('should still filter them by the search text until the next major version', async () => {
+    const { getByRole } = await render(
+      <ComboBox
+        label='Frukt'
+        items={[
+          { id: 'apple', name: 'Apple' },
+          { id: 'lemon', name: 'Lemon' },
+        ]}
+      >
+        {item => <ListBoxItem>{item.name}</ListBoxItem>}
+      </ComboBox>,
+    )
+
+    await userEvent.click(getByRole('combobox'))
+    await userEvent.keyboard('lem')
+
+    await expect.element(getByRole('option', { name: 'Lemon' })).toBeVisible()
+    expect(getByRole('option').elements()).toHaveLength(1)
+  })
+})
+
+describe('given a Sectioned ComboBox with defaultItems', async () => {
+  it('should filter the options within the sections', async () => {
+    const { getByRole } = await render(<NotVirtualized />)
+
+    await userEvent.click(getByRole('combobox'))
+    await userEvent.keyboard('apel')
+
+    await expect.element(getByRole('option', { name: 'Apelsin' })).toBeVisible()
+    expect(getByRole('option').elements()).toHaveLength(1)
+  })
+})
+
+describe('given a ComboBox filtered on the server', async () => {
+  it('should show every item the server returned, even when the label does not contain the search text', async () => {
+    const { getByRole } = await render(<ServerSideFiltering />)
+
+    await userEvent.click(getByRole('combobox'))
+    await userEvent.keyboard('128')
+
+    await expect
+      .element(getByRole('option', { name: 'Helsingborg' }))
+      .toBeVisible()
+    expect(
+      getByRole('option')
+        .elements()
+        .map(option => option.textContent),
+    ).toEqual(['Malmö', 'Lund', 'Helsingborg'])
   })
 })
 

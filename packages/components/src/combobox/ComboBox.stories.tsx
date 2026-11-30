@@ -51,7 +51,7 @@ export const Primary: Story = {
   render: args => (
     <ComboBox
       data-testid='test'
-      items={options}
+      defaultItems={options}
       {...args}
     >
       {item => <ListBoxItem>{item.name}</ListBoxItem>}
@@ -131,7 +131,7 @@ export const Sectioned: Story<Section> = {
     label: 'Välj en frukt',
     description: 'Description',
     className: 'test',
-    items: optionsWithSections,
+    defaultItems: optionsWithSections,
   },
   render: args => (
     <ComboBox {...args}>
@@ -231,6 +231,7 @@ export const AsynchronousLoadingWithEmptyMessage: Story = {
         {...args}
         inputValue={list.filterText}
         onInputChange={list.setFilterText}
+        defaultFilter={() => true}
       >
         <Collection items={list.items}>
           {item => (
@@ -238,6 +239,50 @@ export const AsynchronousLoadingWithEmptyMessage: Story = {
           )}
         </Collection>
         {list.isLoading && <ListBoxLoadMoreItem isLoading={list.isLoading} />}
+      </ComboBox>
+    )
+  },
+}
+
+const municipalities = [
+  { id: '1280', name: 'Malmö' },
+  { id: '1281', name: 'Lund' },
+  { id: '1283', name: 'Helsingborg' },
+  { id: '1480', name: 'Göteborg' },
+]
+
+/** Matches on both name and id, like a real search API might */
+const searchMunicipalities = (query: string) =>
+  municipalities.filter(municipality =>
+    [municipality.id, municipality.name].some(field =>
+      field.toLowerCase().includes(query.toLowerCase()),
+    ),
+  )
+
+/** The server has already filtered the items, so the ComboBox's own
+ * filtering is turned off with `defaultFilter`. Search for "128" to find
+ * items whose label doesn't contain the search text */
+export const ServerSideFiltering: Story<(typeof municipalities)[0]> = {
+  tags: ['!snapshot'],
+  args: {
+    label: 'Kommun',
+    description: 'Sök på namn eller kommunkod',
+    placeholder: undefined,
+    errorMessage: undefined,
+  },
+  render: args => {
+    const [inputValue, setInputValue] = React.useState('')
+
+    return (
+      <ComboBox
+        {...args}
+        inputValue={inputValue}
+        onInputChange={setInputValue}
+        defaultFilter={() => true}
+      >
+        <Collection items={searchMunicipalities(inputValue)}>
+          {municipality => <ListBoxItem>{municipality.name}</ListBoxItem>}
+        </Collection>
       </ComboBox>
     )
   },
@@ -273,6 +318,7 @@ export const InfiniteScroll: Story = {
         {...args}
         inputValue={list.filterText}
         onInputChange={list.setFilterText}
+        defaultFilter={() => true}
       >
         <Collection items={list.items}>
           {item => (
