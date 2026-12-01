@@ -62,6 +62,18 @@ describe('given a CopyButton', () => {
     await expect.element(getByRole('tooltip')).toHaveTextContent('Kopierat')
   })
 
+  it('keeps the tooltip out of the description, so "Kopierat" is read only once', async () => {
+    const { getByRole } = await render(<Primary />)
+
+    await userEvent.hover(getByRole('button'))
+    await expect.element(getByRole('tooltip')).toBeVisible()
+    await expect.element(getByRole('button')).toHaveAccessibleDescription('')
+
+    await userEvent.click(getByRole('button'))
+    await expect.element(getByRole('tooltip')).toHaveTextContent('Kopierat')
+    await expect.element(getByRole('button')).toHaveAccessibleDescription('')
+  })
+
   it('also says it in the button when it has text', async () => {
     const { getByRole } = await render(<WithText />)
 

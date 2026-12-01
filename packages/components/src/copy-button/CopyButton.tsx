@@ -107,7 +107,12 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
           >
             {button}
             <Tooltip>
-              {status === 'idle' ? name : strings.format(status)}
+              {/* Only for sighted users. The button's name and the status
+                  region already say this, so as a description it would be
+                  read twice */}
+              <span aria-hidden>
+                {status === 'idle' ? name : strings.format(status)}
+              </span>
             </Tooltip>
           </TooltipTrigger>
         ) : (
