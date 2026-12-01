@@ -26,6 +26,12 @@
   justify-content: center;
 }
 
+/* A field that fills its container would sit at the left edge. This file
+ * isn't in a layer, so it wins over the docs' own layered CSS */
+.center:global(.playground-shrink) > * {
+  width: auto;
+}
+
 .controls {
   border-top: 1px solid var(--midas-border-color-subtle);
   display: flex;
