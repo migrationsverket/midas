@@ -25,3 +25,40 @@ describe('given a Breadcrumbs component', async () => {
       .toHaveAttribute('data-current', 'true')
   })
 })
+
+const colorOf = (cssColor: string) => {
+  const probe = document.createElement('span')
+  probe.style.color = cssColor
+  document.body.append(probe)
+  const color = getComputedStyle(probe).color
+  probe.remove()
+  return color
+}
+
+describe('given the current breadcrumb', async () => {
+  it('should be shown as regular primary text, since the current page is still useful information', async () => {
+    const { getByRole } = await render(<Primary />)
+
+    const current = getByRole('listitem').last().getByRole('link')
+    await expect.element(current).toHaveAttribute('aria-current', 'page')
+
+    const style = getComputedStyle(current.element())
+    expect(style.color).toBe(colorOf('var(--midas-text-primary)'))
+    expect(style.textDecorationLine).toBe('none')
+    expect(style.fontWeight).toBe('400')
+    expect(style.cursor).toBe('default')
+  })
+})
+
+describe('given the separators between breadcrumbs', async () => {
+  it('should use the secondary text color and small spacing', async () => {
+    const { container } = await render(<Primary />)
+
+    const separator = container.querySelector(
+      `.${styles.separator}`,
+    ) as HTMLElement
+    const style = getComputedStyle(separator)
+    expect(style.color).toBe(colorOf('var(--midas-text-secondary)'))
+    expect(style.paddingInline).toBe('8px')
+  })
+})

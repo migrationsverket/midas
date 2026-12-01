@@ -12,12 +12,21 @@
     align-items: center;
   }
 
-  li[data-current='true'] a {
+  /* The current page can't be followed, but its name is still useful, so it
+   * reads as plain text instead of a disabled link. React Aria renders it as
+   * a span, not an a, since it's disabled */
+  li[data-current='true'] [aria-current='page'] {
     cursor: default;
+    color: var(--midas-text-primary);
+    text-decoration: none;
+
+    @media (forced-colors: active) {
+      color: CanvasText;
+    }
   }
 }
 
 .separator {
-  color: var(--midas-text-disabled);
-  padding: 0 var(--midas-space-30);
+  color: var(--midas-text-secondary);
+  padding: 0 var(--midas-space-small);
 }
