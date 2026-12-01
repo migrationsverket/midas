@@ -1,3 +1,24 @@
+## 0.2.78 (2026-12-01)
+
+### 🚀 Features
+
+- **layout,header:** keep vertical HeaderAction labels on small screens ([117595b02a2](https://github.com/migrationsverket/midas/commit/117595b02a2))
+- **layout,header:** add vertical orientation to HeaderActions ([2f8117e785b](https://github.com/migrationsverket/midas/commit/2f8117e785b))
+
+### 🩹 Fixes
+
+- **layout,header:** use regular font weight for header action labels ([76394d599c9](https://github.com/migrationsverket/midas/commit/76394d599c9))
+- **layout,header:** give vertical header actions room above and below ([952dfd59044](https://github.com/migrationsverket/midas/commit/952dfd59044))
+- **layout,header:** make icon-only HeaderAction 40 by 40 on every screen size ([47a50654ddb](https://github.com/migrationsverket/midas/commit/47a50654ddb))
+
+### 🏭 Refactoring
+
+- **layout,header:** tighten HeaderAction prop types ([bdbd72e1a1e](https://github.com/migrationsverket/midas/commit/bdbd72e1a1e))
+
+### 📖 Documentation changes
+
+- **layout,header:** generate the Header API tables from JSDoc ([9fc2aa3a378](https://github.com/migrationsverket/midas/commit/9fc2aa3a378))
+
 ## 0.2.77 (2026-11-30)
 
 ### 🧱 Updated Dependencies
