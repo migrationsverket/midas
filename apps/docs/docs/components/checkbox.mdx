@@ -31,13 +31,12 @@ import { Checkbox } from '@midas-ds/components'
 <Playground
   component={Checkbox}
   api={CheckboxApi}
+  previewClassName='playground-shrink'
   initialProps={{ children: 'Jag godkänner villkoren' }}
   controls={{
     children: {},
-    description: {},
     isIndeterminate: {},
     isDisabled: {},
-    isRequired: {},
     isInvalid: {},
     errorMessage: { showWhen: 'isInvalid' },
     errorPosition: { showWhen: 'isInvalid' },
