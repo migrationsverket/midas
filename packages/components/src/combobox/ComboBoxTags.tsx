@@ -24,6 +24,10 @@ export const ComboBoxTags = ({
 
   const state = useContext(ComboBoxStateContext)
 
+  // React Aria passes a set because a tag list can have a selection of its
+  // own, and then Delete removes every selected tag. This one sets no
+  // selectionMode (so it's 'none'), so the set is always the one tag being
+  // removed, and one tag goes at a time
   const handleRemove = (keys: Set<Key>) => {
     const isLastTag = state?.selectedItems.length === 1
 
