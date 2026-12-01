@@ -78,7 +78,6 @@ export const MobileVerticalActionsRight: Story = {
   render: () => (
     <Header>
       <HeaderLogo />
-      <HeaderTitle>System name</HeaderTitle>
       <VerticalHeaderActions />
       <VerticalMobileMenuRight />
     </Header>
