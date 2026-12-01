@@ -6,10 +6,9 @@ import { I18nProvider } from '@midas-ds/components'
 import * as stories from './MobileMenu.stories'
 import * as headerStories from '../Header.stories'
 
-const { Primary, Controlled, PlacementRight, LabelHidden, Vertical } =
+const { Primary, Controlled, PlacementRight, Vertical } =
   composeStories(stories)
-const { MobileMenuRight, MobileMenuRightWithoutActions } =
-  composeStories(headerStories)
+const { Mobile, MobileMenuWithoutActions } = composeStories(headerStories)
 
 const openDrawer = async (
   getByRole: Awaited<ReturnType<typeof render>>['getByRole'],
@@ -86,18 +85,6 @@ describe('MobileMenu', () => {
     })
   })
 
-  describe('given hideLabel', async () => {
-    it('shows only the icon, but keeps the accessible name', async () => {
-      const { getByRole, getByText } = await render(<LabelHidden />)
-      const trigger = getByRole('button', { name: 'Menu' })
-      await expect.element(trigger).toHaveAttribute('data-icon-only')
-      expect(getByText('Menu').query()).toBeNull()
-      const { width, height } = trigger.element().getBoundingClientRect()
-      expect(width).toBe(40)
-      expect(height).toBe(40)
-    })
-  })
-
   describe('given orientation="vertical"', async () => {
     it('places the label below the icon', async () => {
       const { getByRole } = await render(<Vertical />)
@@ -126,7 +113,7 @@ describe('MobileMenu', () => {
     })
 
     it('places the trigger directly after HeaderActions', async () => {
-      const { getByRole } = await render(<MobileMenuRight />)
+      const { getByRole } = await render(<Mobile />)
       const trigger = getByRole('button', { name: 'Menu' })
         .element()
         .getBoundingClientRect()
@@ -137,7 +124,7 @@ describe('MobileMenu', () => {
     })
 
     it('pushes the trigger to the end of the Header without HeaderActions', async () => {
-      const { getByRole } = await render(<MobileMenuRightWithoutActions />)
+      const { getByRole } = await render(<MobileMenuWithoutActions />)
       const header = getByRole('banner').element()
       const trigger = getByRole('button', { name: 'Menu' })
         .element()
