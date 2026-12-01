@@ -39,6 +39,8 @@ export type ControlsConfig<P> = { [K in PropName<P>]?: ControlConfig<P, K> }
 
 interface BaseControl {
   name: string
+  /** What the control is called. Children is called Text, since non-developers read the controls too */
+  label: string
   /** Named values, by the name printed in the code */
   named?: Record<string, unknown>
   import?: string
@@ -84,7 +86,12 @@ export const getControl = (
   prop: ApiProp | undefined,
   { options, import: importFrom, showWhen }: ControlConfig = {},
 ): Control | null => {
-  const base = { name, import: importFrom, showWhen }
+  const base = {
+    name,
+    label: name === 'children' ? 'Text' : name,
+    import: importFrom,
+    showWhen,
+  }
   const defaultValue: string | undefined = prop?.defaultValue?.value
 
   if (options && !Array.isArray(options)) {
@@ -151,7 +158,12 @@ export const getControls = (
     assertProp(name)
   }
 
-  return Object.entries(config).map(([name, controlConfig = {}]) => {
+  // Size comes first on every page, so it's always in the same place
+  const entries = Object.entries(config).sort(
+    ([a], [b]) => Number(b === 'size') - Number(a === 'size'),
+  )
+
+  return entries.map(([name, controlConfig = {}]) => {
     assertProp(name)
     const { showWhen } = controlConfig
     if (typeof showWhen === 'string') assertProp(showWhen)
@@ -166,6 +178,21 @@ export const getControls = (
     return control
   })
 }
+
+/**
+ * The choices of an enum control. `undefined` leaves the prop out, which is a
+ * choice of its own when the prop has no default and isn't required
+ */
+export const enumChoices = (control: EnumControl): (string | undefined)[] =>
+  control.defaultValue === undefined && !control.required
+    ? [undefined, ...control.options]
+    : control.options
+
+/** Up to this many choices are shown as radio buttons, which are easier to scan than a select */
+const RADIO_LIMIT = 3
+
+export const usesRadios = (control: EnumControl) =>
+  enumChoices(control).length <= RADIO_LIMIT
 
 const LINK_PROPS = [
   'href',

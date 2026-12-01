@@ -7,7 +7,14 @@ import {
   type ReactNode,
 } from 'react'
 import * as components from '@midas-ds/components'
-import { Checkbox, ListBoxItem, Select, TextField } from '@midas-ds/components'
+import {
+  Checkbox,
+  ListBoxItem,
+  Radio,
+  RadioGroup,
+  Select,
+  TextField,
+} from '@midas-ds/components'
 import type { ApiDoc } from '@midas-ds/docgen'
 import CodeBlock from '@theme/CodeBlock'
 import {
@@ -15,6 +22,7 @@ import {
   CodeScope,
   CodeSlot,
   elementToCode,
+  enumChoices,
   getControls,
   getPlaygroundProps,
   importsToCode,
@@ -24,6 +32,7 @@ import {
   type ImportsConfig,
   type PropName,
   registerModule,
+  usesRadios,
 } from './playgroundUtils'
 import styles from './Playground.module.css'
 
@@ -88,26 +97,48 @@ const ControlRow = ({
           isSelected={Boolean(value)}
           onChange={onChange}
         >
-          {control.name}
+          {control.label}
         </Checkbox>
       )
     case 'enum': {
-      // Without a default, leaving the prop out is a choice of its own
-      const canUnset = control.defaultValue === undefined && !control.required
-      return (
+      const choices = enumChoices(control).map(choice => choice ?? UNSET)
+      const selected = (value as string) ?? (choices.includes(UNSET) ? UNSET : null)
+      const select = (key: unknown) => onChange(key === UNSET ? undefined : key)
+      const choiceLabel = (choice: string) =>
+        choice === UNSET ? 'Standard' : choice
+
+      return usesRadios(control) ? (
+        <RadioGroup
+          className={styles.radios}
+          isDisabled={isDisabled}
+          label={control.label}
+          orientation='horizontal'
+          value={selected}
+          onChange={select}
+        >
+          {choices.map(choice => (
+            <Radio
+              key={choice}
+              value={choice}
+            >
+              {choiceLabel(choice)}
+            </Radio>
+          ))}
+        </RadioGroup>
+      ) : (
         <Select
           isDisabled={isDisabled}
-          label={control.name}
+          label={control.label}
           size='medium'
-          value={(value as string) ?? (canUnset ? UNSET : null)}
-          onChange={key => onChange(key === UNSET ? undefined : key)}
+          value={selected}
+          onChange={select}
         >
-          {[...(canUnset ? [UNSET] : []), ...control.options].map(option => (
+          {choices.map(choice => (
             <ListBoxItem
-              key={option}
-              id={option}
+              key={choice}
+              id={choice}
             >
-              {option === UNSET ? 'Standard' : option}
+              {choiceLabel(choice)}
             </ListBoxItem>
           ))}
         </Select>
@@ -122,14 +153,14 @@ const ControlRow = ({
             onChange(isSelected ? control.option : undefined)
           }
         >
-          {control.name}
+          {control.label}
         </Checkbox>
       )
     case 'text':
       return (
         <TextField
           isDisabled={isDisabled}
-          label={control.name}
+          label={control.label}
           size='medium'
           value={(value as string) ?? ''}
           // An empty field leaves the prop out, in the preview and the code
