@@ -8,12 +8,15 @@ import {
   CodeSlot,
   codeExpression,
   elementToCode,
+  enumChoices,
   getControl,
   getControls,
   getPlaygroundProps,
   importsToCode,
   registerModule,
+  usesRadios,
   type Control,
+  type EnumControl,
 } from './playgroundUtils'
 
 const prop = (type: ApiProp['type'], rest: Partial<ApiProp> = {}): ApiProp => ({
@@ -159,6 +162,17 @@ describe('getControl', () => {
         prop({ name: 'enum', raw: 'ReactNode', value: [{ value: 'bigint' }] }),
       ),
     ).toMatchObject({ kind: 'text' })
+  })
+
+  it('should label children as Text, since non-developers read the controls too', () => {
+    expect(getControl('children', prop({ name: 'ReactNode' }))).toMatchObject({
+      name: 'children',
+      label: 'Text',
+    })
+  })
+
+  it('should label other controls by their prop name', () => {
+    expect(getControl('size', prop(sizeType))).toMatchObject({ label: 'size' })
   })
 
   it('should not make controls for functions', () => {
@@ -482,8 +496,20 @@ describe('importsToCode', () => {
 describe('getControls', () => {
   const api = {
     displayName: 'Button',
-    props: { variant: prop(sizeType), isDisabled: prop(booleanType) },
+    props: {
+      variant: prop(sizeType),
+      isDisabled: prop(booleanType),
+      size: prop(sizeType),
+    },
   } as unknown as ApiDoc
+
+  it('should put size first, whatever order it is configured in', () => {
+    expect(
+      getControls(api, { isDisabled: {}, size: {}, variant: {} }).map(
+        c => c.name,
+      ),
+    ).toEqual(['size', 'isDisabled', 'variant'])
+  })
 
   it('should build the controls in the order they are configured', () => {
     expect(
@@ -570,5 +596,31 @@ describe('getControls', () => {
     expect(() => getControls(api, {}, { lable: 'Spara' })).toThrow(
       'Playground: Button has no prop "lable"',
     )
+  })
+})
+
+describe('enumChoices and usesRadios', () => {
+  const control = (rest: Partial<EnumControl>): EnumControl => ({
+    name: 'variant',
+    label: 'variant',
+    kind: 'enum',
+    options: ['a', 'b'],
+    ...rest,
+  })
+
+  it('should offer leaving the prop out when it has no default and is not required', () => {
+    expect(enumChoices(control({}))).toEqual([undefined, 'a', 'b'])
+  })
+
+  it('should only offer the options when there is a default or the prop is required', () => {
+    expect(enumChoices(control({ defaultValue: 'a' }))).toEqual(['a', 'b'])
+    expect(enumChoices(control({ required: true }))).toEqual(['a', 'b'])
+  })
+
+  it('should use radio buttons for up to three choices, since they are easier to scan', () => {
+    expect(usesRadios(control({ defaultValue: 'a' }))).toBe(true)
+    expect(usesRadios(control({}))).toBe(true)
+    expect(usesRadios(control({ options: ['a', 'b', 'c', 'd'] }))).toBe(false)
+    expect(usesRadios(control({ options: ['a', 'b', 'c'] }))).toBe(false)
   })
 })

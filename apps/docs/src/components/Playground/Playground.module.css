@@ -30,9 +30,16 @@
   border-top: 1px solid var(--midas-border-color-subtle);
   display: flex;
   flex-direction: column;
-  gap: var(--midas-space-small);
+  gap: var(--midas-space-medium);
   grid-area: controls;
   padding: var(--midas-space-medium);
+}
+
+/* Three choices don't fit side by side in the narrow column. Specific
+ * enough to beat the gap of a horizontal RadioGroup */
+.controls .radios div[role='group'] {
+  flex-wrap: wrap;
+  row-gap: var(--midas-space-xsmall);
 }
 
 .code {
