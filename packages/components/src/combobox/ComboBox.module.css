@@ -14,6 +14,15 @@
   border-radius: 0;
   background-color: var(--midas-field-base, var(--midas-field-01-base));
 
+  /* The field's height includes its borders, so it's the same with the 1px
+   * bottom border and the 2px invalid border. The input and the button
+   * stretch to fill it */
+  min-height: var(--midas-size-control);
+
+  &.medium {
+    min-height: var(--midas-size-control-md);
+  }
+
   @media (forced-colors: active) {
     border: 1px solid;
   }
@@ -68,11 +77,19 @@
   max-height: calc(var(--midas-size-control) * 3);
   overflow-y: auto;
   padding-inline-start: var(--midas-space-medium);
-  padding-block: 8px 7px;
+
+  /* Room around the tags in multi-select mode. In single-select mode the
+   * input fills the field's height instead */
+  &.multi {
+    padding-block: 8px 7px;
+  }
 
   &.medium {
     max-height: calc(var(--midas-size-control-md) * 3);
-    padding-block: 4px 3px;
+
+    &.multi {
+      padding-block: 4px 3px;
+    }
   }
 
   &.disabled {
@@ -94,11 +111,11 @@
   font-size: var(--midas-typography-font-size-30);
   color: var(--midas-text-primary);
   background-color: transparent;
-  height: var(--midas-size-control);
+  align-self: stretch;
   padding: 0;
 
   &.multi {
-    height: unset;
+    align-self: auto;
     min-width: 8ch;
     flex: 1 0 8ch;
     width: 0;
@@ -133,16 +150,11 @@
   align-self: stretch;
   flex-shrink: 0;
   border: none;
-  padding: var(--midas-space-70);
+  padding: 0 var(--midas-space-70);
   color: var(--midas-icon-primary);
   background-color: transparent;
   transition: transform var(--midas-transition-duration-normal)
     var(--midas-transition-timing-ease-in-out);
-
-  &.medium {
-    height: var(--midas-size-control-md);
-    padding: var(--midas-space-50) var(--midas-space-70);
-  }
 
   &[aria-expanded='true'] {
     transform: rotate(180deg);

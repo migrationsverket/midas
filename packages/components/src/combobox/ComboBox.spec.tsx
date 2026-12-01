@@ -10,6 +10,8 @@ import { I18nProvider } from '../aria'
 
 const {
   Primary,
+  Invalid,
+  MediumSizeInvalid,
   Required,
   Sectioned,
   NotVirtualized,
@@ -84,6 +86,26 @@ describe('given a primary ComboBox', async () => {
 
     expect(window?.getSelection()?.toString()).toBe('Apple')
   })
+})
+
+describe('given a single-select ComboBox', async () => {
+  for (const [name, Story] of [
+    ['primary', Primary],
+    ['invalid', Invalid],
+    ['medium invalid', MediumSizeInvalid],
+  ] as const) {
+    it(`should keep the field at the control height, without the multi-select input styles, when ${name}`, async () => {
+      const { getByRole } = await render(<Story />)
+
+      const input = getByRole('combobox').element()
+      const field = getByRole('group').element()
+      const controlHeight = parseFloat(getComputedStyle(field).minHeight)
+
+      expect(input.className).not.toMatch(/multi/)
+      expect(controlHeight).toBeGreaterThan(0)
+      expect(field.getBoundingClientRect().height).toBe(controlHeight)
+    })
+  }
 })
 
 describe('given a Required ComboBox', async () => {

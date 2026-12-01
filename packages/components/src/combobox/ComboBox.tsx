@@ -85,7 +85,7 @@ export function ComboBox<T extends object, M extends SelectionMode = 'single'>({
         <FieldError data-testid='fieldError'>{errorMessage}</FieldError>
       )}
       <Group
-        className={styles.wrap}
+        className={clsx(styles.wrap, { [styles.medium]: size === 'medium' })}
         isReadOnly={props.isReadOnly}
         onPointerUp={handleFieldPointerUp}
       >
@@ -93,6 +93,7 @@ export function ComboBox<T extends object, M extends SelectionMode = 'single'>({
           className={clsx(styles.fieldContent, {
             [styles.medium]: size === 'medium',
             [styles.disabled]: props.isDisabled,
+            [styles.multi]: props.selectionMode === 'multiple',
           })}
         >
           <ComboBoxTags
@@ -104,7 +105,7 @@ export function ComboBox<T extends object, M extends SelectionMode = 'single'>({
           <ComboBoxInput
             className={clsx(styles.inputField, {
               [styles.medium]: size === 'medium',
-              [styles.multi]: props.selectionMode !== 'single',
+              [styles.multi]: props.selectionMode === 'multiple',
             })}
             data-readonly={props.isReadOnly || undefined}
             ref={inputRef}
