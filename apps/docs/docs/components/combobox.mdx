@@ -30,7 +30,7 @@ En ComboBox är en sökbar version av Select. Combobox är lämplig att använda
 <Playground
   component={ComboBox}
   api={ComboBoxApi}
-  initialProps={{ label: 'Välj din favoritfrukt' }}
+  initialProps={{ label: 'Land' }}
   controls={{
     label: {},
     description: {},
@@ -41,11 +41,11 @@ En ComboBox är en sökbar version av Select. Combobox är lämplig att använda
     errorPosition: { showWhen: 'isInvalid' },
   }}
 >
-  <ListBoxItem id='Lime'>Lime</ListBoxItem>
-  <ListBoxItem id='Äpple'>Äpple</ListBoxItem>
-  <ListBoxItem id='Banan'>Banan</ListBoxItem>
-  <ListBoxItem id='Kiwi'>Kiwi</ListBoxItem>
-  <ListBoxItem id='Apelsin'>Apelsin</ListBoxItem>
+  <ListBoxItem id='SE'>Sverige</ListBoxItem>
+  <ListBoxItem id='NO'>Norge</ListBoxItem>
+  <ListBoxItem id='DK'>Danmark</ListBoxItem>
+  <ListBoxItem id='FI'>Finland</ListBoxItem>
+  <ListBoxItem id='IS'>Island</ListBoxItem>
 </Playground>
 
 ## Kontrollerat val
@@ -56,20 +56,21 @@ Använd `value` och `onChange` för att styra det valda värdet i ComboBox.
 import React from 'react'
 import { Key } from '@midas-ds/components'
 
-const [selectedFruit, setSelectedFruit] = React.useState<Key | null>(null)
+const [selectedCountry, setSelectedCountry] = React.useState<Key | null>(null)
 
 return (
   <ComboBox
-    label='Välj din favoritfrukt eller grönsak'
-    description='Du kan bara välja en'
-    value={selectedFruit}
-    onChange={setSelectedFruit}
+    label='Medborgarskap'
+    description='Välj det land du är medborgare i'
+    value={selectedCountry}
+    onChange={setSelectedCountry}
   >
-    <ListBoxItem id='Lime'>Lime</ListBoxItem>
-    <ListBoxItem id='Äpple'>Äpple</ListBoxItem>
-    <ListBoxItem id='Banan'>Banan</ListBoxItem>
-    <ListBoxItem id='Kiwi'>Kiwi</ListBoxItem>
-    <ListBoxItem id='Apelsin'>Apelsin</ListBoxItem>
+    <ListBoxItem id='SE'>Sverige</ListBoxItem>
+    <ListBoxItem id='NO'>Norge</ListBoxItem>
+    <ListBoxItem id='DK'>Danmark</ListBoxItem>
+    <ListBoxItem id='FI'>Finland</ListBoxItem>
+    <ListBoxItem id='IS'>Island</ListBoxItem>
+    {/* … */}
   </ComboBox>
 )
 ```
@@ -91,31 +92,39 @@ import { Collection, ListBoxHeader, ListBoxItem, ListBoxSection } from '@midas-d
 
 const options = [
   {
-    name: 'Grönsaker',
+    name: 'Europa',
     children: [
-      { name: 'Morot', id: 2 },
-      { name: 'Broccoli', id: 3 },
-      { name: 'Spenat', id: 4 },
-      { name: 'Potatis', id: 5 },
-      { name: 'Tomat', id: 6 },
+      { name: 'Frankrike', id: 'FR' },
+      { name: 'Polen', id: 'PL' },
+      { name: 'Sverige', id: 'SE' },
+      { name: 'Tyskland', id: 'DE' },
+      { name: 'Ukraina', id: 'UA' },
     ],
   },
   {
-    name: 'Frukter',
+    name: 'Asien',
     children: [
-      { name: 'Äpple', id: 11 },
-      { name: 'Banan', id: 12 },
-      { name: 'Kiwi', id: 13 },
-      { name: 'Fläder', id: 14 },
-      { name: 'Nektarin', id: 15 },
+      { name: 'Indien', id: 'IN' },
+      { name: 'Japan', id: 'JP' },
+      { name: 'Kina', id: 'CN' },
+      { name: 'Vietnam', id: 'VN' },
+    ],
+  },
+  {
+    name: 'Afrika',
+    children: [
+      { name: 'Egypten', id: 'EG' },
+      { name: 'Kenya', id: 'KE' },
+      { name: 'Marocko', id: 'MA' },
+      { name: 'Nigeria', id: 'NG' },
     ],
   },
 ]
 
 return (
   <ComboBox
-    label='Välj din favoritfrukt eller grönsak'
-    description='Du kan bara välja en'
+    label='Land'
+    description='Länderna är grupperade efter världsdel'
     defaultItems={options}
   >
     {section => (
@@ -150,6 +159,7 @@ const countries = [
   { id: 'NO', name: 'Norge' },
   { id: 'DK', name: 'Danmark' },
   { id: 'FI', name: 'Finland' },
+  // …
 ]
 
 return (
@@ -233,11 +243,11 @@ Använd `onAction` på `<ListBoxItem>` för att utföra valfria handlingar när 
 ```tsx
 const ItemActionExample = () => {
   const [items, setItems] = useState([
-    'Lime',
-    'Äpple',
-    'Banan',
-    'Kiwi',
-    'Apelsin',
+    'Ekonomi',
+    'HR',
+    'IT',
+    'Juridik',
+    'Kommunikation',
   ])
   const [inputValue, setInputValue] = useState('')
   const selectedItem = items.includes(inputValue) ? inputValue : null
@@ -250,8 +260,8 @@ const ItemActionExample = () => {
 
   return (
     <ComboBox
-      label='Välj din favoritfrukt eller grönsak'
-      description='Skapa en ny om den ej finns i listan'
+      label='Kategori'
+      description='Skapa en ny om den inte finns i listan'
       allowsEmptyCollection
       inputValue={inputValue}
       onInputChange={setInputValue}

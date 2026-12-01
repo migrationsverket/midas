@@ -10,26 +10,30 @@ import {
 } from '@midas-ds/components'
 import React, { useState } from 'react'
 import { useAsyncList } from 'react-stately'
+import { countries } from './countries'
 
 export const ControlledExample = () => {
-  const [selectedFruit, setSelectedFruit] = React.useState<Key | null>(null)
+  const [selectedCountry, setSelectedCountry] = React.useState<Key | null>(null)
 
   return (
     <>
       <ComboBox
-        label='Välj din favoritfrukt'
-        description='Du kan bara välja en'
-        value={selectedFruit}
-        onChange={setSelectedFruit}
+        label='Medborgarskap'
+        description='Välj det land du är medborgare i'
+        value={selectedCountry}
+        onChange={setSelectedCountry}
       >
-        <ListBoxItem id='Lime'>Lime</ListBoxItem>
-        <ListBoxItem id='Äpple'>Äpple</ListBoxItem>
-        <ListBoxItem id='Banan'>Banan</ListBoxItem>
-        <ListBoxItem id='Kiwi'>Kiwi</ListBoxItem>
-        <ListBoxItem id='Apelsin'>Apelsin</ListBoxItem>
+        {countries.map(country => (
+          <ListBoxItem
+            key={country.id}
+            id={country.id}
+          >
+            {country.name}
+          </ListBoxItem>
+        ))}
       </ComboBox>
 
-      <pre style={{ marginTop: '1rem' }}>Vald frukt: {selectedFruit}</pre>
+      <pre style={{ marginTop: '1rem' }}>Valt land: {selectedCountry}</pre>
     </>
   )
 }
@@ -37,27 +41,35 @@ export const ControlledExample = () => {
 export const SectionedExample = () => {
   return (
     <ComboBox
-      label='Välj din favoritfrukt eller grönsak'
-      description='Du kan bara välja en'
+      label='Land'
+      description='Länderna är grupperade efter världsdel'
       defaultItems={[
         {
-          name: 'Grönsaker',
+          name: 'Europa',
           children: [
-            { name: 'Morot', id: 2 },
-            { name: 'Broccoli', id: 3 },
-            { name: 'Spenat', id: 4 },
-            { name: 'Potatis', id: 5 },
-            { name: 'Tomat', id: 6 },
+            { name: 'Frankrike', id: 'FR' },
+            { name: 'Polen', id: 'PL' },
+            { name: 'Sverige', id: 'SE' },
+            { name: 'Tyskland', id: 'DE' },
+            { name: 'Ukraina', id: 'UA' },
           ],
         },
         {
-          name: 'Frukter',
+          name: 'Asien',
           children: [
-            { name: 'Äpple', id: 11 },
-            { name: 'Banan', id: 12 },
-            { name: 'Kiwi', id: 13 },
-            { name: 'Fläder', id: 14 },
-            { name: 'Nektarin', id: 15 },
+            { name: 'Indien', id: 'IN' },
+            { name: 'Japan', id: 'JP' },
+            { name: 'Kina', id: 'CN' },
+            { name: 'Vietnam', id: 'VN' },
+          ],
+        },
+        {
+          name: 'Afrika',
+          children: [
+            { name: 'Egypten', id: 'EG' },
+            { name: 'Kenya', id: 'KE' },
+            { name: 'Marocko', id: 'MA' },
+            { name: 'Nigeria', id: 'NG' },
           ],
         },
       ]}
@@ -73,16 +85,6 @@ export const SectionedExample = () => {
     </ComboBox>
   )
 }
-
-const countries = [
-  { id: 'SE', name: 'Sverige' },
-  { id: 'NO', name: 'Norge' },
-  { id: 'DK', name: 'Danmark' },
-  { id: 'FI', name: 'Finland' },
-  { id: 'IS', name: 'Island' },
-  { id: 'EE', name: 'Estland' },
-  { id: 'DE', name: 'Tyskland' },
-]
 
 export const NameAndCodeExample = () => (
   <ComboBox
@@ -138,11 +140,11 @@ export const AsyncExample = () => {
 
 export const ItemActionExample = () => {
   const [items, setItems] = useState([
-    'Lime',
-    'Äpple',
-    'Banan',
-    'Kiwi',
-    'Apelsin',
+    'Ekonomi',
+    'HR',
+    'IT',
+    'Juridik',
+    'Kommunikation',
   ])
   const [inputValue, setInputValue] = useState('')
   const selectedItem = items.includes(inputValue) ? inputValue : null
@@ -155,8 +157,8 @@ export const ItemActionExample = () => {
 
   return (
     <ComboBox
-      label='Välj din favoritfrukt eller grönsak'
-      description='Skapa en ny om den ej finns i listan'
+      label='Kategori'
+      description='Skapa en ny om den inte finns i listan'
       allowsEmptyCollection
       inputValue={inputValue}
       onInputChange={setInputValue}
