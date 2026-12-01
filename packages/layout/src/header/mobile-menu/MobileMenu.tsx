@@ -7,7 +7,6 @@ import {
   Dialog,
   DialogTriggerProps,
   Modal,
-  ToolbarProps,
 } from 'react-aria-components'
 import {
   clsx,
@@ -54,7 +53,7 @@ export interface MobileMenuProps
    *
    * @default 'horizontal'
    */
-  orientation?: ToolbarProps['orientation']
+  orientation?: 'horizontal' | 'vertical'
 }
 
 export const MobileMenu = ({
@@ -65,7 +64,7 @@ export const MobileMenu = ({
   onOpenChange,
   placement = 'left',
   label,
-  orientation,
+  orientation = 'horizontal',
   title,
   ...rest
 }: MobileMenuProps) => {
