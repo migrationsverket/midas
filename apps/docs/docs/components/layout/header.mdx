@@ -110,15 +110,15 @@ I Header läggs globala handlingar, alltså handlingar som användaren ska kunna
 
 <HeaderActionsExample />
 
-## Varianter
+### Varianter
 
 HeaderActions finns i två varianter: horisontell med ikonen till vänster om etiketten, och vertikal med etiketten under ikonen.
 
-### Horisontell
+#### Horisontell
 
 Standardvarianten för globala handlingar. På små skärmar (< 768px) döljs etiketterna så att bara ikonerna visas.
 
-### Vertikal
+#### Vertikal
 
 Variant för tjänster som ingår i den externa kundresan och ska likna migrationsverket.se. Med `orientation='vertical'` hamnar etiketten under ikonen. Den vertikala varianten visar alltid etiketterna, även på små skärmar. Det är upp till applikationen att begränsa antalet handlingar eller vid behov utelämna `HeaderTitle` så att alla globala handlingar får plats på skärmen.
 
@@ -132,7 +132,7 @@ Variant för tjänster som ingår i den externa kundresan och ska likna migratio
 
 <VerticalHeaderActionsExample />
 
-## Overflow
+### Overflow
 
 HeaderActions hanterar inte overflow automatiskt. Om applikationen har många globala handlingar behöver dessa läggas i en overflow-meny på små skärmar. Det görs via en mediaquery. Prova att ändra bredden på fönstret nedan för att se beteendet:
 
