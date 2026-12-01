@@ -6,6 +6,7 @@ import { useAsyncList } from 'react-stately'
 import { Collection } from '../aria'
 import { ComboBox } from './ComboBox'
 import type { SelectionMode } from '../common/types'
+import { childrenSource } from '../utils/childrenSource'
 import {
   ListBoxHeader,
   ListBoxItem,
@@ -22,18 +23,34 @@ type Story<
   M extends SelectionMode = 'single',
 > = StoryObj<typeof ComboBox<T, M>>
 
+const sectionsSource = childrenSource(
+  'ComboBox',
+  `{section => (
+  <ListBoxSection id={section.name}>
+    <ListBoxHeader>{section.name}</ListBoxHeader>
+    <Collection items={section.children}>
+      {item => <ListBoxItem id={item.id}>{item.name}</ListBoxItem>}
+    </Collection>
+  </ListBoxSection>
+)}`,
+)
+
 export default {
   component: ComboBox,
   title: 'Components/ComboBox',
   tags: ['autodocs'],
+  parameters: childrenSource(
+    'ComboBox',
+    '{item => <ListBoxItem>{item.name}</ListBoxItem>}',
+  ),
   args: {
     children: item => <ListBoxItem>{item.name}</ListBoxItem>,
     className: 'test',
-    description: 'Description ',
+    description: 'Description',
     errorMessage: 'Fel!',
     errorPosition: 'top',
     items: options,
-    label: 'Välj en frukt ',
+    label: 'Välj en frukt',
     placeholder: 'Välj eller sök frukt',
     size: 'large',
   },
@@ -88,6 +105,7 @@ export const ReadOnly: Story = {
 
 // The generic type is infered from the items prop in real life
 export const Sectioned: Story<Section> = {
+  parameters: sectionsSource,
   args: {
     className: 'test',
     items: optionsWithSections,
@@ -134,6 +152,7 @@ export const MultipleAllSelected: Story<Item, 'multiple'> = {
 }
 
 export const MultipleWithSections: Story<Section, 'multiple'> = {
+  parameters: sectionsSource,
   args: {
     selectionMode: 'multiple',
     items: optionsWithSections,
@@ -143,6 +162,7 @@ export const MultipleWithSections: Story<Section, 'multiple'> = {
 
 export const NotVirtualized: Story<Section> = {
   tags: ['!autodocs', '!snapshot'],
+  parameters: sectionsSource,
   args: {
     ...Sectioned.args,
     listBoxProps: { virtualized: false },
