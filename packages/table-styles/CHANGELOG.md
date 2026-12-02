@@ -1,3 +1,9 @@
+## 2.2.27 (2026-12-02)
+
+### 🩹 Fixes
+
+- **table-styles:** make pagination CSS order-proof ([3b1f54d6410](https://github.com/migrationsverket/midas/commit/3b1f54d6410))
+
 ## 2.2.26 (2026-12-02)
 
 ### 🧱 Updated Dependencies
