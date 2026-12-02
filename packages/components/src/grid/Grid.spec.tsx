@@ -25,3 +25,16 @@ describe('given a Grid without margins', async () => {
       .toHaveClass(styles.container, styles.removeMargins)
   })
 })
+
+describe('given a Grid with its own padding and border', async () => {
+  it('should stay within its parent', async () => {
+    const { container } = await render(
+      <div style={{ width: '300px' }}>
+        <Primary style={{ border: '1px solid', padding: '1rem' }} />
+      </div>,
+    )
+    const grid = container.querySelector(`.${styles.container}`) as HTMLElement
+
+    expect(grid.getBoundingClientRect().width).toBe(300)
+  })
+})
