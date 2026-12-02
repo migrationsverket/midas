@@ -8,16 +8,32 @@
  * default. This layer is above theirs and below Midas', so whatever Midas
  * sets, in the `midas` layer or unlayered, still applies.
  *
- * `revert` also undoes presentation attributes, so it skips SVG icons and
- * elements sized with attributes, like `<img width>`.
- * 
- * Also let Infimas styled <pre> slip through. 
+ * `revert` also undoes presentation attributes, so it skips SVG icons,
+ * elements sized with attributes, like `<img width>`, and `contenteditable`
+ * elements, like the segments of a DateField. In Safari the attribute is
+ * what makes them editable, and iOS doesn't focus them on tap without it.
+ *
+ * Also let Infimas styled <pre> slip through.
  */
 @layer examples {
-  .card *:not(svg, svg *, [width], [height], [hidden], pre),
+  /* :where, since the build splits :not() into one per selector, which adds up */
+  .card
+    :where(
+      :not(svg, svg *, [width], [height], [hidden], [contenteditable], pre)
+    ),
   .card *::before,
   .card *::after {
     all: revert;
+  }
+
+  /*
+   * React Aria sets this in a layer of its own, which the revert above
+   * undoes. Safari needs it for presses, see usePress.
+   */
+  .card [data-react-aria-pressable] {
+    /* The value React Aria sets, caniuse only flags Safari's partial support */
+    /* stylelint-disable-next-line plugin/no-unsupported-browser-features */
+    touch-action: pan-x pan-y pinch-zoom;
   }
 
   /* What the site sets on icons, which their attributes don't */
