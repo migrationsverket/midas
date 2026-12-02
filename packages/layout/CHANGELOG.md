@@ -1,3 +1,9 @@
+## 0.2.79 (2026-12-02)
+
+### 🩹 Fixes
+
+- **layout:** silence Focusable warning on disabled NavigationLink ([#1511](https://github.com/migrationsverket/midas/pull/1511))
+
 ## 0.2.78 (2026-12-01)
 
 ### 🚀 Features
