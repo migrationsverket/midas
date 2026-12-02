@@ -1,0 +1,197 @@
+---
+slug: 17.39.0
+title: Release 17.39.0
+authors: midas
+tags: [release-notes, v17]
+date: 2026-12-02
+---
+
+Sedan 17.32.0 har `EmptyState` och `FilePicker` tillkommit, `FileList` kan visa en knapp för förhandsgranskning, `Menu` har fått `MenuHeader` och `HeaderActions` i layout kan visas vertikalt.
+
+| Paket                  | Version   |
+| ---------------------- | --------- |
+| `@midas-ds/components` | `17.39.0` |
+| `@midas-ds/layout`     | `0.2.79`  |
+| `@midas-ds/theme`      | `3.17.9`  |
+
+{/* truncate */}
+
+## 🆕 Ny komponent: EmptyState
+
+`EmptyState` används när det inte finns något att visa, till exempel när en sökning inte gav några träffar eller när en lista är tom. Den består av en ikon eller bild, en rubrik, en text och handlingar, och med `align` väljer du om innehållet ska centreras eller ligga till vänster.
+
+```tsx
+import {
+  Button,
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateHeading,
+  EmptyStateText,
+  EmptyStateVisual,
+} from '@midas-ds/components'
+import { Inbox } from 'lucide-react'
+
+<EmptyState>
+  <EmptyStateVisual>
+    <Inbox />
+  </EmptyStateVisual>
+  <EmptyStateHeading>Du har inga ärenden</EmptyStateHeading>
+  <EmptyStateText>När du skickar in en ansökan visas den här.</EmptyStateText>
+  <EmptyStateActions>
+    <Button>Gör en ansökan</Button>
+  </EmptyStateActions>
+</EmptyState>
+```
+
+Se [dokumentationen](/components/empty-state).
+
+## 🆕 Ny komponent: FilePicker
+
+Med `FilePicker` får en filuppladdning etikett, beskrivning och felmeddelande, precis som andra formulärfält. Lägger du en `FileTrigger` i den kopplas texterna till knappen automatiskt, så att skärmläsare läser upp dem utan att du behöver sätta `aria-describedby`. Komponenten håller inte reda på vilka filer som valts, och kontroll av filtyp och storlek liksom själva uppladdningen hanterar applikationen.
+
+```tsx
+<FilePicker
+  label='Bifoga ditt pass'
+  description='PDF eller JPG, högst 10 MB'
+>
+  <FileTrigger onSelect={handleSelect}>
+    <Button icon={Upload}>Välj fil</Button>
+  </FileTrigger>
+</FilePicker>
+```
+
+På sidan [Filuppladdning](/components/file-upload) finns ett komplett exempel med dra och släpp, kontroll av filtyp och storlek och uppladdningsstatus.
+
+## 🚀 Nya funktioner
+
+### FileList: förhandsgranskning
+
+Sätter du `onPreview` på `FileListItem` får raden en knapp för att förhandsgranska filen. Knappen har en ögonikon, ligger före knappen för att ta bort filen och läses upp som "Förhandsgranska" följt av filnamnet. Den visas hela tiden utom medan filen laddas upp, alltså även om uppladdningen har misslyckats. Själva förhandsgranskningen står applikationen för, `FileList` öppnar inte filen.
+
+```tsx
+<FileListItem
+  fileName='pass.jpg'
+  status='success'
+  onPreview={() => openPreview(file)}
+  onDelete={() => remove(file)}
+/>
+```
+
+### Menu: rubriker för sektioner
+
+Med `MenuHeader` sätter du en rubrik på en `MenuSection`.
+
+```tsx
+<MenuSection>
+  <MenuHeader>Dokument</MenuHeader>
+  <MenuItem>Öppna</MenuItem>
+  <MenuItem>Ladda ner</MenuItem>
+</MenuSection>
+```
+
+### Header: vertikala HeaderActions
+
+`HeaderActions` har fått `orientation`. Med `orientation='vertical'` hamnar etiketten under ikonen, och etiketterna visas även på små skärmar. Varianten är tänkt för tjänster i den externa kundresan som ska likna migrationsverket.se. Applikationen behöver själv begränsa antalet handlingar så att de får plats.
+
+```tsx
+<HeaderActions orientation='vertical'>
+  <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
+  <HeaderAction icon={<User size={20} />}>Min profil</HeaderAction>
+</HeaderActions>
+```
+
+### React Aria-primitiver från Midas
+
+Flera komponenter i React Aria, till exempel `Focusable` och `I18nProvider`, bygger på kontext och fungerar inte om de importeras från en annan version av `react-aria-components` än den Midas använder. Inget fel visas, det händer helt enkelt ingenting. Därför exporteras de nu från `@midas-ds/components`: `Focusable`, `Pressable`, `I18nProvider`, `useLocale`, `Form`, `Collection`, `Virtualizer`, `TableLayout`, `ButtonContext`, `SubmenuTrigger` och `Keyboard`, plus typerna `Key`, `Selection`, `SortDescriptor`, `DateValue` och `DropEvent`. Importera dem från Midas i stället för direkt från React Aria.
+
+### FileTrigger: sekundär knapp som standard
+
+En `Button` i `FileTrigger` är nu `secondary` om inget annat anges. Sätter du `variant` på knappen gäller den som vanligt.
+
+### Card: `horizontal` är tillbaka 🧟
+
+Vi var lite för snabba med att fasa ut `horizontal` på `Card`. Ni behövde den, så nu är den inte längre markerad som deprecated och varningen i dokumentationen är borttagen.
+
+### Text och Heading tar emot `ref`
+
+`Text` och `Heading` tar nu emot en `ref`, som hamnar på det renderade elementet.
+
+## 🩹 Fixar
+
+### @midas-ds/components
+
+- **Button**: En `onPress` från React Arias `ButtonContext` anropas nu en gång, inte två. Ikonen behåller dessutom sin storlek när etiketten bryts på flera rader.
+- **Tabs**: Flikarna efter den valda flyttar sig inte längre när du byter flik.
+- **Accordion**: Rubrikknappen får nu fokusring även via webbläsarens `:focus-visible`, inte enbart via React Aria.
+- **Modal**: Sidan scrollar inte längre till toppen när du klickar i modalen, och i WebKit hamnar fokuserade fält inte längre bakom den sticky headern eller footern.
+- **Toast**: Fungerar nu även i webbläsare som inte kör view transitions.
+- **Grid**: Padding och ram på en `GridItem` räknas nu in i kolumnbredden.
+- **TextField**: Ett medium-fält bredvid ett large-fält står nu i linje med det i nederkant.
+- **Checkbox, Radio**: Alternativen i en `CheckboxGroup` eller `RadioGroup` sträcks nu ut på bredden, som i designen.
+- **DateField, DatePicker**: Datumdelarna trycker inte längre ut knapparna i smala fält, i stället går de att scrolla i sidled.
+- **DateField, TimeField**: Fyller nu hela bredden och har padding på båda sidor, som övriga fält.
+- **TextArea**: Storleken går nu bara att ändra i höjdled.
+- **FileList**: När en rad tas bort hamnar fokus på nästa rad, inte på den första.
+- **Table**: Sorteringsikonen står nu kvar intill kolumnrubriken.
+- **Storybook**: Kodexemplen går nu att köra. Komponenter som Midas exporterar vidare från React Aria visas med sina namn, och barnkomponenterna kommer med i exemplen.
+
+### @midas-ds/layout
+
+- **Brytpunkter**: Navbar och några media queries i layout bröt vid 640px. Nu bryter de vid 768px, som resten av Midas.
+- **HeaderLogo**: Visar nu bara en logga, oavsett i vilken ordning CSS:en laddas.
+- **HeaderAction**: Etiketterna har nu normal teckenvikt. Knappar med enbart ikon är 40 × 40 px på alla skärmstorlekar.
+- **NavigationLink**: En disabled `NavigationLink` varnar inte längre i konsolen.
+
+### @midas-ds/theme
+
+- **Färger**: `icon.important` och `support.border.important` använder nu nya `orange.110`, eftersom `orange.100` inte nådde kontrastkravet 3:1 mot hover-bakgrunden. `orange.100` finns kvar.
+
+Se alla förändringar i detalj på changelog:
+
+- [components@v17.32.1](https://github.com/migrationsverket/midas/releases/tag/components%40v17.32.1)
+- [components@v17.32.2](https://github.com/migrationsverket/midas/releases/tag/components%40v17.32.2)
+- [components@v17.32.3](https://github.com/migrationsverket/midas/releases/tag/components%40v17.32.3)
+- [components@v17.33.0](https://github.com/migrationsverket/midas/releases/tag/components%40v17.33.0)
+- [components@v17.33.1](https://github.com/migrationsverket/midas/releases/tag/components%40v17.33.1)
+- [components@v17.33.2](https://github.com/migrationsverket/midas/releases/tag/components%40v17.33.2)
+- [components@v17.33.3](https://github.com/migrationsverket/midas/releases/tag/components%40v17.33.3)
+- [components@v17.33.4](https://github.com/migrationsverket/midas/releases/tag/components%40v17.33.4)
+- [components@v17.33.5](https://github.com/migrationsverket/midas/releases/tag/components%40v17.33.5)
+- [components@v17.33.6](https://github.com/migrationsverket/midas/releases/tag/components%40v17.33.6)
+- [components@v17.33.7](https://github.com/migrationsverket/midas/releases/tag/components%40v17.33.7)
+- [components@v17.34.0](https://github.com/migrationsverket/midas/releases/tag/components%40v17.34.0)
+- [components@v17.34.1](https://github.com/migrationsverket/midas/releases/tag/components%40v17.34.1)
+- [components@v17.35.0](https://github.com/migrationsverket/midas/releases/tag/components%40v17.35.0)
+- [components@v17.36.0](https://github.com/migrationsverket/midas/releases/tag/components%40v17.36.0)
+- [components@v17.37.0](https://github.com/migrationsverket/midas/releases/tag/components%40v17.37.0)
+- [components@v17.38.0](https://github.com/migrationsverket/midas/releases/tag/components%40v17.38.0)
+- [components@v17.38.1](https://github.com/migrationsverket/midas/releases/tag/components%40v17.38.1)
+- [components@v17.38.2](https://github.com/migrationsverket/midas/releases/tag/components%40v17.38.2)
+- [components@v17.38.3](https://github.com/migrationsverket/midas/releases/tag/components%40v17.38.3)
+- [components@v17.39.0](https://github.com/migrationsverket/midas/releases/tag/components%40v17.39.0)
+- [layout@v0.2.55](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.55)
+- [layout@v0.2.56](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.56)
+- [layout@v0.2.57](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.57)
+- [layout@v0.2.58](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.58)
+- [layout@v0.2.59](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.59)
+- [layout@v0.2.60](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.60)
+- [layout@v0.2.61](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.61)
+- [layout@v0.2.62](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.62)
+- [layout@v0.2.63](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.63)
+- [layout@v0.2.64](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.64)
+- [layout@v0.2.65](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.65)
+- [layout@v0.2.66](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.66)
+- [layout@v0.2.67](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.67)
+- [layout@v0.2.68](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.68)
+- [layout@v0.2.69](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.69)
+- [layout@v0.2.70](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.70)
+- [layout@v0.2.71](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.71)
+- [layout@v0.2.72](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.72)
+- [layout@v0.2.73](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.73)
+- [layout@v0.2.74](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.74)
+- [layout@v0.2.75](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.75)
+- [layout@v0.2.76](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.76)
+- [layout@v0.2.77](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.77)
+- [layout@v0.2.78](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.78)
+- [layout@v0.2.79](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.79)
+- [theme@v3.17.9](https://github.com/migrationsverket/midas/releases/tag/theme%40v3.17.9)
