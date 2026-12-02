@@ -53,3 +53,40 @@ describe('given a Swedish locale', async () => {
     expect(container.innerHTML).toContain('Välj sida')
   })
 })
+
+describe('given the pagination stylesheet loads before the component stylesheets', async () => {
+  // Consuming apps don't guarantee that @midas-ds/table-styles' CSS lands
+  // after @midas-ds/components' CSS (CSS chunking, lazy routes, duplicate
+  // package copies…). Pagination's overrides must not depend on it.
+  const movePaginationStylesFirst = () => {
+    const sheet = Array.from(
+      document.head.querySelectorAll<HTMLStyleElement>('style'),
+    ).find(style =>
+      style.dataset['viteDevId']?.endsWith('Pagination.module.css'),
+    )
+    if (!sheet) throw new Error('Pagination stylesheet not found')
+    document.head.prepend(sheet)
+  }
+
+  it('lays out the selects in a row', async () => {
+    const { getByText } = await render(<Primary rows={11} />)
+    movePaginationStylesFirst()
+
+    const label = getByText('Rows per page:').element()
+    const select = label.closest('label')?.parentElement as HTMLElement
+    expect(getComputedStyle(select).flexDirection).toBe('row')
+  })
+
+  it('keeps the separators and the compact font size', async () => {
+    const { getByLabelText } = await render(<Primary rows={11} />)
+    movePaginationStylesFirst()
+
+    const nextPage = getByLabelText('Next page').element()
+    // Button's own border is 1px too, but transparent
+    expect(getComputedStyle(nextPage).borderLeftColor).not.toBe(
+      'rgba(0, 0, 0, 0)',
+    )
+    // --midas-typography-font-size-20
+    expect(getComputedStyle(nextPage).fontSize).toBe('14px')
+  })
+})
