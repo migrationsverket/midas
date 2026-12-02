@@ -9,17 +9,19 @@ import { Menu, MenuPopover, MenuTrigger } from '../menu'
 import clsx from '../utils/clsx'
 import { useLocalizedStringFormatter } from '../utils/intl'
 import { Breadcrumb } from './Breadcrumb'
+import { BreadcrumbsOverflowContext } from './BreadcrumbsOverflowContext'
 import messages from './intl/translations.json'
 import styles from './Breadcrumbs.module.css'
 
 export interface BreadcrumbsProps<T> extends AriaBreadcrumbsProps<T> {
   /**
    * When the number of `items` exceeds this value, every breadcrumb except the first and the last
-   * is collapsed into a menu. Requires `items` and `renderOverflowItem`.
+   * is collapsed into a menu. Requires `items` and a render function as children.
    */
   maxVisibleItems?: number
   /**
-   * Renders a collapsed item as a `MenuItem` in the overflow menu. Required together with `maxVisibleItems`.
+   * Renders a collapsed item as a `MenuItem` in the overflow menu. By default, the children render
+   * function is reused, which works when each `Breadcrumb` has an `href`.
    */
   renderOverflowItem?: (item: T) => ReactElement
 }
@@ -45,17 +47,16 @@ export const Breadcrumbs = <T extends object>({
 
   if (
     maxVisibleItems !== undefined &&
-    (!items || !renderOverflowItem || typeof children !== 'function') &&
+    (!items || typeof children !== 'function') &&
     process.env.NODE_ENV === 'development'
   ) {
     console.warn(
-      'Breadcrumbs: maxVisibleItems only works together with items, a render function as children, and renderOverflowItem.',
+      'Breadcrumbs: maxVisibleItems only works together with items and a render function as children.',
     )
   }
 
   const displayItems = useMemo(() => {
-    if (!items || maxVisibleItems === undefined || !renderOverflowItem)
-      return items
+    if (!items || maxVisibleItems === undefined) return items
 
     const all = Array.from(items)
     if (all.length <= maxVisibleItems || all.length < 3) return all
@@ -67,10 +68,10 @@ export const Breadcrumbs = <T extends object>({
     }
 
     return [all[0], overflow, all[all.length - 1]]
-  }, [items, maxVisibleItems, renderOverflowItem])
+  }, [items, maxVisibleItems])
 
   const renderItem = (item: T | OverflowEntry<T>): ReactNode => {
-    if (isOverflowEntry<T>(item) && renderOverflowItem) {
+    if (isOverflowEntry<T>(item)) {
       return (
         <Breadcrumb id={item.id}>
           <MenuTrigger>
@@ -83,12 +84,14 @@ export const Breadcrumbs = <T extends object>({
               <Ellipsis />
             </Button>
             <MenuPopover>
-              <Menu
-                items={item.items}
-                onAction={onAction}
-              >
-                {renderOverflowItem}
-              </Menu>
+              <BreadcrumbsOverflowContext.Provider value>
+                <Menu
+                  items={item.items}
+                  onAction={onAction}
+                >
+                  {renderOverflowItem ?? (children as (item: T) => ReactNode)}
+                </Menu>
+              </BreadcrumbsOverflowContext.Provider>
             </MenuPopover>
           </MenuTrigger>
         </Breadcrumb>

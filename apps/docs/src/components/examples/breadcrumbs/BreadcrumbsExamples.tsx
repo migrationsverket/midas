@@ -1,4 +1,4 @@
-import { Breadcrumbs, Breadcrumb, Link, MenuItem } from '@midas-ds/components'
+import { Breadcrumbs, Breadcrumb } from '@midas-ds/components'
 
 const items = [
   { id: 'start', label: 'Start', href: '#' },
@@ -13,18 +13,13 @@ export const CollapsedBreadcrumbsExample = () => (
     <Breadcrumbs
       items={items}
       maxVisibleItems={4}
-      renderOverflowItem={item => (
-        <MenuItem
+    >
+      {item => (
+        <Breadcrumb
           id={item.id}
           href={item.href}
         >
           {item.label}
-        </MenuItem>
-      )}
-    >
-      {item => (
-        <Breadcrumb id={item.id}>
-          <Link href={item.href}>{item.label}</Link>
         </Breadcrumb>
       )}
     </Breadcrumbs>

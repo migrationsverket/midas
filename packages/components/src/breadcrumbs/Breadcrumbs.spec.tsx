@@ -4,7 +4,8 @@ import { render } from '../../test-utils'
 import * as stories from './Breadcrumbs.stories'
 import styles from './Breadcrumbs.module.css'
 
-const { Primary, Disabled, Overflow } = composeStories(stories)
+const { Primary, Disabled, Overflow, OverflowWithCustomMenuItems } =
+  composeStories(stories)
 
 describe('given a Breadcrumbs with a Custom ClassName', async () => {
   it('should preserve its classNames when being passed new ones', async () => {
@@ -121,5 +122,29 @@ describe('given a Breadcrumbs with no more items than maxVisibleItems', async ()
     await expect
       .element(getByRole('button', { name: 'More breadcrumbs' }))
       .not.toBeInTheDocument()
+  })
+})
+
+describe('given a Breadcrumbs with custom overflow menu items', async () => {
+  it('should render the collapsed breadcrumbs with renderOverflowItem', async () => {
+    const { getByRole } = await render(<OverflowWithCustomMenuItems />)
+
+    await expect.poll(() => getByRole('listitem').all()).toHaveLength(3)
+    await getByRole('button', { name: 'More breadcrumbs' }).click()
+
+    await expect.poll(() => getByRole('menuitem').all()).toHaveLength(3)
+    await expect
+      .element(getByRole('menuitem', { name: 'Anställd' }))
+      .toBeVisible()
+  })
+})
+
+describe('given a Breadcrumb with an href', async () => {
+  it('should render its children as a link', async () => {
+    const { getByRole } = await render(<Overflow maxVisibleItems={5} />)
+
+    await expect
+      .element(getByRole('link', { name: 'Arbete' }))
+      .toHaveAttribute('href', '#')
   })
 })

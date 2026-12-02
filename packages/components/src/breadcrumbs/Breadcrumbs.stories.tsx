@@ -43,16 +43,33 @@ export const Disabled: Story = {
   },
 }
 
+const overflowItems: Item[] = [
+  { title: 'Start', href: '#' },
+  { title: 'Jag vill förlänga', href: '#' },
+  { title: 'Arbete', href: '#' },
+  { title: 'Anställd', href: '#' },
+  { title: 'Ansök', href: '#' },
+]
+
 export const Overflow: Story = {
   args: {
     maxVisibleItems: 4,
-    items: [
-      { title: 'Start', href: '#' },
-      { title: 'Jag vill förlänga', href: '#' },
-      { title: 'Arbete', href: '#' },
-      { title: 'Anställd', href: '#' },
-      { title: 'Ansök', href: '#' },
-    ],
+    items: overflowItems,
+    children: item => (
+      <Breadcrumb
+        id={item.title}
+        href={item.href}
+      >
+        {item.title}
+      </Breadcrumb>
+    ),
+  },
+}
+
+export const OverflowWithCustomMenuItems: Story = {
+  args: {
+    maxVisibleItems: 4,
+    items: overflowItems,
     renderOverflowItem: item => (
       <MenuItem
         id={item.title}

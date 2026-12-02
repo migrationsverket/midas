@@ -46,12 +46,14 @@ Breadcrumbs ska inte användas som huvudnavigation på en sida. De är endast av
 
 Om det är fler än fyra breadcrumbs eller om alla breadcrumbs inte får plats på en rad ska alla brödsmulor utom första och sista kollapsas till en [meny](/components/menu/).
 
-Sätt `maxVisibleItems` för att kollapsa brödsmulorna automatiskt när antalet överstiger värdet. Med `renderOverflowItem` anger du hur de kollapsade brödsmulorna renderas som `MenuItem` i menyn. Funktionen kräver dynamiskt innehåll via `items`.
+Sätt `maxVisibleItems` för att kollapsa brödsmulorna automatiskt när antalet överstiger värdet. Funktionen kräver dynamiskt innehåll via `items`.
+
+Ge varje `Breadcrumb` en `href`, så renderas den som en länk i brödsmulorna och som ett menyval när den kollapsas. Samma render-funktion används för båda, och formen på dina items spelar ingen roll.
 
 `onAction` på `Breadcrumbs` anropas även när en brödsmula i menyn väljs.
 
 ```tsx
-import { Breadcrumbs, Breadcrumb, Link, MenuItem } from '@midas-ds/components'
+import { Breadcrumbs, Breadcrumb } from '@midas-ds/components'
 
 const items = [
   { id: 'start', label: 'Start', href: '/' },
@@ -61,6 +63,26 @@ const items = [
   { id: 'ansok', label: 'Ansök', href: '/forlanga/arbete/anstalld/ansok' },
 ]
 
+<Breadcrumbs
+  items={items}
+  maxVisibleItems={4}
+>
+  {item => (
+    <Breadcrumb
+      id={item.id}
+      href={item.href}
+    >
+      {item.label}
+    </Breadcrumb>
+  )}
+</Breadcrumbs>
+```
+
+<CollapsedBreadcrumbsExample />
+
+Om dina brödsmulor inte använder `href`, till exempel för att du skickar in en egen `Link`, anger du med `renderOverflowItem` hur de kollapsade brödsmulorna ska renderas i menyn:
+
+```tsx
 <Breadcrumbs
   items={items}
   maxVisibleItems={4}
@@ -80,8 +102,6 @@ const items = [
   )}
 </Breadcrumbs>
 ```
-
-<CollapsedBreadcrumbsExample />
 
 Kollaps baserat på tillgänglig bredd stöds ännu inte och behöver i så fall hanteras i applikationen.
 
