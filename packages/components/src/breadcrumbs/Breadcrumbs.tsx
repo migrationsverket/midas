@@ -1,23 +1,115 @@
+import { useMemo, type ReactElement, type ReactNode } from 'react'
 import {
   Breadcrumbs as AriaBreadcrumbs,
   type BreadcrumbsProps as AriaBreadcrumbsProps,
 } from 'react-aria-components'
+import { Ellipsis } from 'lucide-react'
+import { Button } from '../button'
+import { Menu, MenuPopover, MenuTrigger } from '../menu'
 import clsx from '../utils/clsx'
+import { useLocalizedStringFormatter } from '../utils/intl'
+import { Breadcrumb } from './Breadcrumb'
+import messages from './intl/translations.json'
 import styles from './Breadcrumbs.module.css'
 
-export type BreadcrumbsProps<T> = AriaBreadcrumbsProps<T>
+export interface BreadcrumbsProps<T> extends AriaBreadcrumbsProps<T> {
+  /**
+   * When the number of `items` exceeds this value, every breadcrumb except the first and the last
+   * is collapsed into a menu. Requires `items` and `renderOverflowItem`.
+   */
+  maxVisibleItems?: number
+  /**
+   * Renders a collapsed item as a `MenuItem` in the overflow menu. Required together with `maxVisibleItems`.
+   */
+  renderOverflowItem?: (item: T) => ReactElement
+}
+
+const OVERFLOW_ID = '__midas-breadcrumbs-overflow__'
+
+type OverflowEntry<T> = { [OVERFLOW_ID]: true; id: string; items: T[] }
+
+const isOverflowEntry = <T,>(item: unknown): item is OverflowEntry<T> =>
+  typeof item === 'object' && item !== null && OVERFLOW_ID in item
 
 export const Breadcrumbs = <T extends object>({
   className,
+  items,
+  children,
+  maxVisibleItems,
+  renderOverflowItem,
+  onAction,
+  isDisabled,
   ...rest
 }: BreadcrumbsProps<T>) => {
+  const strings = useLocalizedStringFormatter(messages)
+
+  if (
+    maxVisibleItems !== undefined &&
+    (!items || !renderOverflowItem || typeof children !== 'function') &&
+    process.env.NODE_ENV === 'development'
+  ) {
+    console.warn(
+      'Breadcrumbs: maxVisibleItems only works together with items, a render function as children, and renderOverflowItem.',
+    )
+  }
+
+  const displayItems = useMemo(() => {
+    if (!items || maxVisibleItems === undefined || !renderOverflowItem)
+      return items
+
+    const all = Array.from(items)
+    if (all.length <= maxVisibleItems || all.length < 3) return all
+
+    const overflow: OverflowEntry<T> = {
+      [OVERFLOW_ID]: true,
+      id: OVERFLOW_ID,
+      items: all.slice(1, -1),
+    }
+
+    return [all[0], overflow, all[all.length - 1]]
+  }, [items, maxVisibleItems, renderOverflowItem])
+
+  const renderItem = (item: T | OverflowEntry<T>): ReactNode => {
+    if (isOverflowEntry<T>(item) && renderOverflowItem) {
+      return (
+        <Breadcrumb id={item.id}>
+          <MenuTrigger>
+            <Button
+              aria-label={strings.format('moreBreadcrumbs')}
+              variant='icon'
+              size='medium'
+              isDisabled={isDisabled}
+            >
+              <Ellipsis />
+            </Button>
+            <MenuPopover>
+              <Menu
+                items={item.items}
+                onAction={onAction}
+              >
+                {renderOverflowItem}
+              </Menu>
+            </MenuPopover>
+          </MenuTrigger>
+        </Breadcrumb>
+      )
+    }
+
+    return typeof children === 'function' ? children(item as T) : null
+  }
+
   return (
     <AriaBreadcrumbs
       className={clsx(styles.container, className)}
       // React Aria marks every breadcrumb as disabled, the current one
       // included, so only the list can tell a disabled trail apart
-      data-disabled={rest.isDisabled || undefined}
+      data-disabled={isDisabled || undefined}
+      items={displayItems as Iterable<T> | undefined}
+      onAction={onAction}
+      isDisabled={isDisabled}
       {...rest}
-    />
+    >
+      {typeof children === 'function' ? renderItem : children}
+    </AriaBreadcrumbs>
   )
 }

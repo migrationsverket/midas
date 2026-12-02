@@ -4,7 +4,7 @@ import { render } from '../../test-utils'
 import * as stories from './Breadcrumbs.stories'
 import styles from './Breadcrumbs.module.css'
 
-const { Primary, Disabled } = composeStories(stories)
+const { Primary, Disabled, Overflow } = composeStories(stories)
 
 describe('given a Breadcrumbs with a Custom ClassName', async () => {
   it('should preserve its classNames when being passed new ones', async () => {
@@ -78,5 +78,48 @@ describe('given a disabled Breadcrumbs', async () => {
     expect(getComputedStyle(separator).color).toBe(
       colorOf('var(--midas-text-disabled)'),
     )
+  })
+})
+
+describe('given a Breadcrumbs with more items than maxVisibleItems', async () => {
+  it('should show only the first and last breadcrumbs and an overflow menu trigger', async () => {
+    const { getByRole } = await render(<Overflow />)
+
+    await expect.poll(() => getByRole('listitem').all()).toHaveLength(3)
+    await expect.element(getByRole('link', { name: 'Start' })).toBeVisible()
+    await expect.element(getByRole('link', { name: 'Ansök' })).toBeVisible()
+    await expect
+      .element(getByRole('link', { name: 'Arbete' }))
+      .not.toBeInTheDocument()
+  })
+
+  it('should list the collapsed breadcrumbs in the menu', async () => {
+    const { getByRole } = await render(<Overflow />)
+
+    await getByRole('button', { name: 'More breadcrumbs' }).click()
+
+    await expect.poll(() => getByRole('menuitem').all()).toHaveLength(3)
+    await expect
+      .element(getByRole('menuitem', { name: 'Arbete' }))
+      .toBeVisible()
+  })
+
+  it('should keep the last breadcrumb as current', async () => {
+    const { getByRole } = await render(<Overflow />)
+
+    await expect
+      .element(getByRole('listitem').last())
+      .toHaveAttribute('data-current', 'true')
+  })
+})
+
+describe('given a Breadcrumbs with no more items than maxVisibleItems', async () => {
+  it('should render every breadcrumb', async () => {
+    const { getByRole } = await render(<Overflow maxVisibleItems={5} />)
+
+    await expect.poll(() => getByRole('listitem').all()).toHaveLength(5)
+    await expect
+      .element(getByRole('button', { name: 'More breadcrumbs' }))
+      .not.toBeInTheDocument()
   })
 })

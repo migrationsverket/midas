@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Breadcrumbs } from './Breadcrumbs'
 import { Breadcrumb } from './Breadcrumb'
 import { Link } from '../link'
+import { MenuItem } from '../menu'
 import { childrenSource } from '../utils/childrenSource'
 
 type Item = { title: string; href: string }
@@ -39,5 +40,26 @@ export const Primary: Story = {}
 export const Disabled: Story = {
   args: {
     isDisabled: true,
+  },
+}
+
+export const Overflow: Story = {
+  args: {
+    maxVisibleItems: 4,
+    items: [
+      { title: 'Start', href: '#' },
+      { title: 'Jag vill förlänga', href: '#' },
+      { title: 'Arbete', href: '#' },
+      { title: 'Anställd', href: '#' },
+      { title: 'Ansök', href: '#' },
+    ],
+    renderOverflowItem: item => (
+      <MenuItem
+        id={item.title}
+        href={item.href}
+      >
+        {item.title}
+      </MenuItem>
+    ),
   },
 }
