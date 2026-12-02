@@ -20,8 +20,10 @@ export interface BreadcrumbsProps<T> extends AriaBreadcrumbsProps<T> {
    */
   maxVisibleItems?: number
   /**
-   * Renders a collapsed item as a `MenuItem` in the overflow menu. By default, the children render
-   * function is reused, which works when each `Breadcrumb` has an `href`.
+   * Custom rendering of a collapsed item in the overflow menu. Receives the same item as the
+   * children render function and must return a `MenuItem`. Only needed when the breadcrumbs don't
+   * set `href` on `Breadcrumb`, for example when using `Link` with `as`. When omitted, the children
+   * render function is used and each `Breadcrumb` with an `href` becomes a `MenuItem` linking there.
    */
   renderOverflowItem?: (item: T) => ReactElement
 }

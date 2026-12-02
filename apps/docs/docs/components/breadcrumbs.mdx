@@ -80,30 +80,7 @@ const items = [
 
 <CollapsedBreadcrumbsExample />
 
-Om dina brödsmulor inte använder `href`, till exempel för att du skickar in en egen `Link`, anger du med `renderOverflowItem` hur de kollapsade brödsmulorna ska renderas i menyn:
-
-```tsx
-<Breadcrumbs
-  items={items}
-  maxVisibleItems={4}
-  renderOverflowItem={item => (
-    <MenuItem
-      id={item.id}
-      href={item.href}
-    >
-      {item.label}
-    </MenuItem>
-  )}
->
-  {item => (
-    <Breadcrumb id={item.id}>
-      <Link href={item.href}>{item.label}</Link>
-    </Breadcrumb>
-  )}
-</Breadcrumbs>
-```
-
-Kollaps baserat på tillgänglig bredd stöds ännu inte och behöver i så fall hanteras i applikationen.
+Menyn bygger på `href` på `Breadcrumb`. Om du i stället lägger en egen länk inuti `Breadcrumb`, till exempel `Link` med `as`, vet `Breadcrumbs` inte vart menyvalen ska leda. Då anger du menyvalen själv med `renderOverflowItem`. Den får samma item som render-funktionen och ska returnera ett `MenuItem`. Se exemplet under [React Router](#react-router).
 
 ## Tillstånd
 
@@ -238,7 +215,7 @@ export const App = () => {
 }
 ```
 
-Om du i stället använder React Routers `Link` via `as` behöver du `renderOverflowItem`, eftersom `MenuItem` inte stöder `as`. Navigera då med `onAction` för att undvika en hel sidladdning:
+Om du i stället använder React Routers `Link` via `as` har `Breadcrumb` ingen `href`, så du behöver ange menyvalen själv med `renderOverflowItem`. `MenuItem` stöder inte `as`, så navigera med `onAction` för att undvika en hel sidladdning:
 
 ```tsx
 import { Breadcrumbs, Breadcrumb, Link, MenuItem } from '@midas-ds/components'
