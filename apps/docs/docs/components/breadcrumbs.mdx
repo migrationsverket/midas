@@ -204,6 +204,77 @@ Använd `onAction` på `Breadcrumbs` för att själv hantera interaktionen. Call
 </Breadcrumbs>
 ```
 
+### React Router
+
+Det enklaste sättet att använda brödsmulor med React Router är att lägga en `RouterProvider` runt din app. Då navigerar både brödsmulorna och menyvalen i overflow-menyn på klientnivå, och `href` fungerar som vanligt. Läs mer under [Routing på klientnivå](/dev/client-side-routing/).
+
+```tsx
+import { Breadcrumbs, Breadcrumb, RouterProvider } from '@midas-ds/components'
+import { useHref, useNavigate } from 'react-router'
+
+export const App = () => {
+  const navigate = useNavigate()
+
+  return (
+    <RouterProvider
+      navigate={navigate}
+      useHref={useHref}
+    >
+      <Breadcrumbs
+        items={items}
+        maxVisibleItems={4}
+      >
+        {item => (
+          <Breadcrumb
+            id={item.id}
+            href={item.href}
+          >
+            {item.label}
+          </Breadcrumb>
+        )}
+      </Breadcrumbs>
+    </RouterProvider>
+  )
+}
+```
+
+Om du i stället använder React Routers `Link` via `as` behöver du `renderOverflowItem`, eftersom `MenuItem` inte stöder `as`. Navigera då med `onAction` för att undvika en hel sidladdning:
+
+```tsx
+import { Breadcrumbs, Breadcrumb, Link, MenuItem } from '@midas-ds/components'
+import { Link as RouterLink, useNavigate } from 'react-router'
+
+export const AppBreadcrumbs = () => {
+  const navigate = useNavigate()
+
+  return (
+    <Breadcrumbs
+      items={items}
+      maxVisibleItems={4}
+      renderOverflowItem={item => (
+        <MenuItem
+          id={item.id}
+          onAction={() => navigate(item.href)}
+        >
+          {item.label}
+        </MenuItem>
+      )}
+    >
+      {item => (
+        <Breadcrumb id={item.id}>
+          <Link
+            as={RouterLink}
+            to={item.href}
+          >
+            {item.label}
+          </Link>
+        </Breadcrumb>
+      )}
+    </Breadcrumbs>
+  )
+}
+```
+
 ## API
 
 ### Breadcrumbs
