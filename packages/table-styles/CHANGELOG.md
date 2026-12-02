@@ -1,3 +1,9 @@
+## 2.2.26 (2026-12-02)
+
+### 🧱 Updated Dependencies
+
+- Updated components to 17.39.1
+
 ## 2.2.25 (2026-11-30)
 
 ### 🧱 Updated Dependencies

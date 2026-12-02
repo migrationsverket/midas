@@ -1,3 +1,14 @@
+## 17.39.1 (2026-12-02)
+
+### 🩹 Fixes
+
+- **components,grid:** keep a Grid with its own padding or border inside its parent ([c1d126fecf6](https://github.com/migrationsverket/midas/commit/c1d126fecf6))
+
+### 📖 Documentation changes
+
+- **components,badge:** add a playground and type Badge's props ([25d50a6517d](https://github.com/migrationsverket/midas/commit/25d50a6517d))
+- **components:** document the default errorPosition and Logo size ([5349b265387](https://github.com/migrationsverket/midas/commit/5349b265387))
+
 ## 17.39.0 (2026-11-30)
 
 ### 🚀 Features
