@@ -9,36 +9,48 @@
   justify-content: space-between;
   line-height: var(--midas-typography-line-height-30);
 
-  & * {
+  /*
+   * Pagination restyles Midas components (Select, ListBoxItem, Button, Text)
+   * whose own styles are single-class selectors. A single-class override here
+   * would only tie with them, letting whichever stylesheet the app happens to
+   * load last win (e.g. Select's `flex-direction: column`). Overrides are
+   * therefore nested under `.pagination`, so they outrank the component styles
+   * regardless of load order.
+   */
+
+  /* `.pagination *` alone would still only tie, hence the doubled class */
+  &.pagination * {
     font-size: var(--midas-typography-font-size-20);
   }
-}
 
-.separator {
-  border-left: 1px solid var(--midas-border-color-subtle);
-}
-
-.select {
-  flex-direction: row;
-  gap: var(--midas-space-10);
-
-  label {
-    align-items: center;
-    display: flex;
-    font-weight: var(--midas-typography-weight-regular);
-    margin: 0;
+  .separator {
+    border-left: 1px solid var(--midas-border-color-subtle);
   }
 
-  button {
-    border: none;
+  .select {
+    flex-direction: row;
+    gap: var(--midas-space-10);
 
-    span {
-      max-width: unset !important;
+    label {
+      align-items: center;
+      display: flex;
+      font-weight: var(--midas-typography-weight-regular);
+      margin: 0;
+    }
+
+    button {
+      border: none;
+
+      span {
+        max-width: unset !important;
+      }
     }
   }
 }
 
-.listBoxItem {
+/* Rendered in a popover outside `.pagination`; the role selector serves the
+ * same purpose as the nesting above, outranking ListBox's `.listBoxItem` */
+.listBoxItem[role='option'] {
   padding: 0.44rem var(--midas-space-medium) 0.44rem var(--midas-space-medium);
   font-size: var(--midas-typography-font-size-20);
   line-height: var(--midas-typography-line-height-20);
