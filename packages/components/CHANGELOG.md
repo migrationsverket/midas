@@ -1,3 +1,13 @@
+## 17.40.0 (2026-12-03)
+
+### 🚀 Features
+
+- **components:** warn about duplicate Midas copies ([1299a82d552](https://github.com/migrationsverket/midas/commit/1299a82d552))
+
+### 🔧 Maintenance
+
+- **components:** copy package.json at build only ([97cebf7f47a](https://github.com/migrationsverket/midas/commit/97cebf7f47a))
+
 ## 17.39.2 (2026-12-03)
 
 ### 🩹 Fixes
