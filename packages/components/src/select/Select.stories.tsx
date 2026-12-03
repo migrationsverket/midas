@@ -83,6 +83,39 @@ export const DefaultValue: Story<Item, 'multiple'> = {
   },
 }
 
+/** Fills the width in a container that sizes to its content, like a row of
+ * filters, the same way as the other fields */
+export const SingleInFlexRow: Story = {
+  args: {
+    description: undefined,
+    defaultValue: 'apelsin',
+  },
+  decorators: [
+    Story => (
+      <div style={{ display: 'flex' }}>
+        <Story />
+      </div>
+    ),
+  ],
+}
+
+/** Fills the width in a container that sizes to its content, like a row of
+ * filters, the same way as the other fields */
+export const MultipleInFlexRow: Story<Item, 'multiple'> = {
+  args: {
+    description: undefined,
+    defaultValue: ['kiwi', 'ananas'],
+    selectionMode: 'multiple',
+  },
+  decorators: [
+    Story => (
+      <div style={{ display: 'flex' }}>
+        <Story />
+      </div>
+    ),
+  ],
+}
+
 export const AllKeysSelected: Story<Item, 'multiple'> = {
   args: {
     selectionMode: 'multiple',
