@@ -5,6 +5,10 @@ import { options } from '@midas-ds/test-utils'
 import { page, userEvent } from 'vitest/browser'
 import { render } from '../../test-utils'
 import { I18nProvider } from '../aria'
+import { Select } from './Select'
+import { ListBoxItem } from '../list-box'
+import { TextField } from '../textfield'
+import styles from './Select.module.css'
 
 const {
   Primary,
@@ -373,5 +377,40 @@ describe('given a Select with a help popover', async () => {
         ),
       )
       .toBeVisible()
+  })
+})
+
+describe('given a Select next to a TextField in rows that size to their content', async () => {
+  it('should be as wide as the TextField, like the other fields', async () => {
+    const { getByTestId } = await render(
+      <div style={{ width: 400 }}>
+        <div
+          style={{ display: 'flex' }}
+          data-testid='select-row'
+        >
+          <Select
+            label='Select'
+            defaultValue='mango'
+          >
+            <ListBoxItem id='mango'>Mango</ListBoxItem>
+          </Select>
+        </div>
+        <div
+          style={{ display: 'flex' }}
+          data-testid='textfield-row'
+        >
+          <TextField label='TextField' />
+        </div>
+      </div>,
+    )
+
+    const select = getByTestId('select-row')
+      .element()
+      .querySelector(`.${styles.select}`) as HTMLElement
+    const textField = getByTestId('textfield-row').element()
+      .firstElementChild as HTMLElement
+    expect(select.getBoundingClientRect().width).toBe(
+      textField.getBoundingClientRect().width,
+    )
   })
 })
