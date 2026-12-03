@@ -13,10 +13,11 @@ import {
 } from '@midas-ds/components'
 import { useNavigate } from 'react-router'
 import App from './App'
-import { menu } from './menu'
+import { useMenu } from './menu'
 
 const Nav = () => {
   const navigate = useNavigate()
+  const menu = useMenu()
   return (
     <RouterProvider navigate={navigate}>
       <nav style={{ display: 'flex', gap: '1rem', marginBottom: '2rem' }}>

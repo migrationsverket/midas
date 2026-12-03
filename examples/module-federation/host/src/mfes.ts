@@ -1,15 +1,15 @@
 import { lazy, type ComponentType } from 'react'
-import type { MfeAppProps, MfeMenu } from '../../mfe'
+import type { MfeAppProps, MfeMenuModule } from '../../mfe'
 
 export interface Mfe {
   /** Where the host mounts the micro frontend. The host owns this */
   basePath: string
-  loadMenu: () => Promise<{ menu: MfeMenu }>
+  loadMenu: () => Promise<MfeMenuModule>
   App: ComponentType<MfeAppProps>
 }
 
 export interface LoadedMfe extends Mfe {
-  menu: MfeMenu
+  useMenu: MfeMenuModule['useMenu']
 }
 
 export const mfes: Mfe[] = [
@@ -38,6 +38,6 @@ export const loadMfes = async (): Promise<LoadedMfe[]> => {
       console.error(`Could not load ${mfe.basePath}`, result.reason)
       return []
     }
-    return [{ ...mfe, menu: result.value.menu }]
+    return [{ ...mfe, useMenu: result.value.useMenu }]
   })
 }

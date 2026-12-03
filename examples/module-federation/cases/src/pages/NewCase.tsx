@@ -8,13 +8,24 @@ import {
   TextField,
   toastQueue,
 } from '@midas-ds/components'
-import { caseTypes } from '../data'
+import { useAppDispatch } from '../hooks'
+import { addCase, caseTypes } from '../store'
 
 export const NewCase = () => {
   const navigate = useNavigate()
+  const dispatch = useAppDispatch()
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    // Raises the count on "Alla ärenden" in the host's sidebar
+    dispatch(
+      addCase({
+        applicant: String(data.get('applicant')),
+        type: String(data.get('type')),
+        received: String(data.get('received')),
+      }),
+    )
     // Shows in the host's GlobalToastRegion, as long as Midas is shared
     toastQueue.add(
       { message: 'Ärendet har skapats', type: 'success' },
@@ -32,10 +43,12 @@ export const NewCase = () => {
       >
         <TextField
           label='Sökande'
+          name='applicant'
           isRequired
         />
         <Select
           label='Typ'
+          name='type'
           isRequired
         >
           {caseTypes.map(type => (
@@ -50,6 +63,7 @@ export const NewCase = () => {
         {/* Follows the host's locale: ÅÅÅÅ-MM-DD under sv-SE */}
         <DatePicker
           label='Inkom'
+          name='received'
           isRequired
         />
         <div>

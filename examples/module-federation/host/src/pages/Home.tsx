@@ -2,6 +2,14 @@ import { Link } from 'react-router'
 import { Heading, Text } from '@midas-ds/components'
 import type { LoadedMfe } from '../mfes'
 
+const MfeLink = ({ basePath, useMenu }: LoadedMfe) => (
+  <li>
+    <Text>
+      <Link to={basePath}>{useMenu().title}</Link> på <code>{basePath}</code>
+    </Text>
+  </li>
+)
+
 const withoutMidas = import.meta.env.VITE_WITHOUT_MIDAS as boolean
 
 export const Home = ({ mfes }: { mfes: LoadedMfe[] }) => (
@@ -13,12 +21,11 @@ export const Home = ({ mfes }: { mfes: LoadedMfe[] }) => (
       sökväg:
     </Text>
     <ul>
-      {mfes.map(({ basePath, menu }) => (
-        <li key={basePath}>
-          <Text>
-            <Link to={basePath}>{menu.title}</Link> på <code>{basePath}</code>
-          </Text>
-        </li>
+      {mfes.map(mfe => (
+        <MfeLink
+          key={mfe.basePath}
+          {...mfe}
+        />
       ))}
     </ul>
     <Text>

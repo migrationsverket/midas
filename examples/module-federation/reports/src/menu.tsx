@@ -1,9 +1,10 @@
-// Exposed as reports/menu. The host loads it on startup and renders the
-// items in its sidebar, under wherever it mounts this micro frontend.
+// Exposed as reports/menu. The host loads it on startup and calls useMenu
+// in its sidebar, under wherever it mounts this micro frontend. This menu
+// never changes, so the hook just returns it.
 import { ChartColumn, Clock } from 'lucide-react'
 import type { MfeMenu } from '../../mfe'
 
-export const menu: MfeMenu = {
+const menu: MfeMenu = {
   title: 'Statistik',
   items: [
     { title: 'Översikt', path: '', icon: <ChartColumn /> },
@@ -14,3 +15,5 @@ export const menu: MfeMenu = {
     },
   ],
 }
+
+export const useMenu = () => menu
