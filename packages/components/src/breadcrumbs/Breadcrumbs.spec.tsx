@@ -4,7 +4,7 @@ import { render } from '../../test-utils'
 import * as stories from './Breadcrumbs.stories'
 import styles from './Breadcrumbs.module.css'
 
-const { Primary } = composeStories(stories)
+const { Primary, Disabled } = composeStories(stories)
 
 describe('given a Breadcrumbs with a Custom ClassName', async () => {
   it('should preserve its classNames when being passed new ones', async () => {
@@ -60,5 +60,23 @@ describe('given the separators between breadcrumbs', async () => {
     const style = getComputedStyle(separator)
     expect(style.color).toBe(colorOf('var(--midas-text-secondary)'))
     expect(style.paddingInline).toBe('8px')
+  })
+})
+
+describe('given a disabled Breadcrumbs', async () => {
+  it('should show the current page as plain text and the separators in the disabled text color', async () => {
+    const { getByRole, container } = await render(<Disabled />)
+
+    const current = getByRole('listitem').last().getByRole('link')
+    const style = getComputedStyle(current.element())
+    expect(style.color).toBe(colorOf('var(--midas-text-disabled)'))
+    expect(style.textDecorationLine).toBe('none')
+
+    const separator = container.querySelector(
+      `.${styles.separator}`,
+    ) as HTMLElement
+    expect(getComputedStyle(separator).color).toBe(
+      colorOf('var(--midas-text-disabled)'),
+    )
   })
 })
