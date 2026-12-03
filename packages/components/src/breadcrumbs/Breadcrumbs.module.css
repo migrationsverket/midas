@@ -43,3 +43,23 @@
   color: var(--midas-text-secondary);
   padding: 0 var(--midas-space-small);
 }
+
+/* Fill the available width, so width-based collapsing can tell when there is room to expand,
+   also inside flex rows where the list would otherwise shrink to its collapsed content */
+.fullWidth {
+  width: 100%;
+}
+
+.measure {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+
+  > ol {
+    width: max-content;
+    flex-wrap: nowrap;
+  }
+}

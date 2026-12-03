@@ -1,4 +1,4 @@
-import { useMemo, type ReactElement, type ReactNode } from 'react'
+import { useMemo, useRef, type ReactElement, type ReactNode } from 'react'
 import {
   Breadcrumbs as AriaBreadcrumbs,
   type BreadcrumbsProps as AriaBreadcrumbsProps,
@@ -12,12 +12,13 @@ import { Breadcrumb } from './Breadcrumb'
 import { BreadcrumbsOverflowContext } from './BreadcrumbsOverflowContext'
 import messages from './intl/translations.json'
 import styles from './Breadcrumbs.module.css'
+import { useDoesNotFit } from './useDoesNotFit'
 
 export interface BreadcrumbsProps<T> extends AriaBreadcrumbsProps<T> {
   /**
    * Collapses the breadcrumbs according to the guidelines: when there are more than four `items`,
-   * every breadcrumb except the first and the last is collapsed into a menu. Requires `items` and a
-   * render function as children.
+   * or when they don't fit on one line, every breadcrumb except the first and the last is collapsed
+   * into a menu. Requires `items` and a render function as children.
    * @default false
    */
   collapseOverflow?: boolean
@@ -30,8 +31,11 @@ export interface BreadcrumbsProps<T> extends AriaBreadcrumbsProps<T> {
   renderOverflowItem?: (item: T) => ReactElement
 }
 
-/** Collapse when there are more breadcrumbs than this, per the guidelines. */
+// Collapse when there are more breadcrumbs than this, per the guidelines.
 const COLLAPSE_THRESHOLD = 4
+
+// Only collapse if there are more than 3 items in total
+const MINIMUM_ITEMS = 3
 
 const OVERFLOW_ID = '__midas-breadcrumbs-overflow__'
 
@@ -62,20 +66,38 @@ export const Breadcrumbs = <T extends object>({
     )
   }
 
-  const displayItems = useMemo(() => {
-    if (!items || !collapseOverflow) return items
+  const allItems = useMemo(
+    () => (items ? Array.from(items) : undefined),
+    [items],
+  )
 
-    const all = Array.from(items)
-    if (all.length <= COLLAPSE_THRESHOLD) return all
+  const canCollapse =
+    collapseOverflow &&
+    typeof children === 'function' &&
+    !!allItems &&
+    allItems.length > MINIMUM_ITEMS
+
+  const exceedsThreshold = canCollapse && allItems.length > COLLAPSE_THRESHOLD
+
+  // Only measure when the item count alone doesn't already collapse the breadcrumbs
+  const shouldMeasure = canCollapse && !exceedsThreshold
+  const listRef = useRef<HTMLOListElement>(null)
+  const measureRef = useRef<HTMLOListElement>(null)
+  const doesNotFit = useDoesNotFit(listRef, measureRef, shouldMeasure)
+
+  const isCollapsed = exceedsThreshold || (shouldMeasure && doesNotFit)
+
+  const displayItems = useMemo(() => {
+    if (!allItems || !isCollapsed) return allItems
 
     const overflow: OverflowEntry<T> = {
       [OVERFLOW_ID]: true,
       id: OVERFLOW_ID,
-      items: all.slice(1, -1),
+      items: allItems.slice(1, -1),
     }
 
-    return [all[0], overflow, all[all.length - 1]]
-  }, [items, collapseOverflow])
+    return [allItems[0], overflow, allItems[allItems.length - 1]]
+  }, [allItems, isCollapsed])
 
   const renderItem = (item: T | OverflowEntry<T>): ReactNode => {
     if (isOverflowEntry<T>(item)) {
@@ -109,17 +131,40 @@ export const Breadcrumbs = <T extends object>({
   }
 
   return (
-    <AriaBreadcrumbs
-      className={clsx(styles.container, className)}
-      // React Aria marks every breadcrumb as disabled, the current one
-      // included, so only the list can tell a disabled trail apart
-      data-disabled={isDisabled || undefined}
-      items={displayItems as Iterable<T> | undefined}
-      onAction={onAction}
-      isDisabled={isDisabled}
-      {...rest}
-    >
-      {typeof children === 'function' ? renderItem : children}
-    </AriaBreadcrumbs>
+    <>
+      <AriaBreadcrumbs
+        ref={listRef}
+        className={clsx(
+          styles.container,
+          collapseOverflow && styles.fullWidth,
+          className,
+        )}
+        // React Aria marks every breadcrumb as disabled, the current one
+        // included, so only the list can tell a disabled trail apart
+        data-disabled={isDisabled || undefined}
+        items={displayItems as Iterable<T> | undefined}
+        onAction={onAction}
+        isDisabled={isDisabled}
+        {...rest}
+      >
+        {typeof children === 'function' ? renderItem : children}
+      </AriaBreadcrumbs>
+      {shouldMeasure ? (
+        // Hidden, non-wrapping copy of the full list, used to measure the width it needs
+        <div
+          aria-hidden
+          inert
+          className={styles.measure}
+        >
+          <AriaBreadcrumbs
+            ref={measureRef}
+            className={clsx(styles.container, className)}
+            items={allItems}
+          >
+            {children}
+          </AriaBreadcrumbs>
+        </div>
+      ) : null}
+    </>
   )
 }
