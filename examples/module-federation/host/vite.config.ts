@@ -1,22 +1,27 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { federation } from '@module-federation/vite'
-import { reactOnly, shared } from '../shared'
+import { shared, withoutMidas } from '../shared'
 
 export default defineConfig({
   root: import.meta.dirname,
   define: {
-    'import.meta.env.VITE_REACT_ONLY': JSON.stringify(reactOnly),
+    'import.meta.env.VITE_WITHOUT_MIDAS': JSON.stringify(withoutMidas),
   },
   plugins: [
     react(),
     federation({
       name: 'host',
       remotes: {
-        remote: {
+        cases: {
           type: 'module',
-          name: 'remote',
+          name: 'cases',
           entry: 'http://localhost:5001/remoteEntry.js',
+        },
+        reports: {
+          type: 'module',
+          name: 'reports',
+          entry: 'http://localhost:5002/remoteEntry.js',
         },
       },
       shared,

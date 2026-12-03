@@ -1,28 +1,52 @@
-# Module Federation + @midas-ds/components
+# Module Federation + React Router + @midas-ds
 
-Two apps on one page with [`@module-federation/vite`](https://module-federation.io/guide/basic/vite.html): a host (the shell) on port 5000, and a remote on port 5001 that exposes a widget with a `DatePicker`, a `Select` and a toast button. The host renders the widget on the page and inside a Midas `Modal`.
+A host and two micro frontends with [`@module-federation/vite`](https://module-federation.io/guide/basic/vite.html) and React Router, set up as the [micro frontends guide](https://designsystem.migrationsverket.se/dev/micro-frontends/) describes.
 
-It follows the [micro frontends guide](https://designsystem.migrationsverket.se/dev/micro-frontends/):
+| App       | Port | Mounted on   | Exposes           |
+| --------- | ---- | ------------ | ----------------- |
+| `host`    | 5000 | `/`          |                   |
+| `cases`   | 5001 | `/arenden`   | `./menu`, `./App` |
+| `reports` | 5002 | `/statistik` | `./menu`, `./App` |
 
-- React, `@midas-ds/components`, `react-aria-components`, `react-aria` and `react-stately` are shared as singletons (`shared.ts`)
-- only the host imports `default.css` and renders `I18nProvider` and `GlobalToastRegion`
-- the remote imports `default.css` only in `standalone.tsx`, which is used when it runs on its own
+## How it fits together
+
+**The host** owns the page: `default.css`, the `@midas-ds/layout` shell, the router, `I18nProvider` and `GlobalToastRegion`. It decides where each micro frontend is mounted (`host/src/mfes.ts`).
+
+**Each micro frontend** owns its menu and its pages:
+
+- `./menu` is a section title and menu items, with paths relative to wherever it's mounted (`cases/src/menu.tsx`). The host loads every menu on startup and renders them as sections in its sidebar.
+- `./App` is the micro frontend's `<Routes>`. The host renders it on `<basePath>/*` and passes it `basePath`.
+
+The contract between them is `mfe.ts`.
+
+**Links inside a micro frontend** are relative to its own root, so it works wherever it's mounted:
+
+- React Router's own `<Routes>`, `useNavigate()` and `<Link>` are relative already.
+- Midas components that take an `href`, like `Link`, `LinkButton` and table rows, go through `MfeRouterProvider`. It maps `href="nytt"` to `<basePath>/nytt` and `href="."` to the micro frontend's start page.
+
+**If a micro frontend is down**, the host leaves out its menu and routes and keeps working.
+
+**Shared as singletons** (`shared.ts`): React, React Router, `@midas-ds/components`, `@midas-ds/layout`, `react-aria-components`, `react-aria` and `react-stately`. React Router has to be shared, or the micro frontends' routes don't run inside the host's router.
 
 ## Run
 
 ```bash
 npm install
-npm start               # builds both apps, then serves them
+npm start               # builds all three apps, then serves them
 ```
 
-Open http://localhost:5000. The remote's date field follows the host's locale (`ÅÅÅÅ-MM-DD`), its toasts show in the host's toast region, and its `Select` opens inside the host's modal.
+Open http://localhost:5000. Try:
 
-To see what breaks when only React is shared:
+- **Ärenden → Nytt ärende:** the date field follows the host's locale (`ÅÅÅÅ-MM-DD`). Submitting shows a toast in the host's toast region and navigates back to the list.
+- **A row in the case list:** opens the case, client side, via a relative `href`.
+- **Stop one micro frontend** and reload: its section disappears and the rest keeps working.
+
+Each micro frontend also runs on its own, with its own router and providers (`standalone.tsx`): http://localhost:5001 and http://localhost:5002.
+
+To see what breaks when Midas isn't shared:
 
 ```bash
-npm run start:react-only
+npm run start:without-midas
 ```
 
-The remote then runs its own copy of Midas: its date field uses the browser's language, its toasts never show, and its `Select` doesn't open inside the modal. In development builds, Midas also warns in the console that several copies are running.
-
-The remote alone is at http://localhost:5001.
+Routing still works, but each micro frontend runs its own copy of Midas: its date fields use the browser's language, its toasts never show, and in development builds Midas warns in the console that several copies are running.

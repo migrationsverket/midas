@@ -3,18 +3,21 @@ import react from '@vitejs/plugin-react'
 import { federation } from '@module-federation/vite'
 import { shared } from '../shared'
 
-const port = 5001
+const port = 5002
 
 export default defineConfig({
   root: import.meta.dirname,
-  // The host loads the remote's chunks from this origin
+  // The host loads this micro frontend's chunks from this origin
   base: `http://localhost:${port}/`,
   plugins: [
     react(),
     federation({
-      name: 'remote',
+      name: 'reports',
       filename: 'remoteEntry.js',
-      exposes: { './Widget': './src/Widget.tsx' },
+      exposes: {
+        './menu': './src/menu.tsx',
+        './App': './src/App.tsx',
+      },
       shared,
       dts: false,
     }),

@@ -10,5 +10,12 @@
     "skipLibCheck": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["shared.ts", "host", "remote"]
+  "include": [
+    "shared.ts",
+    "mfe.ts",
+    "MfeRouterProvider.tsx",
+    "host",
+    "cases",
+    "reports"
+  ]
 }
