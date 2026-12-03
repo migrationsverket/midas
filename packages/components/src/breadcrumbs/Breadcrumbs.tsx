@@ -15,10 +15,12 @@ import styles from './Breadcrumbs.module.css'
 
 export interface BreadcrumbsProps<T> extends AriaBreadcrumbsProps<T> {
   /**
-   * When the number of `items` exceeds this value, every breadcrumb except the first and the last
-   * is collapsed into a menu. Requires `items` and a render function as children.
+   * Collapses the breadcrumbs according to the guidelines: when there are more than four `items`,
+   * every breadcrumb except the first and the last is collapsed into a menu. Requires `items` and a
+   * render function as children.
+   * @default false
    */
-  maxVisibleItems?: number
+  collapseOverflow?: boolean
   /**
    * Custom rendering of a collapsed item in the overflow menu. Receives the same item as the
    * children render function and must return a `MenuItem`. Only needed when the breadcrumbs don't
@@ -27,6 +29,9 @@ export interface BreadcrumbsProps<T> extends AriaBreadcrumbsProps<T> {
    */
   renderOverflowItem?: (item: T) => ReactElement
 }
+
+/** Collapse when there are more breadcrumbs than this, per the guidelines. */
+const COLLAPSE_THRESHOLD = 4
 
 const OVERFLOW_ID = '__midas-breadcrumbs-overflow__'
 
@@ -39,7 +44,7 @@ export const Breadcrumbs = <T extends object>({
   className,
   items,
   children,
-  maxVisibleItems,
+  collapseOverflow = false,
   renderOverflowItem,
   onAction,
   isDisabled,
@@ -48,20 +53,20 @@ export const Breadcrumbs = <T extends object>({
   const strings = useLocalizedStringFormatter(messages)
 
   if (
-    maxVisibleItems !== undefined &&
+    collapseOverflow &&
     (!items || typeof children !== 'function') &&
     process.env.NODE_ENV === 'development'
   ) {
     console.warn(
-      'Breadcrumbs: maxVisibleItems only works together with items and a render function as children.',
+      'Breadcrumbs: collapseOverflow only works together with items and a render function as children.',
     )
   }
 
   const displayItems = useMemo(() => {
-    if (!items || maxVisibleItems === undefined) return items
+    if (!items || !collapseOverflow) return items
 
     const all = Array.from(items)
-    if (all.length <= maxVisibleItems || all.length < 3) return all
+    if (all.length <= COLLAPSE_THRESHOLD) return all
 
     const overflow: OverflowEntry<T> = {
       [OVERFLOW_ID]: true,
@@ -70,7 +75,7 @@ export const Breadcrumbs = <T extends object>({
     }
 
     return [all[0], overflow, all[all.length - 1]]
-  }, [items, maxVisibleItems])
+  }, [items, collapseOverflow])
 
   const renderItem = (item: T | OverflowEntry<T>): ReactNode => {
     if (isOverflowEntry<T>(item)) {

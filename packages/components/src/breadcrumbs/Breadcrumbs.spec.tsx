@@ -82,7 +82,7 @@ describe('given a disabled Breadcrumbs', async () => {
   })
 })
 
-describe('given a Breadcrumbs with more items than maxVisibleItems', async () => {
+describe('given a Breadcrumbs with collapseOverflow and more than four items', async () => {
   it('should show only the first and last breadcrumbs and an overflow menu trigger', async () => {
     const { getByRole } = await render(<Overflow />)
 
@@ -114,11 +114,20 @@ describe('given a Breadcrumbs with more items than maxVisibleItems', async () =>
   })
 })
 
-describe('given a Breadcrumbs with no more items than maxVisibleItems', async () => {
+describe('given a Breadcrumbs with collapseOverflow and four items', async () => {
   it('should render every breadcrumb', async () => {
-    const { getByRole } = await render(<Overflow maxVisibleItems={5} />)
+    const { getByRole } = await render(
+      <Overflow
+        items={[
+          { title: 'Start', href: '#' },
+          { title: 'Jag vill förlänga', href: '#' },
+          { title: 'Arbete', href: '#' },
+          { title: 'Anställd', href: '#' },
+        ]}
+      />,
+    )
 
-    await expect.poll(() => getByRole('listitem').all()).toHaveLength(5)
+    await expect.poll(() => getByRole('listitem').all()).toHaveLength(4)
     await expect
       .element(getByRole('button', { name: 'More breadcrumbs' }))
       .not.toBeInTheDocument()
@@ -141,7 +150,7 @@ describe('given a Breadcrumbs with custom overflow menu items', async () => {
 
 describe('given a Breadcrumb with an href', async () => {
   it('should render its children as a link', async () => {
-    const { getByRole } = await render(<Overflow maxVisibleItems={5} />)
+    const { getByRole } = await render(<Overflow collapseOverflow={false} />)
 
     await expect
       .element(getByRole('link', { name: 'Arbete' }))

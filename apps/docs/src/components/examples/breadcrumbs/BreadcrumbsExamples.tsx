@@ -12,7 +12,7 @@ export const CollapsedBreadcrumbsExample = () => (
   <div className='card'>
     <Breadcrumbs
       items={items}
-      maxVisibleItems={4}
+      collapseOverflow
     >
       {item => (
         <Breadcrumb

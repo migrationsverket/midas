@@ -53,7 +53,7 @@ const overflowItems: Item[] = [
 
 export const Overflow: Story = {
   args: {
-    maxVisibleItems: 4,
+    collapseOverflow: true,
     items: overflowItems,
     children: item => (
       <Breadcrumb
@@ -68,7 +68,7 @@ export const Overflow: Story = {
 
 export const OverflowWithCustomMenuItems: Story = {
   args: {
-    maxVisibleItems: 4,
+    collapseOverflow: true,
     items: overflowItems,
     renderOverflowItem: item => (
       <MenuItem
