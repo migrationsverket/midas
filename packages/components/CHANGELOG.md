@@ -1,3 +1,18 @@
+## 17.39.2 (2026-12-03)
+
+### 🩹 Fixes
+
+- **components,breadcrumbs:** grey out the current page and separators in a disabled trail ([fabc9cf19f7](https://github.com/migrationsverket/midas/commit/fabc9cf19f7))
+- **components,breadcrumbs:** style the current page as plain text ([04ec4952301](https://github.com/migrationsverket/midas/commit/04ec4952301))
+
+### 📖 Documentation changes
+
+- **components,combobox:** show server-side filtering, defaultItems and search on name and code ([639548730e6](https://github.com/migrationsverket/midas/commit/639548730e6))
+
+### 🧪 Tests updated
+
+- **components,combobox:** cover filtering of static and server-filtered lists ([74c414dbd0d](https://github.com/migrationsverket/midas/commit/74c414dbd0d))
+
 ## 17.39.1 (2026-12-02)
 
 ### 🩹 Fixes

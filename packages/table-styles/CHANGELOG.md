@@ -1,3 +1,9 @@
+## 2.2.28 (2026-12-03)
+
+### 🧱 Updated Dependencies
+
+- Updated components to 17.39.2
+
 ## 2.2.27 (2026-12-02)
 
 ### 🩹 Fixes
