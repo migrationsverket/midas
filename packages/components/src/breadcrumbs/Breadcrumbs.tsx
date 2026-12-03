@@ -14,6 +14,9 @@ export const Breadcrumbs = <T extends object>({
   return (
     <AriaBreadcrumbs
       className={clsx(styles.container, className)}
+      // React Aria marks every breadcrumb as disabled, the current one
+      // included, so only the list can tell a disabled trail apart
+      data-disabled={rest.isDisabled || undefined}
       {...rest}
     />
   )

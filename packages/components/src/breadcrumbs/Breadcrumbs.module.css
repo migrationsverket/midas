@@ -24,6 +24,19 @@
       color: CanvasText;
     }
   }
+
+  /* In a disabled trail it stays plain text, in the disabled color */
+  &[data-disabled] li[data-current='true'] [aria-current='page'] {
+    color: var(--midas-text-disabled);
+
+    @media (forced-colors: active) {
+      color: GrayText;
+    }
+  }
+
+  &[data-disabled] .separator {
+    color: var(--midas-text-disabled);
+  }
 }
 
 .separator {
