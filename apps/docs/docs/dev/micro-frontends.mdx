@@ -18,8 +18,8 @@ Kort sammanfattat:
 - Håll alla appar på samma major-version av Midas, och uppdatera skalet först.
 
 I [exemplet på GitHub](https://github.com/migrationsverket/midas/tree/main/examples/module-federation)
-finns ett skal och en remote som är uppsatta på det här sättet. Där kan du också se vad som händer
-när bara React delas.
+finns ett skal och två micro frontends med React Router som är uppsatta på det här sättet. Där kan
+du också se vad som händer när Midas inte delas.
 
 ## Dela Midas som singleton
 
@@ -52,7 +52,8 @@ export default defineConfig({
 
 `shared` ser likadan ut med `@module-federation/enhanced` för webpack och Rspack.
 
-Använder ni `@midas-ds/layout` delar ni även det på samma sätt.
+Använder ni `@midas-ds/layout` eller React Router delar ni även dem på samma sätt, se
+[Routing](#routing).
 
 ### Varför `requiredVersion`?
 
@@ -126,9 +127,62 @@ Rendera följande en gång, i skalet. Remotes som delar Midas med skalet använd
 
 - `I18nProvider`, se [Lokalisering](./localization.mdx)
 - `GlobalToastRegion`. Remotes anropar `toastQueue.add()` som vanligt.
-- `RouterProvider`, se [Routing på klientnivå](./client-side-routing.mdx)
+- `RouterProvider`, se [Routing på klientnivå](./client-side-routing.mdx). Har remotes egna
+  routes behöver de också en egen, se [Routing](#routing).
 - `ColorSchemeSwitch`, se [Mörkt läge](./dark-mode.mdx). Den sätter `data-color-scheme` på
   `<html>`, så flera reglage på samma sida skriver över varandra.
+
+## Routing
+
+Har remotes egna sidor kan skalet montera var och en på en egen sökväg, och låta remoten
+ansvara för allt under den:
+
+- Dela `react-router` som singleton. Annars körs remotens routes inte i skalets router.
+- Skalet bestämmer var remoten monteras, till exempel `/arenden/*`, och skickar sökvägen till
+  remoten.
+- Remoten exponerar sina menyval med sökvägar relativt till sin egen rot. Skalet lägger dem under
+  sökvägen och renderar dem i sin navigering, till exempel som en `NavigationSection` i
+  `@midas-ds/layout`.
+- Remotens routes är relativa, så den fungerar oavsett var den monteras.
+
+Midas-komponenter med `href`, som `Link`, `LinkButton` och tabellrader, navigerar via
+`RouterProvider`. Skalets `RouterProvider` tolkar relativa länkar från skalets rot, så ge varje
+remote en egen som utgår från den sökväg skalet monterade den på:
+
+```tsx title="remote/src/App.tsx"
+import { Route, Routes, useNavigate } from 'react-router'
+import { RouterProvider } from '@midas-ds/components'
+
+export default function App({ basePath }: { basePath: string }) {
+  const navigate = useNavigate()
+  const href = (to: string) => {
+    if (to.startsWith('/')) return to
+    if (to === '.') return basePath || '/'
+    return `${basePath}/${to}`
+  }
+
+  return (
+    <RouterProvider
+      navigate={to => navigate(href(to))}
+      useHref={href}
+    >
+      <Routes>
+        <Route
+          index
+          element={<CaseList />}
+        />
+        <Route
+          path='nytt'
+          element={<NewCase />}
+        />
+      </Routes>
+    </RouterProvider>
+  )
+}
+```
+
+Då går `<LinkButton href='nytt'>` till `/arenden/nytt` och `<Link href='.'>` till remotens
+startsida.
 
 ## Versioner
 
