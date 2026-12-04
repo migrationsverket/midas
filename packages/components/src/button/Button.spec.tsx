@@ -7,8 +7,13 @@ import { render } from '../../test-utils'
 import { Button } from './Button'
 import { ButtonContext } from '../aria'
 
-const { Primary, Secondary, Unavailable, UnavailableWithPopover } =
-  composeStories(stories)
+const {
+  Primary,
+  Secondary,
+  Unavailable,
+  UnavailableWithPopover,
+  UnavailableUntilReady,
+} = composeStories(stories)
 
 describe('given a basic Button', async () => {
   it('should have focus when clicked', async () => {
@@ -145,9 +150,33 @@ describe('given an unavailable Button', async () => {
     await userEvent.click(button)
     // The popover renders in a portal, outside the render container
     await expect
-      .element(
-        page.getByRole('dialog').getByText(/Registrera de handlingar/),
-      )
+      .element(page.getByRole('dialog').getByText(/Registrera de handlingar/))
       .toBeVisible()
+  })
+})
+
+describe('given a Button that is unavailable until the user is ready', async () => {
+  it('should explain why while unavailable, and act once available', async () => {
+    const { getByRole, getByText } = await render(<UnavailableUntilReady />)
+
+    const button = getByRole('button', { name: 'Flytta ärende' })
+    await userEvent.click(button)
+    await expect
+      .element(page.getByRole('dialog', { name: 'Flytta ärende' }))
+      .toBeVisible()
+    await expect.element(getByRole('status')).toHaveTextContent('')
+
+    await userEvent.keyboard('{Escape}')
+    await userEvent.click(getByText('Alla handlingar är registrerade'))
+    await expect.element(button).not.toHaveAttribute('data-unavailable')
+    await expect.element(button).not.toHaveAttribute('aria-describedby')
+
+    await userEvent.click(button)
+    await expect
+      .element(getByRole('status'))
+      .toHaveTextContent('Ärendet är flyttat')
+    await expect
+      .element(page.getByText(/Registrera de handlingar som saknas/))
+      .not.toBeInTheDocument()
   })
 })
