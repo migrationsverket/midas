@@ -58,6 +58,16 @@
       "disabled": {
         "$value": "light-dark({color.black.opacity5},{color.white.opacity13})",
         "$description": "Disabled state för knappar"
+      },
+      "unavailable": {
+        "base": {
+          "$value": "light-dark({color.black.opacity5}, {color.white.opacity13})",
+          "$description": "Bakgrund för knappar som ser otillgängliga ut men går att trycka på, till exempel för att visa varför handlingen inte kan utföras"
+        },
+        "hover": {
+          "$value": "light-dark({color.black.opacity5}, {color.white.opacity15})",
+          "$description": "Hover state för otillgängliga knappar"
+        }
       }
     },
     "border": {
