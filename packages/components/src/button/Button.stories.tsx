@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ArrowRight, Plus, X } from 'lucide-react'
+import { useRef, useState } from 'react'
 import { Button, ButtonProps } from './Button'
+import { Checkbox } from '../checkbox'
 import { DialogTrigger } from '../modal'
 import { Popover } from '../popover'
 import { Text } from '../text'
@@ -175,6 +177,70 @@ export const UnavailableWithPopover: Story = {
       </span>
     </>
   ),
+}
+
+/** One button whose press depends on the state: while the action is blocked
+ * it explains why, once it's available it performs the action. The popover is
+ * controlled and anchored with `triggerRef`, so the button itself never
+ * changes and keeps focus when the state changes */
+export const UnavailableUntilReady: Story = {
+  tags: ['!snapshot'],
+  args: { children: 'Flytta ärende' },
+  parameters: { layout: 'centered' },
+  render: function Render(args) {
+    const [isReady, setIsReady] = useState(false)
+    const [isExplanationOpen, setIsExplanationOpen] = useState(false)
+    const [isMoved, setIsMoved] = useState(false)
+    const triggerRef = useRef<HTMLButtonElement>(null)
+
+    return (
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'start',
+          gap: '1rem',
+        }}
+      >
+        <Checkbox
+          isSelected={isReady}
+          onChange={setIsReady}
+        >
+          Alla handlingar är registrerade
+        </Checkbox>
+        <Button
+          {...args}
+          id='move-case'
+          ref={triggerRef}
+          isUnavailable={!isReady}
+          aria-describedby={isReady ? undefined : 'not-ready-reason'}
+          onPress={() =>
+            isReady ? setIsMoved(true) : setIsExplanationOpen(true)
+          }
+        />
+        <span
+          id='not-ready-reason'
+          hidden
+        >
+          Ärendet kan inte flyttas förrän alla handlingar är registrerade
+        </span>
+        <Popover
+          triggerRef={triggerRef}
+          // Outside a DialogTrigger the popover isn't named after its trigger
+          aria-labelledby='move-case'
+          isOpen={isExplanationOpen}
+          onOpenChange={setIsExplanationOpen}
+          placement='bottom'
+        >
+          <Text>
+            Ärendet kan inte flyttas förrän alla handlingar är registrerade.
+            Registrera de handlingar som saknas och försök igen.
+          </Text>
+        </Popover>
+        <Text role='status'>{isMoved ? 'Ärendet är flyttat' : ''}</Text>
+      </div>
+    )
+  },
 }
 
 /** Shown on the components index in the docs, hidden from Storybook */
