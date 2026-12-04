@@ -2,6 +2,10 @@
   display: flex;
   flex-direction: column;
   align-self: stretch;
+
+  /* Fills its container like the other fields, also in one that sizes
+   * to its content, such as a flex row */
+  width: 100%;
 }
 
 .triggerContainer {
@@ -56,17 +60,6 @@
     gap: var(--midas-space-small);
     padding-left: var(--midas-space-small);
     padding-right: var(--midas-space-small);
-
-    .selectValue {
-      /* .selectValue's default max-width subtracts a fixed
-       * --midas-space-150 (48px), sized for large/medium triggers that
-       * are typically much wider — on a compact trigger that leaves
-       * almost no room for text. Content here is always short
-       * (an abbreviated month or a year), so it doesn't need clamping.
-       * Font size stays the default (font-size-30) per Figma dev mode —
-       * only the listbox items use the smaller font-size-20. */
-      max-width: none;
-    }
   }
 
   &:focus-visible {
@@ -117,10 +110,15 @@
   color: var(--midas-text-primary);
   font-family: var(--midas-typography-font-family);
   line-height: var(--midas-typography-line-height-30);
-  max-width: calc(100% - var(--midas-space-150));
+
+  /* Shrinks like any flex item, so the value is cut off only when the
+   * trigger has no room for it. The chevron has its own space in the
+   * trigger, so nothing needs to be reserved for it here */
+  min-width: 0;
 
   .placeholder {
     display: flex;
+    min-width: 0;
   }
 
   &[data-disabled] {
