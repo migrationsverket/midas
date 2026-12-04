@@ -7,6 +7,14 @@ import { childrenSource } from '../utils/childrenSource'
 type Item = { title: string; href: string }
 type Story = StoryObj<typeof Breadcrumbs<Item>>
 
+const items: Item[] = [
+  { title: 'Start', href: '#' },
+  { title: 'Jag vill förlänga', href: '#' },
+  { title: 'Arbete', href: '#' },
+  { title: 'Anställd', href: '#' },
+  { title: 'Ansök', href: '#' },
+]
+
 export default {
   component: Breadcrumbs,
   subcomponents: { Breadcrumb, Link },
@@ -15,29 +23,58 @@ export default {
   parameters: childrenSource(
     'Breadcrumbs',
     `{item => (
-  <Breadcrumb id={item.title}>
-    <Link href={item.href}>{item.title}</Link>
+  <Breadcrumb
+    id={item.title}
+    href={item.href}
+  >
+    {item.title}
   </Breadcrumb>
 )}`,
   ),
   args: {
-    items: [
-      { title: 'Jag vill förlänga', href: '#' },
-      { title: 'Arbete', href: '#' },
-      { title: 'Anställd', href: '#' },
-    ],
     children: item => (
-      <Breadcrumb id={item.title}>
-        <Link href={item.href}>{item.title}</Link>
+      <Breadcrumb
+        id={item.title}
+        href={item.href}
+      >
+        {item.title}
       </Breadcrumb>
     ),
   },
 } satisfies Meta<typeof Breadcrumbs<Item>>
 
-export const Primary: Story = {}
+/**
+ * Non collapsing breadcrumbs with three items
+ */
+export const Primary: Story = {
+  args: {
+    items: items.slice(0, 3),
+  },
+}
 
 export const Disabled: Story = {
   args: {
+    items: items.slice(0, 3),
     isDisabled: true,
+  },
+}
+
+/**
+ * Four items with collapseOverflow will automatically collapse on smaller screens
+ */
+export const FourItems: Story = {
+  args: {
+    collapseOverflow: true,
+    items: items.slice(0, 4),
+  },
+}
+
+/**
+ * Five items with collapseOverflow will collapse on all screens
+ */
+export const FiveItems: Story = {
+  args: {
+    collapseOverflow: true,
+    items: items.slice(0, 5),
   },
 }
