@@ -1,13 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
 import { User } from 'lucide-react'
-import { userEvent } from 'vitest/browser'
+import { page, userEvent } from 'vitest/browser'
 import { composeStories } from '@storybook/react-vite'
 import * as stories from './Button.stories'
 import { render } from '../../test-utils'
 import { Button } from './Button'
 import { ButtonContext } from '../aria'
 
-const { Primary, Secondary } = composeStories(stories)
+const { Primary, Secondary, Unavailable, UnavailableWithPopover } =
+  composeStories(stories)
 
 describe('given a basic Button', async () => {
   it('should have focus when clicked', async () => {
@@ -81,5 +82,72 @@ describe('given a Button with an icon in a container too narrow for it', async (
       width: 20,
       height: 20,
     })
+  })
+})
+
+/** Resolves a theme variable the way the browser does, for comparing colors */
+const resolveColor = (variable: string) => {
+  const probe = document.createElement('span')
+  probe.style.color = `var(${variable})`
+  document.body.append(probe)
+  const color = getComputedStyle(probe).color
+  probe.remove()
+  return color
+}
+
+describe('given an unavailable Button', async () => {
+  it('should stay enabled and focusable, without aria-disabled', async () => {
+    const { getByRole } = await render(<Unavailable />)
+
+    const button = getByRole('button')
+    await expect.element(button).toBeEnabled()
+    await expect.element(button).not.toHaveAttribute('aria-disabled')
+    await expect.element(button).toHaveAttribute('data-unavailable')
+
+    await userEvent.tab()
+    await expect.element(button).toHaveFocus()
+  })
+
+  it('should call onPress', async () => {
+    const onPress = vi.fn()
+    const { getByRole } = await render(<Unavailable onPress={onPress} />)
+
+    await getByRole('button').click()
+    expect(onPress).toHaveBeenCalledOnce()
+  })
+
+  it('should use the unavailable text color', async () => {
+    const { getByRole } = await render(<Unavailable />)
+
+    await expect
+      .element(getByRole('button'))
+      .toHaveStyle({ color: resolveColor('--midas-text-unavailable') })
+  })
+
+  it('should look disabled when it is also disabled', async () => {
+    const { getByRole } = await render(<Unavailable isDisabled />)
+
+    await expect
+      .element(getByRole('button'))
+      .toHaveStyle({ color: resolveColor('--midas-text-disabled') })
+  })
+
+  it('should open the explanation and describe the button with it', async () => {
+    const { getByRole } = await render(<UnavailableWithPopover />)
+
+    const button = getByRole('button', { name: 'Flytta ärende' })
+    await expect
+      .element(button)
+      .toHaveAccessibleDescription(
+        'Ärendet kan inte flyttas förrän alla handlingar är registrerade',
+      )
+
+    await userEvent.click(button)
+    // The popover renders in a portal, outside the render container
+    await expect
+      .element(
+        page.getByRole('dialog').getByText(/Registrera de handlingar/),
+      )
+      .toBeVisible()
   })
 })

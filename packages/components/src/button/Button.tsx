@@ -53,6 +53,17 @@ export interface ButtonProps extends AriaButtonProps {
    * @default 'left'
    */
   iconPlacement?: 'left' | 'right'
+  /**
+   * Makes the button look unavailable while it stays an ordinary button that
+   * can be focused and pressed. Use it when an action is blocked by something
+   * else in the app and pressing the button should explain why, for example
+   * in a `Popover` with `DialogTrigger`. Point `aria-describedby` to the
+   * explanation if it's on the page, so screen readers hear it too.
+   * To block the action completely, use `isDisabled` instead
+   *
+   * @default false
+   */
+  isUnavailable?: boolean
 }
 
 /**
@@ -70,6 +81,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       iconPlacement,
       iconSize,
       isPending,
+      isUnavailable,
       size = 'large',
       variant = 'primary',
       ...rest
@@ -92,6 +104,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             iconPlacement === 'right' && styles.iconRight,
             className,
           )}
+          // Styling only: no aria-disabled, since pressing it does something
+          data-unavailable={isUnavailable || undefined}
           ref={mergedRef}
           {...rest}
         >
