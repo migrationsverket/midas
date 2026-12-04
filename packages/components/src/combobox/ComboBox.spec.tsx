@@ -145,25 +145,28 @@ describe('given a ComboBox with a static list', async () => {
   })
 })
 
-describe('given a ComboBox with static items passed via items', async () => {
-  it('should still filter them by the search text until the next major version', async () => {
+describe('given a ComboBox with items passed via items', async () => {
+  it('should not filter them, since the consumer owns the list (as in React Aria)', async () => {
+    const municipalities = [
+      { id: '1280', name: 'Malmö' },
+      { id: '1480', name: 'Göteborg' },
+    ]
     const { getByRole } = await render(
       <ComboBox
-        label='Frukt'
-        items={[
-          { id: 'apple', name: 'Apple' },
-          { id: 'lemon', name: 'Lemon' },
-        ]}
+        label='Kommun'
+        items={municipalities}
       >
-        {item => <ListBoxItem>{item.name}</ListBoxItem>}
+        {municipality => <ListBoxItem>{municipality.name}</ListBoxItem>}
       </ComboBox>,
     )
 
     await userEvent.click(getByRole('combobox'))
-    await userEvent.keyboard('lem')
+    await userEvent.keyboard('80')
 
-    await expect.element(getByRole('option', { name: 'Lemon' })).toBeVisible()
-    expect(getByRole('option').elements()).toHaveLength(1)
+    await expect
+      .element(getByRole('option', { name: 'Göteborg' }))
+      .toBeVisible()
+    expect(getByRole('option').elements()).toHaveLength(2)
   })
 })
 
