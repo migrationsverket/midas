@@ -169,9 +169,12 @@
   border-color: transparent;
   color: var(--midas-text-unavailable);
 
-  &[data-hovered],
-  &[data-pressed] {
+  &[data-hovered] {
     background-color: var(--midas-button-background-unavailable-hover);
+  }
+
+  &[data-pressed] {
+    background-color: var(--midas-button-background-unavailable-active);
   }
 
   &.secondary {
