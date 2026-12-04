@@ -158,3 +158,30 @@
     border-width: 2px;
   }
 }
+
+/*
+ * Looks unavailable but stays an ordinary button, since pressing it is how
+ * the user finds out why the action is blocked. Last in the file, so it wins
+ * over each variant's hover and pressed styles of the same specificity
+ */
+.button[data-unavailable]:not([data-disabled]) {
+  background-color: var(--midas-button-background-unavailable-base);
+  border-color: transparent;
+  color: var(--midas-text-unavailable);
+
+  &[data-hovered] {
+    background-color: var(--midas-button-background-unavailable-hover);
+  }
+
+  &[data-pressed] {
+    background-color: var(--midas-button-background-unavailable-active);
+  }
+
+  &.secondary {
+    border-color: var(--midas-border-color-unavailable);
+  }
+
+  &:is(.secondary, .tertiary, .iconBtn):not([data-hovered], [data-pressed]) {
+    background-color: transparent;
+  }
+}

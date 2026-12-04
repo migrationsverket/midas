@@ -118,6 +118,10 @@
       "disabled": {
         "$value": "light-dark({color.gray.50}, {color.gray.140})",
         "$description": "Kantlinje f\u00f6r disabled state"
+      },
+      "unavailable": {
+        "$value": "light-dark({color.gray.60}, {color.gray.140})",
+        "$description": "Kantlinje f\u00f6r knappar som ser otillg\u00e4ngliga ut men g\u00e5r att trycka p\u00e5"
       }
     },
     "width": {
@@ -518,6 +522,10 @@
     "disabled": {
       "$value": "light-dark({color.gray.50}, {color.gray.140})",
       "$description": "F\u00e4rg f\u00f6r disabled text"
+    },
+    "unavailable": {
+      "$value": "light-dark({color.gray.150}, {color.gray.40})",
+      "$description": "Textfärg för knappar som ser otillgängliga ut men går att trycka på"
     },
     "warning": {
       "$value": "light-dark({color.signalRed.100}, {color.signalRed.80})",
