@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Plus, X } from 'lucide-react'
-import { Button } from './Button'
+import { ArrowRight, Plus, X } from 'lucide-react'
+import { Button, ButtonProps } from './Button'
+import { DialogTrigger } from '../modal'
+import { Popover } from '../popover'
+import { Text } from '../text'
 
 const meta: Meta<typeof Button> = {
   component: Button,
@@ -81,6 +84,97 @@ export const Danger: Story = {
     children: 'Button',
     variant: 'danger',
   },
+}
+
+export const Unavailable: Story = {
+  args: {
+    isUnavailable: true,
+    children: 'Flytta ärende',
+  },
+}
+
+const variants = ['primary', 'secondary', 'tertiary', 'danger'] as const
+
+/** Every variant in both sizes, with and without an icon, for the visual
+ * tests. The hovered look is only reachable with a pointer */
+export const UnavailableVariants: Story = {
+  tags: ['!autodocs'],
+  render: args => (
+    <div style={{ display: 'grid', gap: '1rem' }}>
+      {(['large', 'medium'] as const).map(size =>
+        variants
+          .map(variant => (
+            <div
+              key={`${size}-${variant}`}
+              style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}
+            >
+              {(
+                [
+                  {},
+                  { icon: Plus },
+                  { icon: ArrowRight, iconPlacement: 'right' },
+                ] satisfies Partial<ButtonProps>[]
+              ).map((iconProps, index) => (
+                <Button
+                  key={index}
+                  {...args}
+                  {...iconProps}
+                  size={size}
+                  variant={variant}
+                  isUnavailable
+                >
+                  Knapp
+                </Button>
+              ))}
+            </div>
+          ))
+          .concat(
+            <Button
+              key={`${size}-icon`}
+              {...args}
+              size={size}
+              variant='icon'
+              icon={X}
+              aria-label='Stäng'
+              isUnavailable
+            >
+              {undefined}
+            </Button>,
+          ),
+      )}
+    </div>
+  ),
+}
+
+/** The app explains why the action is blocked, here in a Popover. The
+ * button stays focusable and pressable, and `aria-describedby` lets screen
+ * readers hear the reason on focus */
+export const UnavailableWithPopover: Story = {
+  args: {
+    isUnavailable: true,
+    children: 'Flytta ärende',
+    'aria-describedby': 'unavailable-reason',
+  },
+  parameters: { layout: 'centered' },
+  render: args => (
+    <>
+      <DialogTrigger>
+        <Button {...args} />
+        <Popover placement='bottom'>
+          <Text>
+            Ärendet kan inte flyttas förrän alla handlingar är registrerade.
+            Registrera de handlingar som saknas och försök igen.
+          </Text>
+        </Popover>
+      </DialogTrigger>
+      <span
+        id='unavailable-reason'
+        hidden
+      >
+        Ärendet kan inte flyttas förrän alla handlingar är registrerade
+      </span>
+    </>
+  ),
 }
 
 /** Shown on the components index in the docs, hidden from Storybook */
