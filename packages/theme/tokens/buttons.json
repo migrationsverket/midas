@@ -65,8 +65,12 @@
           "$description": "Bakgrund för knappar som ser otillgängliga ut men går att trycka på, till exempel för att visa varför handlingen inte kan utföras"
         },
         "hover": {
-          "$value": "light-dark({color.black.opacity5}, {color.white.opacity15})",
+          "$value": "light-dark({color.black.opacity8}, {color.white.opacity17})",
           "$description": "Hover state för otillgängliga knappar"
+        },
+        "active": {
+          "$value": "light-dark({color.black.opacity12}, {color.white.opacity21})",
+          "$description": "Active state för otillgängliga knappar"
         }
       }
     },
