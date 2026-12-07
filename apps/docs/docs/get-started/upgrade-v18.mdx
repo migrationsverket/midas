@@ -1,0 +1,209 @@
+---
+title: Uppgradera till v18
+sidebar_label: Uppgradera till v18
+sidebar_position: 2.6
+description: Vad som ändras i v18 och hur du uppdaterar din kod.
+---
+
+v18 tar bort det som har varit markerat `@deprecated` under v17 och innehåller några ändringar som vi har samlat i [#1109](https://github.com/migrationsverket/midas/issues/1109). Visar din editor inga `@deprecated`-varningar för Midas i din kod har du redan gjort det mesta.
+
+## Så här uppgraderar du
+
+1. Uppdatera till senaste 17.x och åtgärda alla `@deprecated`-varningar. Ersättningarna finns redan i v17, så det går att göra i flera mindre steg.
+2. Uppdatera paketen:
+
+```bash
+npm install @midas-ds/components@18
+```
+
+3. Gå igenom avsnitten nedan för de komponenter du använder.
+
+`@midas-ds/layout` och `@midas-ds/datepicker-styles` går till 1.0 samtidigt, utan breaking changes. Ett versionsintervall som `^0.2.0` tar inte med 1.0, så de paketen behöver du uppdatera uttryckligen:
+
+```bash
+npm install @midas-ds/layout@1 @midas-ds/datepicker-styles@1
+```
+
+## ComboBox
+
+`items` filtreras inte längre efter söktexten. Propen skickas nu vidare till React Arias `ComboBox` och fungerar som där, du styr själv vilka alternativ som visas. Tidigare filtrerades listan ändå, vilket kunde ge en tom lista när servern redan hade filtrerat den.
+
+Ska en statisk lista filtreras när användaren skriver, använd `defaultItems`.
+
+```diff
+- <ComboBox label='Land' items={countries}>
++ <ComboBox label='Land' defaultItems={countries}>
+    {item => <ListBoxItem>{item.name}</ListBoxItem>}
+  </ComboBox>
+```
+
+Filtreras listan på servern kan du skicka resultatet i `items` och ta bort `defaultFilter={() => true}`.
+
+## SearchField
+
+`SearchField` har ingen inbyggd sökknapp längre, och `showButton` och `buttonText` är borttagna. Den inbyggda knappen gick inte att placera eller ändra fritt, och alla sökfält behöver ingen knapp, till exempel när en lista filtreras medan användaren skriver. Med en egen `Button` bestämmer du själv var den hamnar och vad det står på den.
+
+Enter anropar fortfarande `onSubmit`. Behöver du en knapp lägger du en egen `Button` bredvid fältet:
+
+```tsx
+const [query, setQuery] = React.useState('')
+
+<SearchField placeholder='Sök' onChange={setQuery} onSubmit={handleSubmit} />
+<Button onPress={() => handleSubmit(query)}>Sök</Button>
+```
+
+Har du redan `showButton={false}` räcker det att ta bort propen:
+
+```diff
+  <SearchField
+    placeholder='Sök'
+-   showButton={false}
+    onChange={setQuery}
+  />
+```
+
+## Tag och TagGroup
+
+`dismissable` är borttagen, använd `isDismissable`. Booleska props heter `is…` i både Midas och React Aria, som `isDisabled` och `isInvalid`, och `dismissable` var ett undantag.
+
+`type` är borttagen, använd `color`. `type` tog en status som `success` eller `warning`, men tag-färgerna har inget med signalfärgerna att göra och en tagg ska inte se ut att visa en status:
+
+| `type` | `color` |
+|--------|---------|
+| `info` | `sky` |
+| `success` | `mint` |
+| `important` | `cream` |
+| `warning` | `pippin` |
+
+De gamla färgnamnen är borttagna. Namn som `green` och `red` läses lätt som bra och dåligt, medan de nya namnen inte är värdeladdade. Det är din tjänst som bestämmer vad en färg betyder. De gamla och nya namnen har sett likadana ut sedan 17.13, så utseendet ändras inte:
+
+| Borttagen | Använd |
+|-----------|--------|
+| `blue` | `sky` |
+| `green` | `mint` |
+| `yellow` | `cream` |
+| `lagoonblue` | `lagoon` |
+| `purple` | `lavender` |
+| `orange` | `peach` |
+| `red` | `pippin` |
+
+`TagGroup` kräver nu en `TagList` runt taggarna. Det är samma uppbyggnad som i React Aria. Tidigare lade vi till `TagList` automatiskt, vilket dolde strukturen.
+
+Tidigare:
+
+```tsx
+<TagGroup aria-label='Taggar'>
+  <Tag>Ny</Tag>
+</TagGroup>
+```
+
+Nu:
+
+```tsx
+<TagGroup aria-label='Taggar'>
+  <TagList>
+    <Tag>Ny</Tag>
+  </TagList>
+</TagGroup>
+```
+
+## Card
+
+`CardActionArea` är borttagen. Den gjorde hela kortet till en knapp, så rubrik, text och andra knappar hamnade inuti knappen. En skärmläsare läser då upp allt som en enda lång knapptext, och knappar inuti en knapp fungerar inte. Använd `CardActions` med en eller flera knappar, eller `CardLink` om hela kortet ska vara en länk. Se [Card](/components/card) för exempel.
+
+`CardActions` fungerar inte längre inuti `CardContent`. Sedan 17.14 har handlingarna en egen plats i kortet, under innehållet. Lägg den direkt i `Card`:
+
+Tidigare:
+
+```tsx
+<Card>
+  <CardContent>
+    <CardTitle>Rubrik</CardTitle>
+    <CardActions>
+      <Button>Öppna</Button>
+    </CardActions>
+  </CardContent>
+</Card>
+```
+
+Nu:
+
+```tsx
+<Card>
+  <CardContent>
+    <CardTitle>Rubrik</CardTitle>
+  </CardContent>
+  <CardActions>
+    <Button>Öppna</Button>
+  </CardActions>
+</Card>
+```
+
+## Accordion
+
+`hasBackground` är borttagen, använd `contentBackground`.
+
+Innehållet i ett `AccordionItem` har en neutral bakgrund som standard. Ska statusfärgen från `type` fortsätta in i innehållet sätter du `contentBackground='inherit'`. Det motsvarar det gamla `hasBackground={false}`:
+
+```diff
+- <AccordionItem title='Rubrik' type='info' hasBackground={false}>
++ <AccordionItem title='Rubrik' type='info' contentBackground='inherit'>
+```
+
+Har du `hasBackground` eller `hasBackground={true}` tar du bara bort den, eftersom neutral bakgrund redan är standard.
+
+Det gamla namnet sa bara att bakgrunden försvann, inte vad som syntes i stället. Det nya säger vilken bakgrund du får.
+
+## ColorSchemeSwitch
+
+`defaultValue` är borttagen, använd `defaultScheme`. Ett `Set` var en intern detalj som läckte ut i API:et, och det finns bara ett färgschema åt gången, så `defaultScheme` tar ett enskilt värde:
+
+```diff
+- <ColorSchemeSwitch defaultValue={new Set(['dark'])} />
++ <ColorSchemeSwitch defaultScheme='dark' />
+```
+
+## Borttagna typer
+
+Props-typer heter `<Komponent>Props`, som i React Aria. De här hade andra namn:
+
+| Borttagen | Använd |
+|-----------|--------|
+| `MidasButton` | `ButtonProps` |
+| `MidasPopoverProps` | `PopoverProps` |
+| `MVDSRadioGroupProps` | `RadioGroupProps` |
+
+## Tokens
+
+`@midas-ds/theme` går till 4.0 och de gamla tokennamnen tas bort. Använder du någon av dem direkt i din CSS byter du till det nya namnet. Värdena är desamma.
+
+`spacing` och `size` användes tidigare om vartannat. Nu är `space` avstånd mellan saker, `size` är bredd och höjd, och den numrerade skalan som båda bygger på heter `base`.
+
+| Borttagen | Använd |
+|-----------|--------|
+| `--midas-spacing-xsmall` … `--midas-spacing-xlarge` | `--midas-space-xsmall` … `--midas-space-xlarge` |
+| `--midas-spacing-10` | `--midas-space-10` |
+| `--midas-spacing-20` | `--midas-space-xsmall` |
+| `--midas-spacing-30` | `--midas-space-small` |
+| `--midas-spacing-40` | `--midas-space-60` |
+| `--midas-spacing-50` | `--midas-space-medium` |
+| `--midas-spacing-60` | `--midas-space-large` |
+| `--midas-spacing-70` | `--midas-space-xlarge` |
+| `--midas-spacing-80` | `--midas-space-130` |
+| `--midas-spacing-90` | `--midas-space-150` |
+| `--midas-size-00` … `--midas-size-150` | `--midas-base-00` … `--midas-base-150` |
+| `--midas-size-control-sm` | `--midas-size-control-md` |
+
+För `--midas-size-*` med siffror finns oftast en `--midas-space-*` eller `--midas-size-*` med ett namn som beskriver användningen, till exempel `--midas-size-icon`. Se [tokens för utvecklare](/get-started/contribute/tokens/dev-tokens) för hela listan.
+
+Tag-tokens har fått samma namn som färgerna i `Tag`, av samma skäl:
+
+| Borttagen | Använd |
+|-----------|--------|
+| `--midas-tag-blue-*` | `--midas-tag-sky-*` |
+| `--midas-tag-green-*` | `--midas-tag-mint-*` |
+| `--midas-tag-yellow-*` | `--midas-tag-cream-*` |
+| `--midas-tag-lagoonblue-*` | `--midas-tag-lagoon-*` |
+| `--midas-tag-purple-*` | `--midas-tag-lavender-*` |
+| `--midas-tag-orange-*` | `--midas-tag-peach-*` |
+| `--midas-tag-red-*` | `--midas-tag-pippin-*` |
