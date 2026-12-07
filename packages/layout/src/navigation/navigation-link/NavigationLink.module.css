@@ -1,15 +1,15 @@
 .navigationLink {
   align-items: center;
   align-self: stretch;
-  border-left: var(--midas-size-10) solid transparent;
+  border-left: var(--midas-base-10) solid transparent;
   color: var(--midas-text-primary);
   display: flex;
   flex-direction: column;
   flex: 1 0 0%;
   font-family: var(--midas-typography-font-family);
-  gap: var(--midas-spacing-30);
+  gap: var(--midas-space-small);
   justify-content: flex-end;
-  padding: var(--midas-spacing-50);
+  padding: var(--midas-space-medium);
   text-decoration: none;
 
   &[data-hovered]:not(:disabled, [data-disabled]),
@@ -55,7 +55,7 @@
 
   &.navbar {
     border-left: 0;
-    border-top: var(--midas-size-10) solid transparent;
+    border-top: var(--midas-base-10) solid transparent;
     font-size: var(--midas-typography-font-size-10);
     gap: var(--midas-space-xsmall);
     padding: var(--midas-space-small);
@@ -78,8 +78,8 @@
 
   svg {
     flex-shrink: 0;
-    height: var(--midas-size-90);
-    width: var(--midas-size-90);
+    height: var(--midas-size-icon);
+    width: var(--midas-size-icon);
   }
 
   .title {
