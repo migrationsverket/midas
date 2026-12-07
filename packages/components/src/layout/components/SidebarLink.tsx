@@ -9,6 +9,9 @@ import { SidebarLinkProps } from '../Layout'
 import { useLayoutContext } from '../context/LayoutContext'
 import { Badge, BadgeContainer } from '../../badge'
 
+/**
+ * @deprecated since v18.0.0 Use `@midas-ds/layout` instead, see https://designsystem.migrationsverket.se/components/layout/migration
+ */
 export const SidebarLink = ({
   title,
   href,
