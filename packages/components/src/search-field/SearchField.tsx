@@ -17,8 +17,6 @@ import { FieldError } from '../field-error'
 import { Text } from '../text'
 import { InfoPopoverProps, Label } from '../label'
 import { LabelWrapper } from '../label/LabelWrapper'
-import { useLocalizedStringFormatter } from '../utils/intl'
-import messages from './intl/translations.json'
 
 export interface SearchFieldProps extends Omit<
   AriaSearchFieldProps,
@@ -31,30 +29,6 @@ export interface SearchFieldProps extends Omit<
   /** Specify description displayed below the label */
   description?: string
   popover?: InfoPopoverProps
-  /**
-   * Whether to render a built-in submit button.
-   *
-   * **Future flag:** pass `showButton={false}` to opt into the v18 default today.
-   * In v18 the button will no longer be shown by default — compose your own `Button`
-   * outside `SearchField` instead. This prop will be removed in v18.
-   *
-   * @see https://github.com/migrationsverket/midas/issues/1109
-   *
-   * @example
-   * // Opt into v18 behavior now:
-   * <SearchField placeholder="Sök" onSubmit={handleSubmit} />
-   * <Button onPress={() => handleSubmit(value)}>Sök</Button>
-   *
-   * @default true
-   */
-  showButton?: boolean
-  /**
-   * Text displayed on the built-in submit button.
-   *
-   * @deprecated since v17.9.0 — use your own `Button` instead. See `showButton`.
-   * @default 'Sök'
-   */
-  buttonText?: string
   /**
    * A custom error message if using the isInvalid prop.
    */
@@ -82,7 +56,6 @@ function isValidationError(
 export const SearchField = ({
   errorPosition = 'top',
   size = 'large',
-  showButton,
   className,
   errorMessage,
   placeholder,
@@ -93,11 +66,9 @@ export const SearchField = ({
   inputMode = 'search',
   ...props
 }: SearchFieldProps) => {
-  const strings = useLocalizedStringFormatter(messages)
   const formProps = useSlottedContext(FormContext)
   const resolvedValidationBehavior =
     validationBehavior ?? formProps?.validationBehavior ?? 'aria'
-  const shouldShowButton = showButton !== false
 
   const handleSubmit = (value: string) => {
     if (!value || props.isInvalid) return
@@ -167,18 +138,6 @@ export const SearchField = ({
                 </Button>
               )}
             </div>
-            {shouldShowButton && (
-              <Button
-                slot={null}
-                excludeFromTabOrder
-                size={size}
-                isDisabled={props.isDisabled}
-                type='button'
-                onPress={() => handleSubmit(state.value)}
-              >
-                {props.buttonText ?? strings.format('search')}
-              </Button>
-            )}
           </div>
           {errorPosition === 'bottom' && (
             <FieldError>

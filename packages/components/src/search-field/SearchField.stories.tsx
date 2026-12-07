@@ -18,8 +18,8 @@ export default {
 } satisfies Meta<typeof SearchField>
 
 /**
- * Default behavior in v17 — the built-in submit button is shown.
- * The button is not in the tab order; use Enter to submit or click the button.
+ * Enter calls `onSubmit`. For a visible submit button, compose your own
+ * `Button` next to the field.
  */
 export const Primary: Story = {
   args: {
@@ -50,19 +50,6 @@ export const Disabled: Story = {
   },
 }
 
-/**
- * Future default in v18 — opt in today with `showButton={false}`.
- * Compose your own `Button` outside `SearchField` for explicit submit.
- * Enter still works for keyboard submission.
- */
-export const WithoutButton: Story = {
-  name: 'Without button (v18 default)',
-  args: {
-    placeholder: 'Sök efter en person',
-    showButton: false,
-  },
-}
-
 export const WithHelpPopover: Story = {
   args: {
     ...Primary.args,
@@ -80,13 +67,6 @@ export const WithLabelAndDescription: Story = {
     ...Primary.args,
     label: 'Sök person',
     description: 'Ange namn, personnummer eller ärendenummer',
-  },
-}
-
-export const WithLabelAndDescriptionWithoutButton: Story = {
-  args: {
-    ...WithLabelAndDescription.args,
-    showButton: false,
   },
 }
 

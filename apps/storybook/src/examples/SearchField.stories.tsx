@@ -57,7 +57,6 @@ export const SimpleSearch: Story = {
       <div style={{ maxWidth: '400px', margin: '0 auto' }}>
         <SearchField
           placeholder='Sök efter en frukt...'
-          buttonText='Sök'
           onSubmit={setSearchTerm}
           style={{ width: '100%' }}
         />
