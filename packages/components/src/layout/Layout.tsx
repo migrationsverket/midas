@@ -48,6 +48,9 @@ export interface App {
   color?: HEX
 }
 
+/**
+ * @deprecated since v18.0.0 Use `@midas-ds/layout` instead, see https://designsystem.migrationsverket.se/components/layout/migration
+ */
 export interface MidasLayout {
   /** The menu items/item groups */
   items: SidebarLinkGroup[]
@@ -77,6 +80,9 @@ export interface MidasLayout {
   onSidebarLinkClick?: (e: SidebarLinkClickData) => void
 }
 
+/**
+ * @deprecated since v18.0.0 Use `@midas-ds/layout` instead, see https://designsystem.migrationsverket.se/components/layout/migration
+ */
 export const Layout: React.FC<MidasLayout> & {
   Provider: typeof LayoutProvider
   Header: typeof Header
