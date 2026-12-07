@@ -5,8 +5,12 @@ React components and styles for TanStack Table with Midas design system.
 ## Installation
 
 ```bash
-npm install @midas-ds/table-styles @tanstack/react-table
+npm install @midas-ds/table-styles @tanstack/react-table @midas-ds/components react-aria-components react-aria lucide-react
 ```
+
+React Aria and Lucide are peer dependencies: your app owns the single copy that every Midas package uses.
+Keep `react-aria-components`, `react-aria` and `react-stately` on versions from the same release.
+See [Beroenden](https://designsystem.migrationsverket.se/get-started/install/#beroenden).
 
 ## Usage
 

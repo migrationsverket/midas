@@ -1,0 +1,109 @@
+---
+title: Uppgradera till v18
+sidebar_label: Uppgradera till v18
+sidebar_position: 2.6
+description: Migreringsguide för beroenden i Midas v18
+---
+
+I v18 ändras hur Midas-paketen anger sina beroenden. React Aria, Lucide och `@midas-ds/components` blir
+_peer dependencies_: ditt projekt äger dem, och alla Midas-paket använder samma kopia som du. Det ger en kopia av
+varje paket per app, även i micro frontends, och gör att till exempel `LucideProvider` och `I18nProvider` når
+Midas-komponenterna.
+
+Bakgrunden finns i [ADR 0008](https://github.com/migrationsverket/midas/blob/main/docs/adr/0008-dependency-management.md).
+
+## Vad ändras
+
+| Paket                    | v17                                                        | v18                                           |
+| ------------------------ | ---------------------------------------------------------- | --------------------------------------------- |
+| `@midas-ds/components`   | Installerar egna, låsta versioner av React Aria och Lucide | Använder ditt projekts React Aria och Lucide  |
+| `@midas-ds/layout`       | Kräver exakt samma version av `@midas-ds/components`       | Fungerar med alla `@midas-ds/components` 18.x |
+| `@midas-ds/table-styles` | Kräver exakt samma version av `@midas-ds/components`       | Fungerar med alla `@midas-ds/components` 18.x |
+
+Minsta versioner i v18:
+
+| Paket                   | Version   |
+| ----------------------- | --------- |
+| `react-aria-components` | `^1.23.0` |
+| `react-aria`            | `^3.54.0` |
+| `react-stately`         | `^3.52.0` |
+| `lucide-react`          | `^1.1.0`  |
+
+Komponenternas API är oförändrat av den här ändringen.
+
+## 1. Installera Midas och dess peer dependencies
+
+Uppdatera Midas och lägg till React Aria och Lucide i ditt projekt. Ta med de Midas-paket du använder:
+
+```bash
+npm install @midas-ds/components@^18 @midas-ds/layout@latest react-aria-components@latest react-aria@latest react-stately@latest lucide-react@latest
+```
+
+Med pnpm byter du `npm install` mot `pnpm add`, och med Yarn mot `yarn add`. Yarn installerar inte peer
+dependencies automatiskt, så där är steget nödvändigt. Med npm och pnpm skulle Midas fungera utan det, men vi
+rekommenderar att du listar paketen så att du styr versionerna.
+
+`@midas-ds/layout` och `@midas-ds/table-styles` får också nya versioner med breaking changes, eftersom deras
+beroenden ändras på samma sätt. Se [changelog](https://github.com/migrationsverket/midas/releases) för exakta
+versioner.
+
+## 2. Håll React Aria-paketen i takt
+
+`react-aria-components` kräver exakt de versioner av `react-aria` och `react-stately` som släpptes samtidigt.
+Installera dem alltid tillsammans, som i kommandot ovan. Har du redan `react-aria-components` i ditt projekt men
+inte de andra två, lägg till dem. Annars kan pakethanteraren installera en andra kopia åt Midas.
+
+Midas varnar i konsolen under utveckling om det ändå blir två kopior. Läs mer under
+[Beroenden](/get-started/install#beroenden), där det också finns ett exempel på hur du grupperar uppdateringarna
+i Dependabot.
+
+Läs [React Arias release notes](https://react-spectrum.adobe.com/releases/) om du använder React Aria direkt och
+uppgraderar från en äldre version än 1.23.
+
+## 3. Uppgradera lucide-react till 1.x
+
+Midas v17 fungerade med `lucide-react` 0.x. I v18 krävs version 1.1.0 eller senare. Använder ni Lucide i er egen kod,
+läs [Lucides release notes för 1.0](https://github.com/lucide-icons/lucide/releases) innan ni uppgraderar.
+
+Använd gärna [`LucideProvider`](/basics/icons#lucideprovider) i stället för att sätta samma props på varje ikon. Den
+når nu även ikonerna i Midas-komponenterna.
+
+## 4. Micro frontends: dela lucide-react
+
+Använder ni Module Federation, lägg till `lucide-react` bland de delade paketen och höj intervallen:
+
+```ts title="vite.config.ts" {4-8}
+shared: {
+  react: singleton('^19.0.0'),
+  'react-dom': singleton('^19.0.0'),
+  '@midas-ds/components': singleton('^18.0.0'),
+  'react-aria-components': singleton('^1.23.0'),
+  'react-aria': singleton('^3.54.0'),
+  'react-stately': singleton('^3.52.0'),
+  'lucide-react': singleton('^1.1.0'),
+},
+```
+
+Uppdatera skalet först, och alla appar till v18 samtidigt. Se [Micro frontends](/dev/micro-frontends).
+
+## 5. Kontrollera resultatet
+
+Varje paket ska finnas i en enda version:
+
+```bash
+npm ls @midas-ds/components react-aria-components react-aria react-stately lucide-react
+```
+
+Står samma paket med två olika versioner, kör `npm dedupe`. Hjälper inte det, se till att versionerna i ditt
+projekts `package.json` uppfyller kraven i tabellen ovan.
+
+## Övriga ändringar
+
+- `ContrastFilled` är nu en Lucide-ikon (`LucideIcon`). Den kan skickas som `icon` till till exempel `Button`, följer
+  `LucideProvider` och döljs för skärmläsare som andra Lucide-ikoner, om du inte ger den en `aria-label`.
+- Alla ikoner i Midas-komponenterna har en fast storlek, så en `LucideProvider` med `size` ändrar inte
+  komponenternas layout. Det syns ingen skillnad utan provider.
+- **CheckboxGroup med `isRequired` och `validationBehavior='aria'`** visar inte längre felmeddelandet direkt när
+  sidan laddas, utan först när gruppen valideras. Det beror på en rättning i React Aria 1.23 och gör att
+  `CheckboxGroup` fungerar som övriga fält. Vill du visa felet direkt, sätt `isInvalid` själv eller använd
+  `validate`.
