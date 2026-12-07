@@ -56,3 +56,24 @@ export const UnavailableButtonExample = () => {
     </div>
   )
 }
+
+export const UnavailableButtonWithTextExample = () => (
+  <div
+    className='card'
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      gap: '1rem',
+    }}
+  >
+    <Button
+      isUnavailable
+      aria-describedby='send-explanation'
+    >
+      Skicka in
+    </Button>
+    <Text id='send-explanation'>
+      Du behöver fylla i dina kontaktuppgifter i steg 2 innan du kan skicka in.
+    </Text>
+  </div>
+)

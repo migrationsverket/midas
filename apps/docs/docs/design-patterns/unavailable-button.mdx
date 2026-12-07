@@ -1,0 +1,76 @@
+# Otillgänglig knapp
+
+import {
+  UnavailableButtonExample,
+  UnavailableButtonWithTextExample,
+} from '@site/src/components/examples/button/ButtonExamples'
+
+En [villkorad handling](/design-patterns/actions#villkorade-handlingar) presenteras som en otillgänglig (unavailable) knapp. Knappen ser nedtonad ut, men går att fokusera och klicka på. I stället för att handlingen utförs talar den om för användaren vad som saknas och vilka steg som krävs för att gå vidare.
+
+Vi rekommenderar inte avstängda (disabled) knappar för villkorade handlingar. En knapp med `isDisabled` går inte att fokusera eller klicka på, vilket innebär att användaren inte kan ta reda på varför den inte fungerar. Det drabbar särskilt den som använder tangentbord eller skärmläsare.
+
+## Välj lösning utifrån användningsfall
+
+Beroende på hur ditt användningsfall ser ut rekommenderar vi olika interaktionsmönster för villkorade handlingar.
+
+### Otillgänglig knapp med förklaring
+
+Använd en otillgänglig (unavailable) knapp när villkoret som gör knappen otillgänglig finns nära knappen och är lätt att förstå. Till exempel att användaren måste markera minst en rad i en tabell.
+
+Visa varför knappen är otillgänglig med en tooltip vid hover och fokus. När användaren klickar eller trycker på knappen ska en popover visas som likt tooltipen förklarar vad som saknas och hur användaren åtgärdar det. När popover stängs återgår fokus till knappen.
+
+```tsx
+const [hasAccepted, setHasAccepted] = useState(false)
+const [isExplanationOpen, setIsExplanationOpen] = useState(false)
+const triggerRef = useRef<HTMLButtonElement>(null)
+
+return (
+  <>
+    <Checkbox
+      isSelected={hasAccepted}
+      onChange={setHasAccepted}
+    >
+      Jag godkänner villkoren
+    </Checkbox>
+    <TooltipTrigger isDisabled={hasAccepted}>
+      <Button
+        id='continue'
+        ref={triggerRef}
+        isUnavailable={!hasAccepted}
+        onPress={() => (hasAccepted ? next() : setIsExplanationOpen(true))}
+      >
+        Fortsätt
+      </Button>
+      <Tooltip>Du måste godkänna villkoren för att kunna fortsätta.</Tooltip>
+    </TooltipTrigger>
+    <Popover
+      triggerRef={triggerRef}
+      aria-labelledby='continue'
+      isOpen={isExplanationOpen}
+      onOpenChange={setIsExplanationOpen}
+    >
+      <Text>Läs villkoren och kryssa i rutan ovanför knappen för att kunna fortsätta.</Text>
+    </Popover>
+  </>
+)
+```
+
+<UnavailableButtonExample />
+
+### Otillgänglig knapp med synlig förklaring
+
+När anledningen till att en knapp är otillgänglig beror på ett villkor som finns långt från knappen, exempelvis i ett annat steg, ska en kort text visas i direkt anslutning till knappen. Texten ska förklara varför knappen är otillgänglig. Om mer information behövs kan knappen dessutom öppna en popover vid klick.
+
+```tsx
+<Button
+  isUnavailable
+  aria-describedby='send-explanation'
+>
+  Skicka in
+</Button>
+<Text id='send-explanation'>
+  Du behöver fylla i dina kontaktuppgifter i steg 2 innan du kan skicka in.
+</Text>
+```
+
+<UnavailableButtonWithTextExample />

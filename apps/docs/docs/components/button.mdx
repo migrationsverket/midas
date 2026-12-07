@@ -95,9 +95,9 @@ Ikonknappen används när en ikon är den enda labeln. Eftersom knappen saknar s
 
 ## Tillstånd
 
-### isUnavailable
+### Otillgänglig (unavailable)
 
-Använd `isUnavailable` när en handling kräver att användaren först gör något, till exempel fyller i ett fält eller markerar en rad. Knappen ser nedtonad ut men går att fokusera och klicka på. Vid hovring och fokus ska en kort förklaring visas i en `Tooltip`. Vid klick eller tryck öppnas en `Popover` som förklarar vad som saknas. Själva handlingen utförs inte.
+Använd `isUnavailable` när en handling kräver att användaren först gör något, till exempel fyller i ett fält eller markerar en rad. Knappen ser nedtonad ut, men går att fokusera och klicka på. Läs mer om hur otillgängliga knappar ska användas under mönstret [otillgänglig knapp](/design-patterns/unavailable-button).
 
 ```tsx
 const [hasAccepted, setHasAccepted] = useState(false)
