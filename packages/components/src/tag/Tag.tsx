@@ -12,6 +12,10 @@ import styles from './Tag.module.css'
 export interface TagProps extends AriaTagProps {
   /**
    * Sets the background and border color of the tag
+   *
+   * `blue`, `green`, `yellow`, `lagoonblue`, `purple`, `orange` and `red` are
+   * deprecated since v17.42.0 and removed in v18. Use `sky`, `mint`, `cream`,
+   * `lagoon`, `lavender`, `peach` and `pippin` instead.
    */
   color?:
     | 'sky'
@@ -44,6 +48,20 @@ export interface TagProps extends AriaTagProps {
   type?: FeedbackStatus
 }
 
+const deprecatedColors: Partial<
+  Record<NonNullable<TagProps['color']>, string>
+> = {
+  blue: 'sky',
+  green: 'mint',
+  yellow: 'cream',
+  lagoonblue: 'lagoon',
+  purple: 'lavender',
+  orange: 'peach',
+  red: 'pippin',
+}
+
+const warnedColors = new Set<string>()
+
 export const Tag = ({
   className,
   color,
@@ -54,6 +72,18 @@ export const Tag = ({
 }: TagProps) => {
   const isTagDismissable =
     isDismissable || (typeof isDismissable === 'undefined' && dismissable)
+
+  const replacementColor = color && deprecatedColors[color]
+  if (
+    replacementColor &&
+    process.env.NODE_ENV === 'development' &&
+    !warnedColors.has(color)
+  ) {
+    warnedColors.add(color)
+    console.warn(
+      `Tag color '${color}' is deprecated since v17.42.0 and removed in v18, use '${replacementColor}' instead.`,
+    )
+  }
 
   return (
     <AriaTag
