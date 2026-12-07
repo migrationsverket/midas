@@ -78,39 +78,6 @@
   }
 }
 
-.cardActionArea {
-  border: 0;
-  padding: 0;
-  text-align: unset;
-  background-color: unset;
-  cursor: pointer;
-  width: 100%;
-
-  &[data-hovered] {
-    background-color: var(--midas-button-icon-hover);
-  }
-
-  &[data-pressed] {
-    background-color: var(--midas-button-icon-active);
-  }
-
-  &:focus {
-    outline: none;
-  }
-
-  &[data-focused] {
-    box-shadow: var(--midas-state-focus);
-
-    @media (forced-colors: active) {
-      outline: 2px solid highlight;
-    }
-  }
-
-  + .cardContent {
-    padding-top: 0.5rem;
-  }
-}
-
 .cardImage {
   max-width: 100%;
   height: auto;

@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CircleCheckBig, EllipsisVertical, Pen, X } from 'lucide-react'
 import {
   Card,
-  CardActionArea,
   CardActions,
   CardContent,
   CardImage,
@@ -32,7 +31,6 @@ const meta: Meta<typeof Card> = {
     CardLink,
     CardContent,
     CardTitle,
-    CardActionArea,
   },
   title: 'Components/Card',
   tags: ['autodocs'],
@@ -261,42 +259,6 @@ export const LegacyWithActions: Story = {
           </Button>
         </CardActions>
       </CardContent>
-    ),
-  },
-}
-
-export const LegacyWithPrimaryAction: Story = {
-  tags: ['!autodocs', '!dev'],
-  args: {
-    children: (
-      <>
-        <CardActionArea
-          onPress={() => {
-            return
-          }}
-        >
-          <CardContent>
-            <CardTitle>Dina uppgifter</CardTitle>
-            <Text>Namn: Namn Namnsson</Text>
-          </CardContent>
-        </CardActionArea>
-        <CardContent>
-          <CardActions>
-            <Button
-              variant='icon'
-              icon={Pen}
-            >
-              Ändra
-            </Button>
-            <Button
-              variant='icon'
-              icon={X}
-            >
-              Avbryt
-            </Button>
-          </CardActions>
-        </CardContent>
-      </>
     ),
   },
 }

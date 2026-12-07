@@ -2,7 +2,7 @@ import clsx from '../utils/clsx'
 import styles from './Card.module.css'
 import * as React from 'react'
 import { Heading, HeadingProps } from '../heading'
-import { Button, ButtonProps, Link } from 'react-aria-components'
+import { Link } from 'react-aria-components'
 import { ArrowRight } from 'lucide-react'
 
 export interface MidasCard extends React.HTMLAttributes<HTMLDivElement> {
@@ -127,26 +127,6 @@ export const CardActions: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
     >
       {children}
     </div>
-  )
-}
-
-/**
- *
- * @deprecated since v17.14.0 please use `CardActions` instead
- */
-export const CardActionArea: React.FC<
-  ButtonProps & React.RefAttributes<HTMLButtonElement>
-> = ({ children, className, ...rest }) => {
-  const { titleId } = React.useContext(CardContext)
-
-  return (
-    <Button
-      {...rest}
-      aria-labelledby={titleId}
-      className={clsx(styles.cardActionArea, className)}
-    >
-      {children}
-    </Button>
   )
 }
 
