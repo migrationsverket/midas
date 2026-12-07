@@ -47,7 +47,7 @@ const NavigationButtons = <T extends RowData>({
         onPress={previousPage}
         variant='icon'
       >
-        <ChevronLeft />
+        <ChevronLeft size={24} />
       </Button>
       <Button
         aria-label={strings.format('nextPage')}
@@ -57,7 +57,7 @@ const NavigationButtons = <T extends RowData>({
         onPress={nextPage}
         variant='icon'
       >
-        <ChevronRight />
+        <ChevronRight size={24} />
       </Button>
     </>
   )

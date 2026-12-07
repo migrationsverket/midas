@@ -69,7 +69,7 @@ export const ColorSchemeSwitch: React.FC<ColorSchemeSwitchProps> = ({
         id='light'
         className={styles.button}
       >
-        <Sun />
+        <Sun size={24} />
         <VisuallyHidden>{strings.format('lightMode')}</VisuallyHidden>
         <SelectionIndicator className={styles.selectionIndicator} />
       </ToggleButton>
@@ -77,7 +77,7 @@ export const ColorSchemeSwitch: React.FC<ColorSchemeSwitchProps> = ({
         id='dark'
         className={styles.button}
       >
-        <Moon />
+        <Moon size={24} />
         <VisuallyHidden>{strings.format('darkMode')}</VisuallyHidden>
         <SelectionIndicator className={styles.selectionIndicator} />
       </ToggleButton>
@@ -85,7 +85,7 @@ export const ColorSchemeSwitch: React.FC<ColorSchemeSwitchProps> = ({
         id='light dark'
         className={styles.button}
       >
-        <ContrastFilled />
+        <ContrastFilled size={24} />
         <VisuallyHidden>{strings.format('system')}</VisuallyHidden>
         <SelectionIndicator className={styles.selectionIndicator} />
       </ToggleButton>
