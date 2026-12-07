@@ -168,7 +168,7 @@
   border: none;
   border-bottom: 1px solid var(--midas-border-color-primary);
   border-radius: 0;
-  min-height: var(--midas-size-control-sm);
+  min-height: var(--midas-size-control-md);
   padding: 0 0.5rem;
   cursor: pointer;
 
