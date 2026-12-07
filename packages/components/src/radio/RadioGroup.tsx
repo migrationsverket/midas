@@ -29,11 +29,6 @@ export interface RadioGroupProps extends AriaRadioGroupProps {
 }
 
 /**
- * @deprecated since v17.0.0 please use `RadioGroupProps` instead
- */
-export type MVDSRadioGroupProps = RadioGroupProps
-
-/**
  * RadioGroup is used to group several radio items together
  */
 export const RadioGroup: React.FC<RadioGroupProps> = ({
