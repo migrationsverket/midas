@@ -6,7 +6,6 @@ import {
 import { X } from 'lucide-react'
 import { Button } from '../button'
 import clsx from '../utils/clsx'
-import { FeedbackStatus } from '../common/types'
 import styles from './Tag.module.css'
 
 export interface TagProps extends AriaTagProps {
@@ -31,42 +30,28 @@ export interface TagProps extends AriaTagProps {
     | 'yellow'
   /**
    * Add a button for dismissing the tab
-   * @deprecated since v17.0.0 please use `isDismissable` instead
-   */
-  dismissable?: boolean
-  /**
-   * Add a button for dismissing the tab
    */
   isDismissable?: boolean
-  /**
-   * @deprecated since v17.0.0 please use the prop `color` instead
-   */
-  type?: FeedbackStatus
 }
 
 export const Tag = ({
   className,
   color,
-  dismissable = false,
   isDismissable,
-  type,
   ...props
 }: TagProps) => {
-  const isTagDismissable =
-    isDismissable || (typeof isDismissable === 'undefined' && dismissable)
-
   return (
     <AriaTag
       className={clsx(
         styles.tag,
-        isTagDismissable && styles.dismissable,
+        isDismissable && styles.dismissable,
         {
           [styles.sky]: color === 'sky',
-          [styles.blue]: color === 'blue' || (!color && type === 'info'),
+          [styles.blue]: color === 'blue',
           [styles.mint]: color === 'mint',
-          [styles.green]: color === 'green' || (!color && type === 'success'),
+          [styles.green]: color === 'green',
           [styles.cream]: color === 'cream',
-          [styles.yellow]: color === 'yellow' || (!color && type === 'important'),
+          [styles.yellow]: color === 'yellow',
           [styles.teal]: color === 'teal',
           [styles.lagoon]: color === 'lagoon',
           [styles.lagoonblue]: color === 'lagoonblue',
@@ -75,7 +60,7 @@ export const Tag = ({
           [styles.peach]: color === 'peach',
           [styles.orange]: color === 'orange',
           [styles.pippin]: color === 'pippin',
-          [styles.red]: color === 'red' || (!color && type === 'warning'),
+          [styles.red]: color === 'red',
         },
         className,
       )}
@@ -88,7 +73,7 @@ export const Tag = ({
       {composeRenderProps(props.children, children => (
         <>
           <div className={styles.tagText}>{children}</div>
-          {isTagDismissable && (
+          {isDismissable && (
             <Button
               variant='icon'
               size='medium'
