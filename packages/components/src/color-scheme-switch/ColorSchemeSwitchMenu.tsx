@@ -27,15 +27,13 @@ const schemeTriggerKey = (scheme: ColorScheme) =>
       ? 'triggerDarkMode'
       : 'triggerSystem'
 
-export const ColorSchemeSwitchMenu: React.FC<
-  Omit<ColorSchemeSwitchProps, 'defaultValue'>
-> = ({
+export const ColorSchemeSwitchMenu = ({
   selector = ':root',
   defaultScheme = 'light dark',
   scheme,
   onSchemeChange,
   className,
-}) => {
+}: ColorSchemeSwitchProps) => {
   const { resolved, onChange } = useColorScheme({
     selector,
     defaultScheme,
