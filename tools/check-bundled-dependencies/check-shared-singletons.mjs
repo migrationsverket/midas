@@ -37,6 +37,7 @@ import {
   findJsFiles,
   findBareImports,
   builtPackages,
+  toPackageName,
 } from './shared.mjs'
 
 // Modules with real module-scope singleton state that every @midas-ds/*
@@ -50,6 +51,9 @@ const WATCHED = [
   { name: 'react-aria-components' },
   { name: 'react-aria' },
   { name: 'react-stately' },
+  // LucideProvider is React context, so a bundled copy would ignore the app's
+  { name: 'lucide-react' },
+  { name: '@midas-ds/components' },
   { prefix: '@react-aria/' },
   { prefix: '@react-stately/' },
   { prefix: '@internationalized/' },
@@ -103,8 +107,11 @@ function findWatchedSourceImports(dir) {
     const content = readFileSync(file, 'utf-8')
     for (const match of content.matchAll(IMPORT_STATEMENT_RE)) {
       const [, clause, specifier] = match
-      if (isWatched(specifier) && isRuntimeImportClause(clause)) {
-        found.add(specifier)
+      // Compared by package name, as in the built output, so subpath
+      // imports such as react-aria/filterDOMProps are watched too
+      const packageName = toPackageName(specifier)
+      if (isWatched(packageName) && isRuntimeImportClause(clause)) {
+        found.add(packageName)
       }
     }
   }

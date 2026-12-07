@@ -2,6 +2,8 @@ import type { UserConfig } from 'vite'
 import dts from 'unplugin-dts/vite'
 import { libInjectCss } from 'vite-plugin-lib-inject-css'
 import { viteStaticCopy } from 'vite-plugin-static-copy'
+import { externalsFrom } from '../../tools/dependency-policy/src/externals'
+import manifest from './package.json' with { type: 'json' }
 
 export default {
   root: import.meta.dirname,
@@ -37,17 +39,7 @@ export default {
       formats: ['es'],
     },
     rolldownOptions: {
-      external: [
-        '@midas-ds/components',
-        '@midas-ds/theme',
-        '@tanstack/react-table',
-        'lucide-react',
-        'react-aria',
-        'react-aria-components',
-        'react-dom',
-        'react',
-        'react/jsx-runtime',
-      ],
+      external: externalsFrom(manifest),
     },
   },
 } satisfies UserConfig
