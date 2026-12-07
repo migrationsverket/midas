@@ -32,18 +32,20 @@ Typiska exempel på tillgängliga handlingar som kräver validering:
 
 ## Villkorade handlingar
 
-En villkorad handling är endast möjlig att utföra när vissa villkor är uppfyllda. Om villkoren inte är uppfyllda ska handlingen inte kunna utföras, men användaren ska få tydlig vägledning om vad som krävs för att kunna göra det.
+En villkorad handling är endast möjlig att utföra när vissa villkor är uppfyllda. Om villkoren inte är uppfyllda ska handlingen inte kunna utföras, men användaren ska få tydlig vägledning om vad som krävs för att kunna göra det. Se mönstret [otillgänglig knapp](/design-patterns/unavailable-button).
 
 ### Användning
 
-- När det inte är meningsfullt eller tillåtet att utföra handlingen om inte villkoren är uppfyllda.
-- När ett minsta antal val krävs av användaren (t.ex. markera minst ett objekt).
+- När det inte är meningsfullt att utföra en handling.
+- När det inte är tillåtet att utföra en handling om vissa villkor inte är uppfyllda.
+- När det finns krav på ett minsta antal val från användaren (t.ex. markera minst ett objekt).
 
 ### Krav på återkoppling
 
 - Återkopplingen ska visas omedelbart efter att användaren försökt utföra handlingen.
 - Återkopplingen ska vara tillgänglig för hjälpmedel.
 - Det ska tydligt framgå vad som saknas och hur användaren går vidare.
+- Förklaringen ska gå att nå med musen, tangentbordet och pekskärm. Den får aldrig bara visas vid hovring.
 
 ## Otillgängliga handlingar
 
