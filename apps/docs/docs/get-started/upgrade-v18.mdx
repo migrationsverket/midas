@@ -111,34 +111,6 @@ Nu:
 
 `CardActionArea` är borttagen. Den gjorde hela kortet till en knapp, så rubrik, text och andra knappar hamnade inuti knappen. En skärmläsare läser då upp allt som en enda lång knapptext, och knappar inuti en knapp fungerar inte. Använd `CardActions` med en eller flera knappar, eller `CardLink` om hela kortet ska vara en länk. Se [Card](/components/card) för exempel.
 
-`CardActions` fungerar inte längre inuti `CardContent`. Sedan 17.14 har handlingarna en egen plats i kortet, under innehållet. Lägg den direkt i `Card`:
-
-Tidigare:
-
-```tsx
-<Card>
-  <CardContent>
-    <CardTitle>Rubrik</CardTitle>
-    <CardActions>
-      <Button>Öppna</Button>
-    </CardActions>
-  </CardContent>
-</Card>
-```
-
-Nu:
-
-```tsx
-<Card>
-  <CardContent>
-    <CardTitle>Rubrik</CardTitle>
-  </CardContent>
-  <CardActions>
-    <Button>Öppna</Button>
-  </CardActions>
-</Card>
-```
-
 ## Accordion
 
 `hasBackground` är borttagen, använd `contentBackground`.
