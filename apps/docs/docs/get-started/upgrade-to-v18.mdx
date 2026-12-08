@@ -2,17 +2,34 @@
 title: Uppgradera till v18
 sidebar_label: Uppgradera till v18
 sidebar_position: 2.6
-description: Migreringsguide för beroenden i Midas v18
+description: Vad som ändras i v18 och hur du uppdaterar din kod.
 ---
 
-I v18 ändras hur Midas-paketen anger sina beroenden. React Aria, Lucide och `@midas-ds/components` blir
-_peer dependencies_: ditt projekt äger dem, och alla Midas-paket använder samma kopia som du. Det ger en kopia av
-varje paket per app, även i micro frontends, och gör att till exempel `LucideProvider` och `I18nProvider` når
-Midas-komponenterna.
+v18 tar bort det som har varit markerat `@deprecated` under v17 och innehåller några ändringar som vi har samlat i [#1109](https://github.com/migrationsverket/midas/issues/1109). Visar din editor inga `@deprecated`-varningar för Midas i din kod har du redan gjort det mesta.
 
-Bakgrunden finns i [ADR 0008](https://github.com/migrationsverket/midas/blob/main/docs/adr/0008-dependency-management.md).
+Dessutom ändras hur Midas-paketen anger sina beroenden. React Aria, Lucide och `@midas-ds/components` blir _peer dependencies_: ditt projekt äger dem, och alla Midas-paket använder samma kopia som du. Det ger en kopia av varje paket per app, även i micro frontends, och gör att till exempel `LucideProvider` och `I18nProvider` når Midas-komponenterna. Bakgrunden finns i [ADR 0008](https://github.com/migrationsverket/midas/blob/main/docs/adr/0008-dependency-management.md).
 
-## Vad ändras
+## Så här uppgraderar du
+
+1. Uppdatera till senaste 17.x och åtgärda alla `@deprecated`-varningar. Ersättningarna finns redan i v17, så det går att göra i flera mindre steg.
+2. Uppdatera Midas och lägg till React Aria och Lucide i ditt projekt:
+
+```bash
+npm install @midas-ds/components@18 react-aria-components@latest react-aria@latest react-stately@latest lucide-react@latest
+```
+
+3. Läs [Beroenden](#beroenden) nedan, särskilt om du använder Lucide eller React Aria direkt eller har micro frontends.
+4. Gå igenom avsnitten nedan för de komponenter du använder.
+
+Med pnpm byter du `npm install` mot `pnpm add`, och med Yarn mot `yarn add`. Yarn installerar inte peer dependencies automatiskt, så där är steget nödvändigt. Med npm och pnpm skulle Midas fungera utan det, men vi rekommenderar att du listar paketen så att du styr versionerna.
+
+`@midas-ds/layout` och `@midas-ds/datepicker-styles` går till 1.0 samtidigt, och `@midas-ds/table-styles` till 3.0. Layout och table-styles har breaking changes eftersom deras beroenden ändras på samma sätt som för components. Ett versionsintervall som `^0.2.0` tar inte med 1.0, så de paketen behöver du uppdatera uttryckligen. Ta med de paket du använder:
+
+```bash
+npm install @midas-ds/layout@1 @midas-ds/datepicker-styles@1 @midas-ds/table-styles@3
+```
+
+## Beroenden
 
 | Paket                    | v17                                                        | v18                                           |
 | ------------------------ | ---------------------------------------------------------- | --------------------------------------------- |
@@ -29,48 +46,25 @@ Minsta versioner i v18:
 | `react-stately`         | `^3.52.0` |
 | `lucide-react`          | `^1.1.0`  |
 
-Komponenternas API är oförändrat av den här ändringen.
+### Håll React Aria-paketen i takt
 
-## 1. Installera Midas och dess peer dependencies
+`react-aria-components` kräver exakt de versioner av `react-aria` och `react-stately` som släpptes samtidigt. Installera dem alltid tillsammans, som i kommandot ovan. Har du redan `react-aria-components` i ditt projekt men inte de andra två, lägg till dem. Annars kan pakethanteraren installera en andra kopia åt Midas.
 
-Uppdatera Midas och lägg till React Aria och Lucide i ditt projekt. Ta med de Midas-paket du använder:
+Midas varnar i konsolen under utveckling om det ändå blir två kopior. Läs mer under [Beroenden](/get-started/install#beroenden), där det också finns ett exempel på hur du grupperar uppdateringarna i Dependabot.
 
-```bash
-npm install @midas-ds/components@^18 @midas-ds/layout@latest react-aria-components@latest react-aria@latest react-stately@latest lucide-react@latest
-```
+Läs [React Arias release notes](https://react-spectrum.adobe.com/releases/) om du använder React Aria direkt och uppgraderar från en äldre version än 1.23.
 
-Med pnpm byter du `npm install` mot `pnpm add`, och med Yarn mot `yarn add`. Yarn installerar inte peer
-dependencies automatiskt, så där är steget nödvändigt. Med npm och pnpm skulle Midas fungera utan det, men vi
-rekommenderar att du listar paketen så att du styr versionerna.
+### Uppgradera lucide-react till 1.x
 
-`@midas-ds/layout` och `@midas-ds/table-styles` får också nya versioner med breaking changes, eftersom deras
-beroenden ändras på samma sätt. Se [changelog](https://github.com/migrationsverket/midas/releases) för exakta
-versioner.
+Midas v17 fungerade med `lucide-react` 0.x. I v18 krävs version 1.1.0 eller senare. Använder du Lucide i din egen kod, läs [Lucides release notes för 1.0](https://github.com/lucide-icons/lucide/releases) innan du uppgraderar.
 
-## 2. Håll React Aria-paketen i takt
+Använd gärna [`LucideProvider`](/basics/icons#lucideprovider) i stället för att sätta samma props på varje ikon. Den når nu även ikonerna i Midas-komponenterna. Alla ikoner i Midas-komponenterna har en fast storlek, så en `LucideProvider` med `size` ändrar inte komponenternas layout. Det syns ingen skillnad utan provider.
 
-`react-aria-components` kräver exakt de versioner av `react-aria` och `react-stately` som släpptes samtidigt.
-Installera dem alltid tillsammans, som i kommandot ovan. Har du redan `react-aria-components` i ditt projekt men
-inte de andra två, lägg till dem. Annars kan pakethanteraren installera en andra kopia åt Midas.
+`ContrastFilled` är nu en Lucide-ikon (`LucideIcon`). Den kan skickas som `icon` till till exempel `Button`, följer `LucideProvider` och döljs för skärmläsare som andra Lucide-ikoner, om du inte ger den en `aria-label`.
 
-Midas varnar i konsolen under utveckling om det ändå blir två kopior. Läs mer under
-[Beroenden](/get-started/install#beroenden), där det också finns ett exempel på hur du grupperar uppdateringarna
-i Dependabot.
+### Micro frontends: dela lucide-react
 
-Läs [React Arias release notes](https://react-spectrum.adobe.com/releases/) om du använder React Aria direkt och
-uppgraderar från en äldre version än 1.23.
-
-## 3. Uppgradera lucide-react till 1.x
-
-Midas v17 fungerade med `lucide-react` 0.x. I v18 krävs version 1.1.0 eller senare. Använder ni Lucide i er egen kod,
-läs [Lucides release notes för 1.0](https://github.com/lucide-icons/lucide/releases) innan ni uppgraderar.
-
-Använd gärna [`LucideProvider`](/basics/icons#lucideprovider) i stället för att sätta samma props på varje ikon. Den
-når nu även ikonerna i Midas-komponenterna.
-
-## 4. Micro frontends: dela lucide-react
-
-Använder ni Module Federation, lägg till `lucide-react` bland de delade paketen och höj intervallen:
+Använder du Module Federation, lägg till `lucide-react` bland de delade paketen och höj intervallen:
 
 ```ts title="vite.config.ts" {4-8}
 shared: {
@@ -86,7 +80,7 @@ shared: {
 
 Uppdatera skalet först, och alla appar till v18 samtidigt. Se [Micro frontends](/dev/micro-frontends).
 
-## 5. Kontrollera resultatet
+### Kontrollera resultatet
 
 Varje paket ska finnas i en enda version:
 
@@ -94,16 +88,179 @@ Varje paket ska finnas i en enda version:
 npm ls @midas-ds/components react-aria-components react-aria react-stately lucide-react
 ```
 
-Står samma paket med två olika versioner, kör `npm dedupe`. Hjälper inte det, se till att versionerna i ditt
-projekts `package.json` uppfyller kraven i tabellen ovan.
+Står samma paket med två olika versioner, kör `npm dedupe`. Hjälper inte det, se till att versionerna i ditt projekts `package.json` uppfyller kraven i tabellen ovan.
 
-## Övriga ändringar
+## Accordion
 
-- `ContrastFilled` är nu en Lucide-ikon (`LucideIcon`). Den kan skickas som `icon` till till exempel `Button`, följer
-  `LucideProvider` och döljs för skärmläsare som andra Lucide-ikoner, om du inte ger den en `aria-label`.
-- Alla ikoner i Midas-komponenterna har en fast storlek, så en `LucideProvider` med `size` ändrar inte
-  komponenternas layout. Det syns ingen skillnad utan provider.
-- **CheckboxGroup med `isRequired` och `validationBehavior='aria'`** visar inte längre felmeddelandet direkt när
-  sidan laddas, utan först när gruppen valideras. Det beror på en rättning i React Aria 1.23 och gör att
-  `CheckboxGroup` fungerar som övriga fält. Vill du visa felet direkt, sätt `isInvalid` själv eller använd
-  `validate`.
+`hasBackground` är borttagen, använd `contentBackground`.
+
+Innehållet i ett `AccordionItem` har en neutral bakgrund som standard. Ska statusfärgen från `type` fortsätta in i innehållet sätter du `contentBackground='inherit'`. Det motsvarar det gamla `hasBackground={false}`:
+
+```diff
+- <AccordionItem title='Rubrik' type='info' hasBackground={false}>
++ <AccordionItem title='Rubrik' type='info' contentBackground='inherit'>
+```
+
+Har du `hasBackground` eller `hasBackground={true}` tar du bara bort den, eftersom neutral bakgrund redan är standard.
+
+Det gamla namnet sa bara att bakgrunden försvann, inte vad som syntes i stället. Det nya säger vilken bakgrund du får.
+
+## Card
+
+`CardActionArea` är borttagen. Den gjorde hela kortet till en knapp, så rubrik, text och andra knappar hamnade inuti knappen. En skärmläsare läser då upp allt som en enda lång knapptext, och knappar inuti en knapp fungerar inte. Använd `CardActions` med en eller flera knappar, eller `CardLink` om hela kortet ska vara en länk. Se [Card](/components/card) för exempel.
+
+## CheckboxGroup
+
+En `CheckboxGroup` med `isRequired` och `validationBehavior='aria'` visar inte längre felmeddelandet direkt när sidan laddas, utan först när gruppen valideras. Det beror på en rättning i React Aria 1.23 och gör att `CheckboxGroup` fungerar som övriga fält. Vill du visa felet direkt, sätt `isInvalid` själv eller använd `validate`.
+
+## ColorSchemeSwitch
+
+`defaultValue` är borttagen, använd `defaultScheme`. Ett `Set` var en intern detalj som läckte ut i API:et, och det finns bara ett färgschema åt gången, så `defaultScheme` tar ett enskilt värde:
+
+```diff
+- <ColorSchemeSwitch defaultValue={new Set(['dark'])} />
++ <ColorSchemeSwitch defaultScheme='dark' />
+```
+
+## ComboBox
+
+`items` filtreras inte längre efter söktexten. Propen skickas nu vidare till React Arias `ComboBox` och fungerar som där, du styr själv vilka alternativ som visas. Tidigare filtrerades listan ändå, vilket kunde ge en tom lista när servern redan hade filtrerat den.
+
+Ska en statisk lista filtreras när användaren skriver, använd `defaultItems`.
+
+```diff
+- <ComboBox label='Land' items={countries}>
++ <ComboBox label='Land' defaultItems={countries}>
+    {item => <ListBoxItem>{item.name}</ListBoxItem>}
+  </ComboBox>
+```
+
+Filtreras listan på servern kan du skicka resultatet i `items` och ta bort `defaultFilter={() => true}`.
+
+## SearchField
+
+`SearchField` har ingen inbyggd sökknapp längre, och `showButton` och `buttonText` är borttagna. Den inbyggda knappen gick inte att placera eller ändra fritt, och alla sökfält behöver ingen knapp, till exempel när en lista filtreras medan användaren skriver. Med en egen `Button` bestämmer du själv var den hamnar och vad det står på den.
+
+Enter anropar fortfarande `onSubmit`. Behöver du en knapp lägger du en egen `Button` bredvid fältet:
+
+```tsx
+const [query, setQuery] = React.useState('')
+
+<SearchField placeholder='Sök' onChange={setQuery} onSubmit={handleSubmit} />
+<Button onPress={() => handleSubmit(query)}>Sök</Button>
+```
+
+Har du redan `showButton={false}` räcker det att ta bort propen:
+
+```diff
+  <SearchField
+    placeholder='Sök'
+-   showButton={false}
+    onChange={setQuery}
+  />
+```
+
+## Select
+
+`Select` fyller nu hela bredden av sin container, som `TextField`, `SearchField` och `ComboBox` redan gör. Tidigare krympte den till sitt innehåll i en container som också anpassar sig efter innehållet, till exempel en rad med filter i en flexbox, och då klipptes det valda värdet av.
+
+En `Select` i en flexbox blir alltså lika bred som ett `TextField` på samma plats. Ska den vara lika bred som sitt innehåll sätter du `width: auto`:
+
+```diff
+  <Select
+    label='Sortera'
++   style={{ width: 'auto' }}
+  >
+```
+
+`Pagination` i `@midas-ds/table-styles` gör redan så. Uppdaterar du `@midas-ds/components` utan att uppdatera `@midas-ds/table-styles` blir väljaren för antal rader per sida lite bredare.
+
+## Tag och TagGroup
+
+`dismissable` är borttagen, använd `isDismissable`. Booleska props heter `is…` i både Midas och React Aria, som `isDisabled` och `isInvalid`, och `dismissable` var ett undantag.
+
+`type` är borttagen, använd `color`. `type` tog en status som `success` eller `warning`, men tag-färgerna har inget med signalfärgerna att göra och en tagg ska inte se ut att visa en status:
+
+| `type`      | `color`  |
+| ----------- | -------- |
+| `info`      | `sky`    |
+| `success`   | `mint`   |
+| `important` | `cream`  |
+| `warning`   | `pippin` |
+
+De gamla färgnamnen är borttagna. Namn som `green` och `red` läses lätt som bra och dåligt, medan de nya namnen inte är värdeladdade. Det är din tjänst som bestämmer vad en färg betyder. De gamla och nya namnen har sett likadana ut sedan 17.13, så utseendet ändras inte:
+
+| Borttagen    | Använd     |
+| ------------ | ---------- |
+| `blue`       | `sky`      |
+| `green`      | `mint`     |
+| `yellow`     | `cream`    |
+| `lagoonblue` | `lagoon`   |
+| `purple`     | `lavender` |
+| `orange`     | `peach`    |
+| `red`        | `pippin`   |
+
+`TagGroup` kräver nu en `TagList` runt taggarna. Det är samma uppbyggnad som i React Aria. Tidigare lade vi till `TagList` automatiskt, vilket dolde strukturen.
+
+Tidigare:
+
+```tsx
+<TagGroup aria-label='Taggar'>
+  <Tag>Ny</Tag>
+</TagGroup>
+```
+
+Nu:
+
+```tsx
+<TagGroup aria-label='Taggar'>
+  <TagList>
+    <Tag>Ny</Tag>
+  </TagList>
+</TagGroup>
+```
+
+## Borttagna typer
+
+Props-typer heter `<Komponent>Props`, som i React Aria. De här hade andra namn:
+
+| Borttagen             | Använd            |
+| --------------------- | ----------------- |
+| `MidasButton`         | `ButtonProps`     |
+| `MidasPopoverProps`   | `PopoverProps`    |
+| `MVDSRadioGroupProps` | `RadioGroupProps` |
+
+## Tokens
+
+`@midas-ds/theme` går till 4.0 och de gamla tokennamnen tas bort. Använder du någon av dem direkt i din CSS byter du till det nya namnet. Värdena är desamma. Importerar du tokens från `@midas-ds/theme` i JavaScript gäller samma byten, till exempel `spaceMedium` i stället för `spacing50`.
+
+`spacing` och `size` användes tidigare om vartannat. Nu är `space` avstånd mellan saker, `size` är bredd och höjd, och den numrerade skalan som båda bygger på heter `base`.
+
+| Borttagen                                           | Använd                                          |
+| --------------------------------------------------- | ----------------------------------------------- |
+| `--midas-spacing-xsmall` … `--midas-spacing-xlarge` | `--midas-space-xsmall` … `--midas-space-xlarge` |
+| `--midas-spacing-10`                                | `--midas-space-10`                              |
+| `--midas-spacing-20`                                | `--midas-space-xsmall`                          |
+| `--midas-spacing-30`                                | `--midas-space-small`                           |
+| `--midas-spacing-40`                                | `--midas-space-60`                              |
+| `--midas-spacing-50`                                | `--midas-space-medium`                          |
+| `--midas-spacing-60`                                | `--midas-space-large`                           |
+| `--midas-spacing-70`                                | `--midas-space-xlarge`                          |
+| `--midas-spacing-80`                                | `--midas-space-130`                             |
+| `--midas-spacing-90`                                | `--midas-space-150`                             |
+| `--midas-size-00` … `--midas-size-150`              | `--midas-base-00` … `--midas-base-150`          |
+| `--midas-size-control-sm`                           | `--midas-size-control-md`                       |
+
+För `--midas-size-*` med siffror finns oftast en `--midas-space-*` eller `--midas-size-*` med ett namn som beskriver användningen, till exempel `--midas-size-icon`. Se [tokens för utvecklare](/get-started/contribute/tokens/dev-tokens) för hela listan.
+
+Tag-tokens har fått samma namn som färgerna i `Tag`, av samma skäl:
+
+| Borttagen                  | Använd                   |
+| -------------------------- | ------------------------ |
+| `--midas-tag-blue-*`       | `--midas-tag-sky-*`      |
+| `--midas-tag-green-*`      | `--midas-tag-mint-*`     |
+| `--midas-tag-yellow-*`     | `--midas-tag-cream-*`    |
+| `--midas-tag-lagoonblue-*` | `--midas-tag-lagoon-*`   |
+| `--midas-tag-purple-*`     | `--midas-tag-lavender-*` |
+| `--midas-tag-orange-*`     | `--midas-tag-peach-*`    |
+| `--midas-tag-red-*`        | `--midas-tag-pippin-*`   |
