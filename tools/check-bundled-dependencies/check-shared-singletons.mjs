@@ -95,10 +95,10 @@ function isRuntimeImportClause(clause) {
   return entries.some(entry => !/^type\s/.test(entry))
 }
 
-// Story/spec/test files are dev-only — never part of a package's published
-// entry points, so anything they import can never appear in dist output.
-// Counting their imports as "used" would be a false positive.
-const NON_SHIPPING_FILE_RE = /\.(stories|spec|test)\.[tj]sx?$/
+// Story/spec/test files and their fixtures are dev-only — never part of a
+// package's published entry points, so anything they import can never appear
+// in dist output. Counting their imports as "used" would be a false positive.
+const NON_SHIPPING_FILE_RE = /\.(stories|spec|test|fixtures)\.[tj]sx?$/
 
 function findWatchedSourceImports(dir) {
   const found = new Set()

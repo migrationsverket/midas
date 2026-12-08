@@ -23,7 +23,7 @@ The inverse risk: `react-aria-components`, `react-aria`, `react-stately` (includ
 
 ### What it checks
 
-For each package under `dist/packages/<name>/`, finds every watched module actually referenced (as a real runtime import — type-only imports, including per-specifier `{ type Foo }`, are excluded since they compile away entirely) in that package's own `src/` (excluding `.stories.*`/`.spec.*`/`.test.*`, which never ship), then verifies the same module still appears as a bare external specifier somewhere in that package's built output. Deliberately excludes `@react-types/*` from the watched list — that scope ships type declarations only, no runtime JS, so it can never hold singleton state.
+For each package under `dist/packages/<name>/`, finds every watched module actually referenced (as a real runtime import — type-only imports, including per-specifier `{ type Foo }`, are excluded since they compile away entirely) in that package's own `src/` (excluding `.stories.*`/`.spec.*`/`.test.*` and their `.fixtures.*`, which never ship), then verifies the same module still appears as a bare external specifier somewhere in that package's built output. Deliberately excludes `@react-types/*` from the watched list — that scope ships type declarations only, no runtime JS, so it can never hold singleton state.
 
 Verified against a real repro: reproducing PR #1363's `layout`/`table-styles` `vite.config.ts` changes locally and rebuilding correctly fails with exactly the modules each package's source actually uses (`@react-aria/utils` + `@react-stately/utils` for `layout`, `react-aria` for `table-styles`); reverting and rebuilding passes clean again.
 

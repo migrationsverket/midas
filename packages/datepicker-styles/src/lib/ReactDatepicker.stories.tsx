@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { BasicDatePicker, MonthPicker } from './ReactDatepicker'
+import { BasicDatePicker, MonthPicker } from './ReactDatepicker.fixtures'
 
 export default {
   title: 'datepicker-styles/ReactDatepicker',
