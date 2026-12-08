@@ -16,6 +16,12 @@ describe('given a Primary Tag', async () => {
   })
 
   describe('type/color', () => {
+    it('should render if color=somejibberish', async () => {
+      // @ts-expect-error intentionally using this value
+      const { getByRole } = await render(<Primary color='somejibberish' />)
+      await expect.element(getByRole('row')).toBeVisible()
+    })
+
     it('should be green when using color=green', async () => {
       const { getByRole } = await render(<Primary color='green' />)
       await expect.element(getByRole('row')).toHaveClass(styles.green)
