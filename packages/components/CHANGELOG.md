@@ -1,3 +1,9 @@
+## 17.42.0 (2026-12-08)
+
+### 🚀 Features
+
+- **components,tag:** deprecate the old color names ([67e3faa73a8](https://github.com/migrationsverket/midas/commit/67e3faa73a8))
+
 ## 17.41.0 (2026-12-08)
 
 ### 🚀 Features
