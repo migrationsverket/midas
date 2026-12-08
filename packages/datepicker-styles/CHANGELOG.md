@@ -1,3 +1,9 @@
+## 0.3.9 (2026-12-08)
+
+### 🧱 Updated Dependencies
+
+- Updated theme to 3.18.0
+
 ## 0.3.8 (2026-11-09)
 
 ### 🩹 Fixes

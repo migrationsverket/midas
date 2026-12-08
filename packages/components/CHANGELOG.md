@@ -1,3 +1,19 @@
+## 17.41.0 (2026-12-08)
+
+### 🚀 Features
+
+- **components,button:** use the active token when an unavailable button is pressed ([41b20ea84d5](https://github.com/migrationsverket/midas/commit/41b20ea84d5))
+- **components,button:** add isUnavailable for buttons that look unavailable but stay pressable ([8ffbd06ed0d](https://github.com/migrationsverket/midas/commit/8ffbd06ed0d))
+
+### 📖 Documentation changes
+
+- **components,button:** add a story where the button becomes available ([c9743bbadab](https://github.com/migrationsverket/midas/commit/c9743bbadab))
+- **components,radio:** use a label without a hyphen in the index preview ([0e77db9f967](https://github.com/migrationsverket/midas/commit/0e77db9f967))
+
+### 🧱 Updated Dependencies
+
+- Updated theme to 3.18.0
+
 ## 17.40.0 (2026-12-03)
 
 ### 🚀 Features

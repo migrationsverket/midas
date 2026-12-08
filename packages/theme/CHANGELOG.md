@@ -1,3 +1,10 @@
+## 3.18.0 (2026-12-08)
+
+### 🚀 Features
+
+- **theme:** add hover and active tokens for unavailable buttons ([948104bfa1e](https://github.com/migrationsverket/midas/commit/948104bfa1e))
+- **theme:** add tokens for unavailable buttons ([ffc9993a6e1](https://github.com/migrationsverket/midas/commit/ffc9993a6e1))
+
 ## 3.17.9 (2026-11-09)
 
 ### 🩹 Fixes
