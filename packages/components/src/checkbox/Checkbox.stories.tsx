@@ -27,6 +27,12 @@ export const Primary: Story = {
   },
 }
 
+export const Contained: Story = {
+  args: {
+    isContained: true,
+  },
+}
+
 export const Disabled: Story = {
   args: {
     isDisabled: true,

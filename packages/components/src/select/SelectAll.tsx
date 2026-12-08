@@ -40,6 +40,7 @@ export const SelectAll = () => {
   return (
     <Checkbox
       className={styles.selectAll}
+      isContained={false}
       isIndeterminate={
         !state?.selectionManager.isSelectAll && !state?.selectionManager.isEmpty
       }
