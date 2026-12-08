@@ -62,6 +62,21 @@ Har du redan `showButton={false}` räcker det att ta bort propen:
   />
 ```
 
+## Select
+
+`Select` fyller nu hela bredden av sin container, som `TextField`, `SearchField` och `ComboBox` redan gör. Tidigare krympte den till sitt innehåll i en container som också anpassar sig efter innehållet, till exempel en rad med filter i en flexbox, och då klipptes det valda värdet av.
+
+En `Select` i en flexbox blir alltså lika bred som ett `TextField` på samma plats. Ska den vara lika bred som sitt innehåll sätter du `width: auto`:
+
+```diff
+  <Select
+    label='Sortera'
++   style={{ width: 'auto' }}
+  >
+```
+
+`Pagination` i `@midas-ds/table-styles` gör redan så. Uppdaterar du `@midas-ds/components` utan att uppdatera `@midas-ds/table-styles` blir väljaren för antal rader per sida lite bredare.
+
 ## Tag och TagGroup
 
 `dismissable` är borttagen, använd `isDismissable`. Booleska props heter `is…` i både Midas och React Aria, som `isDisabled` och `isInvalid`, och `dismissable` var ett undantag.
