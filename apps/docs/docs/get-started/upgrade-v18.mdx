@@ -24,6 +24,34 @@ npm install @midas-ds/components@18
 npm install @midas-ds/layout@1 @midas-ds/datepicker-styles@1
 ```
 
+## Accordion
+
+`hasBackground` är borttagen, använd `contentBackground`.
+
+Innehållet i ett `AccordionItem` har en neutral bakgrund som standard. Ska statusfärgen från `type` fortsätta in i innehållet sätter du `contentBackground='inherit'`. Det motsvarar det gamla `hasBackground={false}`:
+
+```diff
+- <AccordionItem title='Rubrik' type='info' hasBackground={false}>
++ <AccordionItem title='Rubrik' type='info' contentBackground='inherit'>
+```
+
+Har du `hasBackground` eller `hasBackground={true}` tar du bara bort den, eftersom neutral bakgrund redan är standard.
+
+Det gamla namnet sa bara att bakgrunden försvann, inte vad som syntes i stället. Det nya säger vilken bakgrund du får.
+
+## Card
+
+`CardActionArea` är borttagen. Den gjorde hela kortet till en knapp, så rubrik, text och andra knappar hamnade inuti knappen. En skärmläsare läser då upp allt som en enda lång knapptext, och knappar inuti en knapp fungerar inte. Använd `CardActions` med en eller flera knappar, eller `CardLink` om hela kortet ska vara en länk. Se [Card](/components/card) för exempel.
+
+## ColorSchemeSwitch
+
+`defaultValue` är borttagen, använd `defaultScheme`. Ett `Set` var en intern detalj som läckte ut i API:et, och det finns bara ett färgschema åt gången, så `defaultScheme` tar ett enskilt värde:
+
+```diff
+- <ColorSchemeSwitch defaultValue={new Set(['dark'])} />
++ <ColorSchemeSwitch defaultScheme='dark' />
+```
+
 ## ComboBox
 
 `items` filtreras inte längre efter söktexten. Propen skickas nu vidare till React Arias `ComboBox` och fungerar som där, du styr själv vilka alternativ som visas. Tidigare filtrerades listan ändå, vilket kunde ge en tom lista när servern redan hade filtrerat den.
@@ -120,34 +148,6 @@ Nu:
     <Tag>Ny</Tag>
   </TagList>
 </TagGroup>
-```
-
-## Card
-
-`CardActionArea` är borttagen. Den gjorde hela kortet till en knapp, så rubrik, text och andra knappar hamnade inuti knappen. En skärmläsare läser då upp allt som en enda lång knapptext, och knappar inuti en knapp fungerar inte. Använd `CardActions` med en eller flera knappar, eller `CardLink` om hela kortet ska vara en länk. Se [Card](/components/card) för exempel.
-
-## Accordion
-
-`hasBackground` är borttagen, använd `contentBackground`.
-
-Innehållet i ett `AccordionItem` har en neutral bakgrund som standard. Ska statusfärgen från `type` fortsätta in i innehållet sätter du `contentBackground='inherit'`. Det motsvarar det gamla `hasBackground={false}`:
-
-```diff
-- <AccordionItem title='Rubrik' type='info' hasBackground={false}>
-+ <AccordionItem title='Rubrik' type='info' contentBackground='inherit'>
-```
-
-Har du `hasBackground` eller `hasBackground={true}` tar du bara bort den, eftersom neutral bakgrund redan är standard.
-
-Det gamla namnet sa bara att bakgrunden försvann, inte vad som syntes i stället. Det nya säger vilken bakgrund du får.
-
-## ColorSchemeSwitch
-
-`defaultValue` är borttagen, använd `defaultScheme`. Ett `Set` var en intern detalj som läckte ut i API:et, och det finns bara ett färgschema åt gången, så `defaultScheme` tar ett enskilt värde:
-
-```diff
-- <ColorSchemeSwitch defaultValue={new Set(['dark'])} />
-+ <ColorSchemeSwitch defaultScheme='dark' />
 ```
 
 ## Borttagna typer
