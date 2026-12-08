@@ -6,7 +6,7 @@ Vi skiljer mellan tre sorters handlingar:
 
 - tillgängliga handlingar: handlingar som alltid är möjliga att utföra
 - villkorade handlingar: handlingar som kräver specifika förutsättningar för att kunna utföras
-- otillgängliga handlingar: handlingar som inte är möjliga att utföra.
+- inaktiverade handlingar: handlingar som inte är möjliga att utföra.
 
 ## Tillgängliga handlingar
 
@@ -32,26 +32,28 @@ Typiska exempel på tillgängliga handlingar som kräver validering:
 
 ## Villkorade handlingar
 
-En villkorad handling är endast möjlig att utföra när vissa villkor är uppfyllda. Om villkoren inte är uppfyllda ska handlingen inte kunna utföras, men användaren ska få tydlig vägledning om vad som krävs för att kunna göra det.
+En villkorad handling är endast möjlig att utföra när vissa villkor är uppfyllda. Om villkoren inte är uppfyllda ska handlingen inte kunna utföras, men användaren ska få tydlig vägledning om vad som krävs för att kunna göra det. Se mönstret [otillgänglig knapp](/design-patterns/unavailable-button).
 
 ### Användning
 
-- När det inte är meningsfullt eller tillåtet att utföra handlingen om inte villkoren är uppfyllda.
-- När ett minsta antal val krävs av användaren (t.ex. markera minst ett objekt).
+- När det inte är meningsfullt att utföra en handling.
+- När det inte är tillåtet att utföra en handling om vissa villkor inte är uppfyllda.
+- När det finns krav på ett minsta antal val från användaren (t.ex. markera minst ett objekt).
 
 ### Krav på återkoppling
 
 - Återkopplingen ska visas omedelbart efter att användaren försökt utföra handlingen.
 - Återkopplingen ska vara tillgänglig för hjälpmedel.
 - Det ska tydligt framgå vad som saknas och hur användaren går vidare.
+- Förklaringen ska gå att nå med musen, tangentbordet och pekskärm. Den får aldrig bara visas vid hovring.
 
-## Otillgängliga handlingar
+## Inaktiverade handlingar
 
 :::warning
-En designriktlinje är att det inte ska finnas några otillgängliga handlingar i våra externa system och tjänster.
+En designriktlinje är att det inte ska finnas några inaktiverade handlingar i våra externa system och tjänster.
 :::
 
-En otillgänglig handling är en handling som användaren inte kan utföra i aktuell kontext och där användaren själv inte kan uppfylla kraven för att handlingen ska vara möjlig.
+En inaktiverad handling är en handling som användaren inte kan utföra i aktuell kontext och där användaren själv inte kan uppfylla kraven för att handlingen ska vara möjlig.
 
 ### Användning
 
@@ -60,5 +62,5 @@ En otillgänglig handling är en handling som användaren inte kan utföra i akt
 
 ### Krav på återkoppling
 
-- En förklaring av varför handlingen är otillgänglig ska alltid finnas i direkt anslutning till komponenten som utför handlingen.
+- En förklaring av varför handlingen är inaktiverad ska alltid finnas i direkt anslutning till komponenten som utför handlingen.
 - Förklaringen ska vara tillgänglig utan hover.

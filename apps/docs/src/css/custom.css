@@ -493,3 +493,31 @@
     margin: 0 !important;
   }
 }
+
+/*
+ * Diff code blocks: tint the whole removed or added line, not just its text,
+ * so it's clear at a glance which lines go and which come in
+ */
+.token-line:has(> .token.deleted-sign),
+.token-line:has(> .token.inserted-sign) {
+  display: block;
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+  border-left: 3px solid;
+
+  /* The background carries the meaning, so the text keeps full contrast.
+   * Prism sets token colors inline, hence !important */
+  .token {
+    color: var(--midas-text-primary) !important;
+  }
+}
+
+.token-line:has(> .token.deleted-sign) {
+  background-color: var(--midas-support-background-warning);
+  border-left-color: var(--midas-support-border-warning);
+}
+
+.token-line:has(> .token.inserted-sign) {
+  background-color: var(--midas-support-background-success);
+  border-left-color: var(--midas-support-border-success);
+}

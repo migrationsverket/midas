@@ -1,3 +1,9 @@
+## 1.1.79 (2026-12-08)
+
+### 🧱 Updated Dependencies
+
+- Updated theme to 3.18.0
+
 ## 1.1.78 (2026-11-09)
 
 ### 🔧 Maintenance

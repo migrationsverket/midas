@@ -12,6 +12,7 @@ import ButtonGroupApi from '@midas-ds/api/components/ButtonGroup.json'
 import { Button, ButtonContext, ButtonGroup } from '@midas-ds/components'
 import { ComponentHeader } from '@site/src/components/getComponentMetaData'
 import { Plus } from 'lucide-react'
+import { UnavailableButtonExample } from '@site/src/components/examples/button/ButtonExamples'
 
 <ComponentHeader
   name='Button'
@@ -93,6 +94,50 @@ Ikonknappen används när en ikon är den enda labeln. Eftersom knappen saknar s
 </div>
 
 ## Tillstånd
+
+### Otillgänglig (unavailable)
+
+Använd `isUnavailable` när en handling kräver att användaren först gör något, till exempel fyller i ett fält eller markerar en rad. Knappen ser nedtonad ut, men går att fokusera och klicka på. Läs mer om hur otillgängliga knappar ska användas under mönstret [otillgänglig knapp](/design-patterns/unavailable-button).
+
+```tsx
+const [hasAccepted, setHasAccepted] = useState(false)
+const [isExplanationOpen, setIsExplanationOpen] = useState(false)
+const triggerRef = useRef<HTMLButtonElement>(null)
+
+return (
+  <>
+    <Checkbox
+      isSelected={hasAccepted}
+      onChange={setHasAccepted}
+    >
+      Jag godkänner villkoren
+    </Checkbox>
+    <TooltipTrigger isDisabled={hasAccepted}>
+      <Button
+        id='continue'
+        ref={triggerRef}
+        // highlight-start
+        isUnavailable={!hasAccepted}
+        onPress={() => (hasAccepted ? next() : setIsExplanationOpen(true))}
+        // highlight-end
+      >
+        Fortsätt
+      </Button>
+      <Tooltip>Du måste godkänna villkoren för att kunna fortsätta.</Tooltip>
+    </TooltipTrigger>
+    <Popover
+      triggerRef={triggerRef}
+      aria-labelledby='continue'
+      isOpen={isExplanationOpen}
+      onOpenChange={setIsExplanationOpen}
+    >
+      <Text>Läs villkoren och kryssa i rutan ovanför knappen för att kunna fortsätta.</Text>
+    </Popover>
+  </>
+)
+```
+
+<UnavailableButtonExample />
 
 ### isDisabled
 

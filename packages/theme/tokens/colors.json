@@ -16,9 +16,17 @@
         "$value": "#0000000d",
         "$description": "Black with 5% opacity"
       },
+      "opacity8": {
+        "$value": "#00000014",
+        "$description": "Black with 8% opacity"
+      },
       "opacity10": {
         "$value": "#0000001a",
         "$description": "Black with 10% opacity"
+      },
+      "opacity12": {
+        "$value": "#0000001f",
+        "$description": "Black with 12% opacity"
       }
     },
     "white": {
@@ -38,6 +46,14 @@
       "opacity15": {
         "$value": "#ffffff26",
         "$description": "White with 15% opacity"
+      },
+      "opacity17": {
+        "$value": "#ffffff2b",
+        "$description": "White with 17% opacity"
+      },
+      "opacity21": {
+        "$value": "#ffffff36",
+        "$description": "White with 21% opacity"
       }
     },
     "gray": {
