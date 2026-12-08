@@ -31,7 +31,7 @@
     }
   },
   "dependencies": {
-    "@midas-ds/theme": "^3.18.0"
+    "@midas-ds/theme": "^3.18.0 || ^4.0.0"
   },
   "peerDependencies": {
     "@midas-ds/components": "^18.0.0",

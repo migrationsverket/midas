@@ -46,7 +46,7 @@
   },
   "dependencies": {
     "@internationalized/string": "^3.2.10",
-    "@midas-ds/theme": "^3.18.0",
+    "@midas-ds/theme": "^3.18.0 || ^4.0.0",
     "clsx": "^2.1.1"
   }
 }
