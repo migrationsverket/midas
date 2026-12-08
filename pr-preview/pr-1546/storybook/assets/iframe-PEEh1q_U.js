@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-qGLrax2D.js";e();
