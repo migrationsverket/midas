@@ -45,23 +45,7 @@ export const Tag = ({
       className={clsx(
         styles.tag,
         isDismissable && styles.dismissable,
-        {
-          [styles.sky]: color === 'sky',
-          [styles.blue]: color === 'blue',
-          [styles.mint]: color === 'mint',
-          [styles.green]: color === 'green',
-          [styles.cream]: color === 'cream',
-          [styles.yellow]: color === 'yellow',
-          [styles.teal]: color === 'teal',
-          [styles.lagoon]: color === 'lagoon',
-          [styles.lagoonblue]: color === 'lagoonblue',
-          [styles.lavender]: color === 'lavender',
-          [styles.purple]: color === 'purple',
-          [styles.peach]: color === 'peach',
-          [styles.orange]: color === 'orange',
-          [styles.pippin]: color === 'pippin',
-          [styles.red]: color === 'red',
-        },
+        color && styles[color],
         className,
       )}
       {...props}
