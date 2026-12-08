@@ -168,30 +168,34 @@
     flex-direction: column;
     gap: var(--midas-space-small);
   }
+}
 
-  .checkboxButton {
-    @media (width <= 479px) {
-      padding: var(--midas-space-70) var(--midas-space-medium);
-      border: 1px solid var(--midas-border-color-primary);
-      width: 100%;
-      box-sizing: border-box;
+/* ===========================
+   Card on small screens
+=========================== */
+.checkboxGroup .checkboxButton:not(.uncontained),
+.checkboxButton.contained {
+  @media (width <= 479px) {
+    padding: var(--midas-space-70) var(--midas-space-medium);
+    border: 1px solid var(--midas-border-color-primary);
+    width: 100%;
+    box-sizing: border-box;
 
-      &[data-hovered] {
-        background-color: var(--midas-layer-01-hover);
-      }
+    &[data-hovered] {
+      background-color: var(--midas-layer-01-hover);
+    }
 
-      &[data-invalid] {
-        border: 2px solid var(--checkbox-warning-border);
-      }
+    &[data-invalid] {
+      border: 2px solid var(--checkbox-warning-border);
+    }
 
-      &[data-disabled] {
-        border-color: var(--checkbox-disabled-border);
-        pointer-events: none;
-      }
+    &[data-disabled] {
+      border-color: var(--checkbox-disabled-border);
+      pointer-events: none;
+    }
 
-      &[data-readonly] {
-        border-color: var(--checkbox-readonly-border);
-      }
+    &[data-readonly] {
+      border-color: var(--checkbox-readonly-border);
     }
   }
 }

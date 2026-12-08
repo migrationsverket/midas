@@ -11,6 +11,7 @@ import styles from './Checkbox.module.css'
 import { CheckboxField } from './CheckboxField'
 import { CheckboxButton } from './CheckboxButton'
 import { splitDataAttributes } from '../utils/splitDataAttributes'
+import clsx from '../utils/clsx'
 
 export interface CheckboxProps extends AriaCheckboxFieldProps {
   description?: string
@@ -20,6 +21,17 @@ export interface CheckboxProps extends AriaCheckboxFieldProps {
    * @default 'top'
    */
   errorPosition?: 'top' | 'bottom'
+  /**
+   * On small screens (479px and below) a contained checkbox is drawn as a card
+   * with a border and the full width, which is easier to tap. When not set,
+   * checkboxes in a `CheckboxGroup` are contained and a standalone checkbox is
+   * not.
+   *
+   * Future flag: a standalone checkbox becomes contained by default in a
+   * future major. Set `isContained={false}` where there's no room for a card,
+   * such as in tables and lists
+   */
+  isContained?: boolean
 }
 
 export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
@@ -29,6 +41,7 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
       description,
       errorMessage,
       errorPosition = 'top',
+      isContained,
       children,
       ...fieldProps
     },
@@ -43,7 +56,11 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(
         <CheckboxButton
           {...dataAttributes}
           ref={ref}
-          className={className}
+          className={clsx(
+            isContained === true && styles.contained,
+            isContained === false && styles.uncontained,
+            className,
+          )}
         >
           {({ isIndeterminate }) => (
             <>

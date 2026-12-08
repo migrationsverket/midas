@@ -6,9 +6,11 @@ import styles from './Checkbox.module.css'
 import { render } from '../../test-utils'
 import * as stories from './Checkbox.stories'
 import { Checkbox } from './Checkbox'
+import { CheckboxGroup } from './CheckboxGroup'
 
 const {
   Primary,
+  Contained,
   Required,
   Selected,
   Indeterminate,
@@ -29,9 +31,40 @@ describe('given a primary Checkbox', async () => {
   })
 })
 
+// 414px is the default test viewport
 describe('given a Checkbox on a small screen', () => {
-  it('should not be styled as a card', async () => {
+  it('should not be styled as a card by default', async () => {
     const { container } = await render(<Primary />)
+    const button = container.querySelector(
+      `.${styles.checkboxButton}`,
+    ) as HTMLElement
+
+    expect(getComputedStyle(button).borderTopStyle).toBe('none')
+  })
+
+  it('should be styled as a full width card when contained', async () => {
+    const { container } = await render(<Contained />)
+    const button = container.querySelector(
+      `.${styles.checkboxButton}`,
+    ) as HTMLElement
+
+    expect(getComputedStyle(button).borderTopStyle).toBe('solid')
+    expect(button.getBoundingClientRect().width).toBe(
+      container.getBoundingClientRect().width,
+    )
+  })
+
+  it('should not be styled as a card in a CheckboxGroup when uncontained', async () => {
+    const { container } = await render(
+      <CheckboxGroup label='Val'>
+        <Checkbox
+          value='a'
+          isContained={false}
+        >
+          A
+        </Checkbox>
+      </CheckboxGroup>,
+    )
     const button = container.querySelector(
       `.${styles.checkboxButton}`,
     ) as HTMLElement

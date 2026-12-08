@@ -157,6 +157,14 @@ describe('given a Select with select all enabled', async () => {
     await expect.element(visibleValue).toBeVisible()
   })
 
+  it('should not style the select all checkbox as a card on a small screen', async () => {
+    const { getByRole, getByText } = await render(<SelectAllEnabled />)
+    await getByRole('button').first().click()
+    const selectAll = getByText('Select all').element() as HTMLElement
+
+    expect(getComputedStyle(selectAll).borderTopStyle).toBe('none')
+  })
+
   it('should set data-hovered on the select all checkbox when hovered', async () => {
     const { getByRole, getByText } = await render(<SelectAllEnabled />)
     await getByRole('button').first().click()

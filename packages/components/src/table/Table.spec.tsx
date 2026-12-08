@@ -3,9 +3,10 @@ import { composeStories } from '@storybook/react-vite'
 import { page, userEvent } from 'vitest/browser'
 import * as stories from './Table.stories'
 import styles from './Table.module.css'
+import checkboxStyles from '../checkbox/Checkbox.module.css'
 import { render } from '../../test-utils'
 
-const { Striped, Virtualized, InteractiveCells, Sorting } =
+const { Primary, Striped, Virtualized, InteractiveCells, Sorting } =
   composeStories(stories)
 
 describe('given a Striped Table', async () => {
@@ -92,6 +93,21 @@ describe('given a sortable Table in a narrow container', async () => {
       const indicatorBox = indicator!.getBoundingClientRect()
       expect(indicatorBox.left).toBeGreaterThanOrEqual(labelBox.right)
       expect(indicatorBox.top).toBeLessThan(labelBox.bottom)
+    }
+  })
+})
+
+// 414px is the default test viewport
+describe('given a Table with selection on a small screen', () => {
+  it('should not style the selection checkboxes as cards', async () => {
+    const { container } = await render(<Primary />)
+    const checkboxes = [
+      ...container.querySelectorAll(`.${checkboxStyles.checkboxButton}`),
+    ] as HTMLElement[]
+
+    expect(checkboxes.length).toBeGreaterThan(1)
+    for (const checkbox of checkboxes) {
+      expect(getComputedStyle(checkbox).borderTopStyle).toBe('none')
     }
   })
 })
