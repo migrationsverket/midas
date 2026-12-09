@@ -76,6 +76,16 @@ return (
   <ControlledExample />
 </div>
 
+### Contained
+
+På små skärmar (479px och smalare) visas en contained checkbox som ett kort med kantlinje och full bredd, och hela kortet är klickbart. Checkboxar i en `CheckboxGroup` är contained som standard, en fristående checkbox blir det med `isContained`.
+
+```tsx
+<Checkbox isContained>Jag godkänner villkoren</Checkbox>
+```
+
+Sätt `isContained={false}` där det inte finns plats för ett kort, till exempel i tabeller och listor. I v19 blir även fristående checkboxar contained som standard.
+
 ## Varianter för flera checkboxar
 
 Använd `<CheckboxGroup>` för att gruppera flera checkboxar som hör samman.
