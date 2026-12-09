@@ -86,15 +86,15 @@ export const DesktopAppExample = () => {
     >
       <Layout>
         <Header>
-          <MobileMenu title='Meny'>
-            <NavigationContent />
-          </MobileMenu>
           <HeaderLogo />
           <HeaderTitle>Mitt system</HeaderTitle>
           <HeaderActions>
             <HeaderAction icon={<Bell />}>Notifieringar</HeaderAction>
             <HeaderAction icon={<User />}>Min profil</HeaderAction>
           </HeaderActions>
+          <MobileMenu title='Meny'>
+            <NavigationContent />
+          </MobileMenu>
         </Header>
 
         <LayoutContent>

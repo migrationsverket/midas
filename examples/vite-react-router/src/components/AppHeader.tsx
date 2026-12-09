@@ -60,9 +60,6 @@ export const AppHeader = () => {
 
   return (
     <Header>
-      <MobileMenu title={title}>
-        <Navigation />
-      </MobileMenu>
       <Link to='/'>
         <HeaderLogo />
       </Link>
@@ -90,6 +87,9 @@ export const AppHeader = () => {
           </MenuPopover>
         </MenuTrigger>
       </HeaderActions>
+      <MobileMenu title={title}>
+        <Navigation />
+      </MobileMenu>
     </Header>
   )
 }

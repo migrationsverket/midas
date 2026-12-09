@@ -34,6 +34,11 @@ export const BasicHeaderExample: React.FC = () => (
     style={{ overflow: 'hidden', padding: 0 }}
   >
     <Header>
+      <HeaderLogo />
+      <HeaderTitle>Mitt system</HeaderTitle>
+      <HeaderActions>
+        <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
+      </HeaderActions>
       <MobileMenu title='Mitt system'>
         <Navigation>
           <NavigationItem>
@@ -47,11 +52,6 @@ export const BasicHeaderExample: React.FC = () => (
           </NavigationItem>
         </Navigation>
       </MobileMenu>
-      <HeaderLogo />
-      <HeaderTitle>Mitt system</HeaderTitle>
-      <HeaderActions>
-        <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
-      </HeaderActions>
     </Header>
   </div>
 )
