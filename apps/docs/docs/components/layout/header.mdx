@@ -44,6 +44,11 @@ import { Bell, House } from 'lucide-react'
 
 ```tsx
 <Header>
+  <HeaderLogo />
+  <HeaderTitle>Mitt system</HeaderTitle>
+  <HeaderActions>
+    <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
+  </HeaderActions>
   <MobileMenu title='Mitt system'>
     <Navigation>
       <NavigationItem>
@@ -57,11 +62,6 @@ import { Bell, House } from 'lucide-react'
       </NavigationItem>
     </Navigation>
   </MobileMenu>
-  <HeaderLogo />
-  <HeaderTitle>Mitt system</HeaderTitle>
-  <HeaderActions>
-    <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
-  </HeaderActions>
 </Header>
 ```
 

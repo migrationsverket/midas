@@ -44,9 +44,6 @@ export const HeaderPage = () => {
   return (
     <Layout>
       <Header>
-        <MobileMenu title='Min app'>
-          <Nav />
-        </MobileMenu>
         <HeaderLogo />
         <HeaderTitle>HETA</HeaderTitle>
         <HeaderActions>
@@ -74,6 +71,9 @@ export const HeaderPage = () => {
             ))
           )}
         </HeaderActions>
+        <MobileMenu title='Min app'>
+          <Nav />
+        </MobileMenu>
       </Header>
       <LayoutContent>
         <Sidebar title='Min app'>
