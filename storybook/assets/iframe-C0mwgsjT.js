@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-BETAfyo0.js";e();
