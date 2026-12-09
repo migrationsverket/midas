@@ -58,7 +58,7 @@ Läs [React Arias release notes](https://react-spectrum.adobe.com/releases/) om 
 
 Midas v17 fungerade med `lucide-react` 0.x. I v18 krävs version 1.1.0 eller senare. Använder du Lucide i din egen kod, läs [Lucides release notes för 1.0](https://github.com/lucide-icons/lucide/releases) innan du uppgraderar.
 
-Använd gärna [`LucideProvider`](/basics/icons#lucideprovider) i stället för att sätta samma props på varje ikon. Den når nu även ikonerna i Midas-komponenterna. Alla ikoner i Midas-komponenterna har en fast storlek, så en `LucideProvider` med `size` ändrar inte komponenternas layout. Det syns ingen skillnad utan provider.
+Använd gärna [`LucideProvider`](https://lucide.dev/guide/react/advanced/global-styling) i stället för att sätta samma props på varje ikon. Den når nu även ikonerna i Midas-komponenterna. Alla ikoner i Midas-komponenterna har en fast storlek, så en `LucideProvider` med `size` ändrar inte komponenternas layout. Det syns ingen skillnad utan provider.
 
 `ContrastFilled` är nu en Lucide-ikon (`LucideIcon`). Den kan skickas som `icon` till till exempel `Button`, följer `LucideProvider` och döljs för skärmläsare som andra Lucide-ikoner, om du inte ger den en `aria-label`.
 
@@ -66,10 +66,11 @@ Använd gärna [`LucideProvider`](/basics/icons#lucideprovider) i stället för 
 
 Använder du Module Federation, lägg till `lucide-react` bland de delade paketen och höj intervallen:
 
-```ts title="vite.config.ts" {4-8}
+```ts title="vite.config.ts" {5-9}
 shared: {
   react: singleton('^19.0.0'),
   'react-dom': singleton('^19.0.0'),
+  'react/jsx-runtime': singleton('^19.0.0'),
   '@midas-ds/components': singleton('^18.0.0'),
   'react-aria-components': singleton('^1.23.0'),
   'react-aria': singleton('^3.54.0'),
