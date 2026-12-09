@@ -23,9 +23,9 @@ export interface CheckboxProps extends AriaCheckboxFieldProps {
   errorPosition?: 'top' | 'bottom'
   /**
    * On small screens (479px and below) a contained checkbox is drawn as a card
-   * with a border and the full width, which is easier to tap. When not set,
-   * checkboxes in a `CheckboxGroup` are contained and a standalone checkbox is
-   * not.
+   * with a border and the full width, and the whole card is clickable. When
+   * not set, checkboxes in a `CheckboxGroup` are contained and a standalone
+   * checkbox is not.
    *
    * Future flag: a standalone checkbox becomes contained by default in a
    * future major. Set `isContained={false}` where there's no room for a card,
