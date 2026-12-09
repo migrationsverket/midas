@@ -1,7 +1,7 @@
 'use client'
 
 import { Menu } from 'lucide-react'
-import { useContext, useEffect } from 'react'
+import { useContext } from 'react'
 import {
   composeRenderProps,
   Dialog,
@@ -35,13 +35,10 @@ export interface MobileMenuProps
   title?: string
   /**
    * Which side of the screen the drawer slides in from. Place the `MobileMenu`
-   * first in the `Header` for `'left'` and last for `'right'`, so the trigger
+   * last in the `Header` for `'right'` and first for `'left'`, so the trigger
    * button lines up with the drawer.
    *
-   * The default changes to `'right'` in `@midas-ds/layout` 1.0. Set
-   * `placement` explicitly to keep the drawer on the left after upgrading.
-   *
-   * @default 'left'
+   * @default 'right'
    */
   placement?: 'left' | 'right'
   /**
@@ -59,34 +56,18 @@ export interface MobileMenuProps
   orientation?: 'horizontal' | 'vertical'
 }
 
-// Warn once per page load, not on every render
-let hasWarnedAboutPlacement = false
-
 export const MobileMenu = ({
   children,
   className,
   defaultOpen,
   isOpen,
   onOpenChange,
-  placement: placementFromProp,
+  placement = 'right',
   label,
   orientation = 'horizontal',
   title,
   ...rest
 }: MobileMenuProps) => {
-  useEffect(() => {
-    if (
-      placementFromProp === undefined &&
-      !hasWarnedAboutPlacement &&
-      process.env.NODE_ENV !== 'production'
-    ) {
-      hasWarnedAboutPlacement = true
-      console.warn(
-        "MobileMenu: the default placement will be 'right' in @midas-ds/layout 1.0. Set the placement prop to keep the current behaviour after upgrading.",
-      )
-    }
-  }, [placementFromProp])
-  const placement = placementFromProp ?? 'left'
   const isMobile = useIsMobileDevice()
   const strings = useLocalizedStringFormatter(messages)
   const headerActions = useContext(HeaderActionsContext)

@@ -157,6 +157,22 @@ Ska en statisk lista filtreras när användaren skriver, använd `defaultItems`.
 
 Filtreras listan på servern kan du skicka resultatet i `items` och ta bort `defaultFilter={() => true}`.
 
+## MobileMenu
+
+`MobileMenu` i `@midas-ds/layout` öppnas nu från höger som standard. Lägg den sist i `Header`, efter eventuella `HeaderActions`, så att menyknappen hamnar i högra kanten:
+
+```diff
+ <Header>
+-  <MobileMenu title='Mitt system'>…</MobileMenu>
+   <HeaderLogo />
+   <HeaderTitle>Mitt system</HeaderTitle>
+   <HeaderActions>…</HeaderActions>
++  <MobileMenu title='Mitt system'>…</MobileMenu>
+ </Header>
+```
+
+Vill du behålla menyn till vänster, sätt `placement='left'` och låt den ligga först i `Header`.
+
 ## SearchField
 
 `SearchField` har ingen inbyggd sökknapp längre, och `showButton` och `buttonText` är borttagna. Den inbyggda knappen gick inte att placera eller ändra fritt, och alla sökfält behöver ingen knapp, till exempel när en lista filtreras medan användaren skriver. Med en egen `Button` bestämmer du själv var den hamnar och vad det står på den.

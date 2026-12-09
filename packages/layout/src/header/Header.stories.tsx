@@ -12,10 +12,8 @@ type Story = StoryObj<typeof Header>
 
 const { Primary: PrimaryHeaderActions, Vertical: VerticalHeaderActions } =
   composeStories(headerActionsStories)
-const {
-  PlacementRight: MobileMenuPlacementRight,
-  VerticalRight: VerticalMobileMenuRight,
-} = composeStories(MobileMenuStories)
+const { Primary: PrimaryMobileMenu, Vertical: VerticalMobileMenu } =
+  composeStories(MobileMenuStories)
 
 export default {
   component: Header,
@@ -41,7 +39,7 @@ export const Mobile: Story = {
       <HeaderLogo />
       <HeaderTitle>System name</HeaderTitle>
       <PrimaryHeaderActions />
-      <MobileMenuPlacementRight />
+      <PrimaryMobileMenu />
     </Header>
   ),
 }
@@ -66,7 +64,7 @@ export const MobileVerticalActions: Story = {
         <HeaderAction icon={<Search size={20} />}>Sök</HeaderAction>
         <HeaderAction icon={<Globe size={20} />}>Språk</HeaderAction>
       </HeaderActions>
-      <VerticalMobileMenuRight />
+      <VerticalMobileMenu />
     </Header>
   ),
 }
@@ -77,7 +75,7 @@ export const MobileMenuWithoutActions: Story = {
     <Header>
       <HeaderLogo />
       <HeaderTitle>System name</HeaderTitle>
-      <MobileMenuPlacementRight />
+      <PrimaryMobileMenu />
     </Header>
   ),
 }

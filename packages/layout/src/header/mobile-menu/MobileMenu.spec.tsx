@@ -6,8 +6,7 @@ import { I18nProvider } from '@midas-ds/components'
 import * as stories from './MobileMenu.stories'
 import * as headerStories from '../Header.stories'
 
-const { Primary, Controlled, PlacementRight, Vertical } =
-  composeStories(stories)
+const { Primary, Controlled, Vertical } = composeStories(stories)
 const { Mobile, MobileMenuWithoutActions } = composeStories(headerStories)
 
 const openDrawer = async (
@@ -60,9 +59,7 @@ describe('MobileMenu', () => {
         </I18nProvider>,
       )
 
-      await expect
-        .element(getByRole('button', { name: 'Meny' }))
-        .toBeVisible()
+      await expect.element(getByRole('button', { name: 'Meny' })).toBeVisible()
     })
   })
 
@@ -96,17 +93,17 @@ describe('MobileMenu', () => {
     })
   })
 
-  describe('given the default placement', async () => {
+  describe('given placement="left"', async () => {
     it('opens the drawer from the left edge', async () => {
-      const { getByRole } = await render(<Primary />)
+      const { getByRole } = await render(<Primary placement='left' />)
       const drawer = await openDrawer(getByRole)
       expect(drawer.left).toBe(0)
     })
   })
 
-  describe('given placement="right"', async () => {
+  describe('given the default placement', async () => {
     it('opens the drawer from the right edge', async () => {
-      const { getByRole } = await render(<PlacementRight />)
+      const { getByRole } = await render(<Primary />)
       const drawer = await openDrawer(getByRole)
       expect(drawer.right).toBe(document.documentElement.clientWidth)
       expect(drawer.left).toBeGreaterThan(0)
