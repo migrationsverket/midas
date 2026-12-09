@@ -70,6 +70,7 @@ export const TableHeader = <T extends object>({
             <Checkbox
               className={styles.selection}
               slot='selection'
+              isContained={false}
             />
           )}
         </Column>
@@ -106,6 +107,7 @@ export const Row = <T extends object>({
           <Checkbox
             className={styles.selection}
             slot='selection'
+            isContained={false}
           />
         </Cell>
       )}
