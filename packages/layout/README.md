@@ -17,4 +17,4 @@ See [Beroenden](https://designsystem.migrationsverket.se/get-started/install/#be
 
 ## Dokumentation
 
-Se [designsystem.migrationsverket.se](https://designsystem.migrationsverket.se/dev/layout/get-started) för fullständig dokumentation, API-referens och exempelkod.
+Se [designsystem.migrationsverket.se](https://designsystem.migrationsverket.se/components/layout/get-started) för fullständig dokumentation, API-referens och exempelkod.
