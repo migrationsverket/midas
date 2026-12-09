@@ -131,7 +131,7 @@ Det gamla namnet sa bara att bakgrunden försvann, inte vad som syntes i ställe
 
 ## CheckboxGroup
 
-En `CheckboxGroup` med `isRequired` och `validationBehavior='aria'` visar inte längre felmeddelandet direkt när sidan laddas, utan först när gruppen valideras. Det beror på en rättning i React Aria 1.23 och gör att `CheckboxGroup` fungerar som övriga fält. Vill du visa felet direkt, sätt `isInvalid` själv eller använd `validate`.
+En `CheckboxGroup` med `isRequired` och `validationBehavior='aria'` visar inte längre något felmeddelande, varken när sidan laddas eller när formuläret skickas. Tidigare visades felet direkt när sidan laddades. Det beror på en ändring i React Aria 1.23. Vill du visa felet, använd `validationBehavior='native'`, som visar det när formuläret skickas, eller sätt `isInvalid` själv eller använd `validate`.
 
 ## ColorSchemeSwitch
 
@@ -182,7 +182,7 @@ Har du redan `showButton={false}` räcker det att ta bort propen:
 
 ## Select
 
-`Select` fyller nu hela bredden av sin container, som `TextField`, `SearchField` och `ComboBox` redan gör. Tidigare krympte den till sitt innehåll i en container som också anpassar sig efter innehållet, till exempel en rad med filter i en flexbox, och då klipptes det valda värdet av.
+`Select` fyller nu hela bredden av sin container, som `TextField` redan gör. Tidigare krympte den till sitt innehåll i en container som också anpassar sig efter innehållet, till exempel en rad med filter i en flexbox, och då klipptes det valda värdet av.
 
 En `Select` i en flexbox blir alltså lika bred som ett `TextField` på samma plats. Ska den vara lika bred som sitt innehåll sätter du `width: auto`:
 
