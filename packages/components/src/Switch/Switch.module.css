@@ -1,6 +1,6 @@
 .SwitchField {
-  padding: 1rem;
-  margin: 2rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
 .SwitchButton {
@@ -9,7 +9,6 @@
   gap: var(--midas-space-50);
   color: var(--midas-text-primary);
   font-family: var(--midas-typography-font-family);
-  font-size: 1rem;
 
   .track {
     border: 1px solid var(--midas-border-color-primary);
@@ -49,6 +48,10 @@
   }
 
   &[data-hovered] {
+    .track {
+      background-color: var(--midas-background-hover);
+    }
+
     &[data-selected] {
       .track {
         background-color: var(--midas-switch-background-checked-hover);
@@ -80,14 +83,12 @@
     .large {
       .handle {
         transform: translateX(2rem);
-        transform-origin: var(1rem) 50%;
       }
     }
 
     .medium {
       .handle {
         transform: translateX(1.4rem);
-        transform-origin: var(1rem) 50%;
       }
     }
 
@@ -97,23 +98,26 @@
           --midas-field-disabled,
           var(--midas-field-01-disabled)
         );
-
-        .handle {
-          background-color: var(--midas-field-01-disabled);
-        }
       }
     }
   }
 
   &[data-disabled] {
-    color: var(--midas-text-disabled);
-
     .track {
       border: 1px solid var(--midas-border-color-disabled);
     }
 
     .handle {
       background-color: var(--midas-border-color-disabled);
+    }
+  }
+
+  &[data-focus-visible] .track {
+    box-shadow: var(--midas-state-focus);
+
+    @media (forced-colors: active) {
+      outline: 3px solid highlight;
+      outline-offset: 2px;
     }
   }
 }

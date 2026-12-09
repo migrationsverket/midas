@@ -8,13 +8,11 @@ import clsx from 'clsx'
 import { Size } from '../common/types'
 
 export interface SwitchProps extends AriaSwitchFieldProps {
-  description?: string
   size?: Size
 }
 
 export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(
   ({ className, size = 'medium', children, ...fieldProps }, ref) => {
-    // On the label, not the field wrapper, so clicking the test id checks it
     const [dataAttributes, props] = splitDataAttributes(fieldProps)
     const getSizeClassName = () => {
       return size === 'large' ? styles.large : styles.medium
