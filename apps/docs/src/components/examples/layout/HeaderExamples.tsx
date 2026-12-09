@@ -1,4 +1,3 @@
-import React from 'react'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 import {
   Bell,
@@ -28,7 +27,7 @@ const collapsibleActions = [
   { id: 'help', label: 'Hjälp', icon: <CircleQuestionMark size={20} /> },
 ]
 
-export const BasicHeaderExample: React.FC = () => (
+export const BasicHeaderExample = () => (
   <div
     className='card'
     style={{ overflow: 'hidden', padding: 0 }}
@@ -56,7 +55,7 @@ export const BasicHeaderExample: React.FC = () => (
   </div>
 )
 
-export const OverflowHeaderExample: React.FC = () => {
+export const OverflowHeaderExample = () => {
   const isNarrow = useMediaQuery('(max-width: 700px)')
 
   return (
@@ -104,7 +103,7 @@ export const OverflowHeaderExample: React.FC = () => {
   )
 }
 
-export const HeaderActionsExample: React.FC = () => {
+export const HeaderActionsExample = () => {
   return (
     <div
       className='card'
@@ -142,7 +141,7 @@ export const VerticalHeaderActionsExample = () => (
   </div>
 )
 
-export const MobileHeaderExample: React.FC = () => {
+export const MobileHeaderExample = () => {
   const url = useBaseUrl('/layout-examples/header-mobile')
   return (
     <div
