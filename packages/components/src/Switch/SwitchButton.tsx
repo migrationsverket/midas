@@ -13,7 +13,7 @@ export type SwitchButtonProps = AriaSwitchButtonProps
 export const SwitchButton = forwardRef<HTMLLabelElement, SwitchButtonProps>(
   ({ className, ...rest }, ref) => (
     <AriaSwitchButton
-      className={clsx(styles.SwitchButton, className)}
+      className={clsx(styles.switchButton, className)}
       ref={ref}
       {...rest}
     />

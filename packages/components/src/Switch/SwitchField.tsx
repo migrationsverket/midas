@@ -11,7 +11,7 @@ export type SwitchFieldProps = AriaSwitchFieldProps
 
 export const SwitchField = ({ className, ...rest }: SwitchFieldProps) => (
   <AriaSwitchField
-    className={clsx(styles.SwitchField, className)}
+    className={clsx(styles.switchField, className)}
     {...rest}
   />
 )

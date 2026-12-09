@@ -1,13 +1,17 @@
 import { forwardRef } from 'react'
-import { type SwitchFieldProps as AriaSwitchFieldProps } from 'react-aria-components'
+import { type SwitchFieldProps } from "./SwitchField"
 import styles from './Switch.module.css'
+
 import { SwitchField } from './SwitchField'
 import { SwitchButton } from './SwitchButton'
 import { splitDataAttributes } from '../utils/splitDataAttributes'
 import clsx from 'clsx'
 import { Size } from '../common/types'
 
-export interface SwitchProps extends AriaSwitchFieldProps {
+export interface SwitchProps extends SwitchFieldProps {
+   /**
+   * The size of the Switch. When omitted, uses the default size.
+   */
   size?: Size
 }
 
