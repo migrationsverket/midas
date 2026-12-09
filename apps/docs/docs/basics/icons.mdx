@@ -54,32 +54,6 @@ npm install lucide-react
 
 Midas fungerar med `lucide-react` från version 1.1.0 och uppåt inom 1.x.
 
-## LucideProvider
-
-Med [`LucideProvider`](https://lucide.dev/guide/react/advanced/global-styling) sätter du standardvärden för alla
-ikoner i en del av appen. Den gäller även ikonerna inuti Midas-komponenterna:
-
-```tsx title="main.tsx"
-import { LucideProvider } from 'lucide-react'
-
-createRoot(document.getElementById('root')!).render(
-  <LucideProvider
-    strokeWidth={1.5}
-    className='app-icon'
-  >
-    <App />
-  </LucideProvider>,
-)
-```
-
-| Prop                                              | Påverkar Midas ikoner                                                                                                                           |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `strokeWidth`, `absoluteStrokeWidth`, `className` | Ja                                                                                                                                              |
-| `color`                                           | Ja, där komponenten inte sätter en färg. Undvik det: annars följer ikonerna textfärgen, som komponenterna anpassar efter variant och mörkt läge |
-| `size`                                            | Nej. Komponenterna sätter storleken själva, så layouten inte ändras                                                                             |
-
-Där en komponent sätter ett värde själv, till exempel linjebredden i `Spinner`, gäller komponentens värde.
-
 ## Riktlinjer
 
 - För att undvika tvetydighet, använd en och samma symbol per funktion. Vi har en uppsättning [standardikoner](#standardikoner) på Migrationsverket som ska användas på samma sätt i alla system och tjänster.

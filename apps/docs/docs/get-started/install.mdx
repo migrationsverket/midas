@@ -91,7 +91,7 @@ Midas bygger på några bibliotek som också ditt projekt använder, direkt elle
   `Button` tar emot en Lucide-ikon.
 
 De här paketen får bara finnas i **en kopia** i din app. React Aria håller reda på fokus, overlays, språk och routing,
-och Lucide har `LucideProvider`. Med två kopier slutar komponenterna att fungera tillsammans, utan att något
+och Lucide har `LucideProvider`. Med två kopior slutar komponenterna att fungera tillsammans, utan att något
 felmeddelande visas. Därför är de _peer dependencies_ till Midas: ditt projekt installerar dem, och alla
 Midas-paket använder samma kopia som du.
 
@@ -111,7 +111,7 @@ Du kan uppdatera React Aria och Lucide i din egen takt, så länge versionen lig
 `react-aria-components` kräver exakt de versioner av `react-aria` och `react-stately` som släpptes samtidigt med den.
 Lista därför antingen alla tre i ditt projekt, med versioner från samma release, eller ingen av dem.
 Listar du bara `react-aria-components` kan pakethanteraren installera en annan version av `react-aria` åt Midas, och
-då finns det två kopier.
+då finns det två kopior.
 
 Uppdatera dem tillsammans:
 
@@ -119,30 +119,7 @@ Uppdatera dem tillsammans:
 npm install react-aria-components@latest react-aria@latest react-stately@latest
 ```
 
-Använder ni Dependabot kan ni gruppera dem så att de alltid uppdateras i samma PR:
-
-```yaml title=".github/dependabot.yml"
-version: 2
-updates:
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    groups:
-      react-aria:
-        patterns:
-          - react-aria-components
-          - react-aria
-          - react-stately
-          - '@internationalized/*'
-      midas:
-        patterns:
-          - '@midas-ds/*'
-```
-
-I Renovate gör ni samma sak med `groupName` i en `packageRules`-regel.
-
-Om två kopier ändå hamnar i projektet varnar Midas i konsolen under utveckling:
+Om två kopior ändå hamnar i projektet varnar Midas i konsolen under utveckling:
 
 ```
 @midas-ds/components and react-aria-components use different copies of react-aria. ...
@@ -154,11 +131,6 @@ Kör `npm ls react-aria react-stately` för att se vilka versioner som installer
 
 Yarn installerar inte peer dependencies automatiskt. Lägg till dem själv med kommandot ovan, annars varnar Yarn
 och appen kan inte bygga.
-
-### Ikoner och `LucideProvider`
-
-Eftersom Midas använder ditt projekts `lucide-react` når en `LucideProvider` även ikonerna i Midas-komponenterna.
-Se [Ikoner](/basics/icons#lucideprovider).
 
 ## Rapportera buggar eller förslag till nya features
 
