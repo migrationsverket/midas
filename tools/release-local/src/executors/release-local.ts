@@ -1,6 +1,6 @@
 import { logger, PromiseExecutor } from '@nx/devkit'
 import { ReleaseLocalExecutorSchema } from './schema'
-import { releaseVersion, releasePublish } from 'nx/release'
+import { ReleaseClient } from 'nx/release'
 import { readFileSync, promises as fs } from 'fs'
 import path = require('path')
 import { execSync, spawn } from 'node:child_process'
@@ -198,6 +198,11 @@ const runExecutor: PromiseExecutor<ReleaseLocalExecutorSchema> = async (
 
   try {
     logger.info('📦 Running Nx Release API…')
+    // A local prerelease (17.x.1-local.0) never satisfies peer ranges such as
+    // ^18.0.0 on a release branch, so don't enforce them for local releases
+    const { releaseVersion, releasePublish } = new ReleaseClient({
+      version: { preserveMatchingDependencyRanges: false },
+    })
     const { projectsVersionData } = await releaseVersion({
       specifier: 'prerelease',
       preid: 'local',
