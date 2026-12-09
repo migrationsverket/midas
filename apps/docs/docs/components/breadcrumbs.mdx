@@ -44,57 +44,43 @@ Breadcrumbs ska inte användas som huvudnavigation på en sida. De är endast av
 
 ### Overflow
 
-Om det är fler än fyra breadcrumbs eller om alla breadcrumbs inte får plats på en rad ska alla brödsmulor utom första och sista kollapsas till en [meny](/components/menu/) med [Button](/components/button/) som har `variant='icon'`, `size='medium'` och ikonen `<Ellipsis>` som trigger.
+Om det är fler än fyra breadcrumbs eller om alla breadcrumbs inte får plats på en rad ska alla brödsmulor utom första och sista kollapsas till en [meny](/components/menu/).
+
+Sätt `collapseOverflow` för att kollapsa brödsmulorna enligt riktlinjen, både när de är fler än fyra och när de inte får plats på en rad. Brödsmulorna expanderar igen när det finns plats. Med `collapseOverflow` tar brödsmulorna upp hela den tillgängliga bredden, så att de kan avgöra när alla får plats. Funktionen kräver dynamiskt innehåll via `items`.
+
+Ge varje `Breadcrumb` en `href`, så renderas den som en länk i brödsmulorna och som ett menyval när den kollapsas. Samma render-funktion används för båda, och formen på dina items spelar ingen roll.
+
+`onAction` på `Breadcrumbs` anropas även när en brödsmula i menyn väljs.
 
 ```tsx
-import { Ellipsis } from 'lucide-react'
-import type { Key } from '@midas-ds/components'
-import {
-  Breadcrumbs,
-  Breadcrumb,
-  Link,
-  Button,
-  Menu,
-  MenuItem,
-  MenuPopover,
-  MenuTrigger,
-} from '@midas-ds/components'
+import { Breadcrumbs, Breadcrumb } from '@midas-ds/components'
 
-export const CollapsedBreadcrumbs = () => {
-  const handleAction = (id: Key) => console.log('Navigera till:', id)
+const items = [
+  { id: 'start', label: 'Start', href: '/' },
+  { id: 'forlanga', label: 'Du vill förlänga', href: '/forlanga' },
+  { id: 'arbete', label: 'Arbete', href: '/forlanga/arbete' },
+  { id: 'anstalld', label: 'Anställd', href: '/forlanga/arbete/anstalld' },
+  { id: 'ansok', label: 'Ansök', href: '/forlanga/arbete/anstalld/ansok' },
+]
 
-  return (
-    <Breadcrumbs onAction={handleAction}>
-      <Breadcrumb id='start'>
-        <Link>Start</Link>
-      </Breadcrumb>
-      <Breadcrumb>
-        <MenuTrigger>
-          <Button
-            aria-label='Fler brödsmulor'
-            variant='icon'
-            size='medium'
-          >
-            <Ellipsis />
-          </Button>
-          <MenuPopover>
-            <Menu onAction={handleAction}>
-              <MenuItem id='produkter'>Produkter</MenuItem>
-              <MenuItem id='kategori'>Kategori</MenuItem>
-              <MenuItem id='underkategori'>Underkategori</MenuItem>
-            </Menu>
-          </MenuPopover>
-        </MenuTrigger>
-      </Breadcrumb>
-      <Breadcrumb id='artikel'>
-        <Link>Artikel</Link>
-      </Breadcrumb>
-    </Breadcrumbs>
-  )
-}
+<Breadcrumbs
+  items={items}
+  collapseOverflow
+>
+  {item => (
+    <Breadcrumb
+      id={item.id}
+      href={item.href}
+    >
+      {item.label}
+    </Breadcrumb>
+  )}
+</Breadcrumbs>
 ```
 
 <CollapsedBreadcrumbsExample />
+
+Menyn bygger på `href` på `Breadcrumb`. Om du i stället lägger en egen länk inuti `Breadcrumb`, till exempel `Link` med `as`, vet `Breadcrumbs` inte vart menyvalen ska leda. Då anger du menyvalen själv med `renderOverflowItem`. Den får samma item som render-funktionen och ska returnera ett `MenuItem`. Se exemplet under [React Router](#react-router).
 
 ## Tillstånd
 
@@ -193,6 +179,77 @@ Använd `onAction` på `Breadcrumbs` för att själv hantera interaktionen. Call
   <Breadcrumb id='forlanga'>Du vill förlänga</Breadcrumb>
   <Breadcrumb id='studera'>Studera</Breadcrumb>
 </Breadcrumbs>
+```
+
+### React Router
+
+Det enklaste sättet att använda brödsmulor med React Router är att lägga en `RouterProvider` runt din app. Då navigerar både brödsmulorna och menyvalen i overflow-menyn på klientnivå, och `href` fungerar som vanligt. Läs mer under [Routing på klientnivå](/dev/client-side-routing/).
+
+```tsx
+import { Breadcrumbs, Breadcrumb, RouterProvider } from '@midas-ds/components'
+import { useHref, useNavigate } from 'react-router'
+
+export const App = () => {
+  const navigate = useNavigate()
+
+  return (
+    <RouterProvider
+      navigate={navigate}
+      useHref={useHref}
+    >
+      <Breadcrumbs
+        items={items}
+        collapseOverflow
+      >
+        {item => (
+          <Breadcrumb
+            id={item.id}
+            href={item.href}
+          >
+            {item.label}
+          </Breadcrumb>
+        )}
+      </Breadcrumbs>
+    </RouterProvider>
+  )
+}
+```
+
+Om du i stället använder React Routers `Link` via `as` har `Breadcrumb` ingen `href`, så du behöver ange menyvalen själv med `renderOverflowItem`. `MenuItem` stöder inte `as`, så navigera med `onAction` för att undvika en hel sidladdning:
+
+```tsx
+import { Breadcrumbs, Breadcrumb, Link, MenuItem } from '@midas-ds/components'
+import { Link as RouterLink, useNavigate } from 'react-router'
+
+export const AppBreadcrumbs = () => {
+  const navigate = useNavigate()
+
+  return (
+    <Breadcrumbs
+      items={items}
+      collapseOverflow
+      renderOverflowItem={item => (
+        <MenuItem
+          id={item.id}
+          onAction={() => navigate(item.href)}
+        >
+          {item.label}
+        </MenuItem>
+      )}
+    >
+      {item => (
+        <Breadcrumb id={item.id}>
+          <Link
+            as={RouterLink}
+            to={item.href}
+          >
+            {item.label}
+          </Link>
+        </Breadcrumb>
+      )}
+    </Breadcrumbs>
+  )
+}
 ```
 
 ## API
