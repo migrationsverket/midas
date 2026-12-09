@@ -1,3 +1,17 @@
+## 17.43.0 (2026-12-09)
+
+### 🚀 Features
+
+- **components,checkbox:** add isContained for a card look on small screens ([6300a034b06](https://github.com/migrationsverket/midas/commit/6300a034b06))
+
+### 📖 Documentation changes
+
+- **docs,checkbox:** describe isContained ([7c05f953ccc](https://github.com/migrationsverket/midas/commit/7c05f953ccc))
+
+### 🧪 Tests updated
+
+- update visual regression screenshots ([45251c88a44](https://github.com/migrationsverket/midas/commit/45251c88a44))
+
 ## 17.42.0 (2026-12-08)
 
 ### 🚀 Features
