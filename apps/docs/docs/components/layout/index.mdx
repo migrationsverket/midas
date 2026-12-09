@@ -1,5 +1,6 @@
 ---
 title: Kom igång
+slug: get-started
 description: Modulärt layoutpaket för att sätta ihop sidstruktur med komponenter.
 sidebar_position: 0
 ---
@@ -51,19 +52,15 @@ import { Link } from '@site/src/components/Link'
   </Link>
 </div>
 
-:::caution[Beta]
-
-`@midas-ds/layout` är i beta. Paketet är installationsbart och redo att användas, men visuell design och vissa API:er kan förändras innan stabil release.
-
-:::
-
 `@midas-ds/layout` är ett modulärt layoutpaket som ersätter `Layout` från `@midas-ds/components`. Om du använder det [gamla paketet](/components/layout/legacy) idag så kan du följa [migrationsguiden](/components/layout/migration) för att gå över till det nya paketet.
 
 ## Installation
 
 ```bash
-npm install @midas-ds/layout
+npm install @midas-ds/layout @midas-ds/components react-aria-components react-aria react-stately lucide-react
 ```
+
+`@midas-ds/components`, React Aria och Lucide är peer dependencies, se [Beroenden](/get-started/install#beroenden).
 
 Importera `default.css` i roten av din applikation. Denna fil innehåller global CSS som krävs för att layout-komponenterna ska fylla hela viewporten korrekt, bland annat `body { margin: 0 }` och `html { overflow: hidden }` för att förhindra att sidans scrollning konkurrerar med layoutens egna scrollbara regioner.
 
