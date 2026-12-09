@@ -99,7 +99,15 @@ Står samma paket med två olika versioner, kör `npm dedupe`. Hjälper inte det
 + import { Button } from '@midas-ds/components'
 ```
 
-Sökvägarna speglade hur paketen är byggda internt och ingick aldrig i det dokumenterade API:et. CSS-filerna, som `@midas-ds/components/default.css` och `@midas-ds/layout/default.css`, importerar du som tidigare.
+Så här hittar du importerna som behöver ändras:
+
+```bash
+grep -rnE "@midas-ds/(components|layout)/" src | grep -v default.css
+```
+
+I 15.3.0 rekommenderade vi sådana importer för mindre bundles, men de behövs inte. Importerar du från roten tar bundlern ändå bara med JavaScript och CSS för de komponenter du använder. Sökvägarna speglade hur paketen är byggda internt, och utan dem kan vi ändra det utan att det blir en breaking change.
+
+CSS-filerna, som `@midas-ds/components/default.css` och `@midas-ds/layout/default.css`, importerar du som tidigare.
 
 ## Accordion
 
