@@ -32,9 +32,7 @@
   },
   "exports": {
     ".": "./index.js",
-    "./default.css": "./assets/default.css",
-    "./*/index.js": "./*/index.js",
-    "./*": "./*/index.js"
+    "./default.css": "./assets/default.css"
   },
   "peerDependencies": {
     "@midas-ds/components": "^18.0.0",

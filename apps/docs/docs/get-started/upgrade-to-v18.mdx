@@ -90,6 +90,17 @@ npm ls @midas-ds/components react-aria-components react-aria react-stately lucid
 
 Står samma paket med två olika versioner, kör `npm dedupe`. Hjälper inte det, se till att versionerna i ditt projekts `package.json` uppfyller kraven i tabellen ovan.
 
+## Importer
+
+`@midas-ds/components` och `@midas-ds/layout` går bara att importera från paketets rot. Sökvägar inuti paketen, som `@midas-ds/components/button`, fungerar inte längre:
+
+```diff
+- import { Button } from '@midas-ds/components/button'
++ import { Button } from '@midas-ds/components'
+```
+
+Sökvägarna speglade hur paketen är byggda internt och ingick aldrig i det dokumenterade API:et. CSS-filerna, som `@midas-ds/components/default.css` och `@midas-ds/layout/default.css`, importerar du som tidigare.
+
 ## Accordion
 
 `hasBackground` är borttagen, använd `contentBackground`.
