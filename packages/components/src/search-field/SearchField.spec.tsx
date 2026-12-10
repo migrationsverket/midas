@@ -11,6 +11,7 @@ const {
   Invalid,
   WithHelpPopover,
   WithLabelAndDescription,
+  InFlexRow,
 } = composeStories(stories)
 
 const handleChange = vi.fn()
@@ -362,5 +363,18 @@ describe('given a SearchField with a help popover', async () => {
     const { getByRole } = await render(<WithHelpPopover />)
     await userEvent.tab()
     await expect.element(getByRole('button').first()).toHaveFocus()
+  })
+})
+
+describe('given a SearchField in a flex row', async () => {
+  it('should fill the width, like the other fields', async () => {
+    const { container } = await render(
+      <div style={{ width: 400 }}>
+        <InFlexRow />
+      </div>,
+    )
+
+    const field = container.querySelector(`.${styles.container}`) as HTMLElement
+    expect(field.getBoundingClientRect().width).toBe(400)
   })
 })
