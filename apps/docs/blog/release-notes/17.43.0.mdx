@@ -1,0 +1,127 @@
+---
+slug: 17.43.0
+title: Release 17.43.0
+authors: midas
+tags: [release-notes, v17]
+date: 2026-12-10
+---
+
+Sedan 17.39.0 har `Button` fått `isUnavailable`, `Checkbox` har fått `isContained` och de gamla färgnamnen på `Tag` är markerade som deprecated. Under Inför v18 står det du kan ändra redan nu, innan v18 släpps.
+
+| Paket                  | Version   |
+| ---------------------- | --------- |
+| `@midas-ds/components` | `17.43.0` |
+| `@midas-ds/layout`     | `0.2.85`  |
+| `@midas-ds/theme`      | `3.18.0`  |
+
+{/* truncate */}
+
+## 💥 Inför v18
+
+I v18 tar vi bort allt som är markerat som deprecated i v17. En uppgraderingsguide publiceras tillsammans med v18. Tre ändringar ger ingen varning i förväg, så dem tar vi upp här.
+
+### Importera från paketets rot
+
+I v18 går `@midas-ds/components` och `@midas-ds/layout` bara att importera från paketets rot. Sökvägar inuti paketen, som `@midas-ds/components/button`, fungerar inte längre. En sökväg kan inte markeras som deprecated, så du får ingen varning i konsolen.
+
+```diff
+- import { Button } from '@midas-ds/components/button'
++ import { Button } from '@midas-ds/components'
+```
+
+Importen från roten fungerar redan i v17. Så här hittar du de importer som behöver ändras:
+
+```bash
+grep -rnE "@midas-ds/(components|layout)/" src | grep -v default.css
+```
+
+I 15.3.0 rekommenderade vi sådana importer för mindre bundles, men de behövs inte. Importerar du från roten tar bundlern ändå bara med JavaScript och CSS för de komponenter du använder. CSS-filerna, som `@midas-ds/components/default.css`, importerar du som tidigare.
+
+### ComboBox: statiska listor i `defaultItems`
+
+I v18 filtrerar `ComboBox` inte längre det du skickar i `items`, eftersom `items` är till för listor som filtreras på servern. En statisk lista i `items` visas då i sin helhet, oavsett vad användaren skriver. Lägg statiska listor i `defaultItems`, det fungerar redan i v17:
+
+```diff
+- <ComboBox label='Land' items={countries}>
++ <ComboBox label='Land' defaultItems={countries}>
+    {item => <ListBoxItem>{item.name}</ListBoxItem>}
+  </ComboBox>
+```
+
+### Tag: nya färgnamn
+
+De gamla färgnamnen på `Tag` är deprecated sedan 17.42.0 och tas bort i v18. I utvecklingsläge varnar `Tag` i konsolen när ett gammalt namn används.
+
+| Gammalt namn | Nytt namn  |
+| ------------ | ---------- |
+| `blue`       | `sky`      |
+| `green`      | `mint`     |
+| `yellow`     | `cream`    |
+| `lagoonblue` | `lagoon`   |
+| `purple`     | `lavender` |
+| `orange`     | `peach`    |
+| `red`        | `pippin`   |
+
+## 🚀 Nya funktioner
+
+### Button: `isUnavailable`
+
+Med `isUnavailable` ser knappen otillgänglig ut, men den går fortfarande att fokusera och trycka på. Använd den när en handling är blockerad av något annat i applikationen och knappen ska förklara varför, till exempel i en `Popover`. Peka på förklaringen med `aria-describedby`, så att även skärmläsare får den. Ska handlingen inte gå att utföra alls använder du `isDisabled` som tidigare.
+
+```tsx
+<DialogTrigger>
+  <Button
+    isUnavailable
+    aria-describedby='unavailable-reason'
+  >
+    Flytta ärende
+  </Button>
+  <Popover>
+    <Text>Ärendet kan inte flyttas förrän alla handlingar är registrerade.</Text>
+  </Popover>
+</DialogTrigger>
+<span id='unavailable-reason' hidden>
+  Ärendet kan inte flyttas förrän alla handlingar är registrerade
+</span>
+```
+
+### Checkbox: `isContained`
+
+På små skärmar (479px och smalare) visas checkboxar i en `CheckboxGroup` som kort med kantlinje och full bredd. Nu går det att styra per checkbox. Med `isContained` får en fristående checkbox samma utseende, och med `isContained={false}` stänger du av det där det inte finns plats för ett kort, till exempel i tabeller och listor.
+
+```tsx
+<Checkbox isContained>Jag godkänner villkoren</Checkbox>
+```
+
+I v19 blir även fristående checkboxar contained som standard.
+
+### Varning när flera kopior av Midas körs
+
+I utvecklingsläge varnar `@midas-ds/components` nu i konsolen om fler än en kopia av paketet körs på sidan. Varje kopia har egna providers, en egen kö för toasts och en egen hantering av overlays, så komponenter från olika kopior fungerar inte ihop. Det kan till exempel hända med Module Federation när bara React delas mellan applikationerna.
+
+## 🩹 Fixar
+
+### @midas-ds/components
+
+- **Breadcrumbs**: Den aktuella sidan ser nu ut som vanlig text, inte som en länk. I en disabled `Breadcrumbs` är nu även den aktuella sidan och avgränsarna grå.
+- **Grid**: En `Grid` med egen padding eller ram håller sig nu inom sin förälder.
+
+### @midas-ds/theme
+
+- **Button**: Nya tokens för knappar med `isUnavailable`, med varianter för hover och active.
+
+Se alla förändringar i detalj på changelog:
+
+- [components@v17.39.1](https://github.com/migrationsverket/midas/releases/tag/components%40v17.39.1)
+- [components@v17.39.2](https://github.com/migrationsverket/midas/releases/tag/components%40v17.39.2)
+- [components@v17.40.0](https://github.com/migrationsverket/midas/releases/tag/components%40v17.40.0)
+- [components@v17.41.0](https://github.com/migrationsverket/midas/releases/tag/components%40v17.41.0)
+- [components@v17.42.0](https://github.com/migrationsverket/midas/releases/tag/components%40v17.42.0)
+- [components@v17.43.0](https://github.com/migrationsverket/midas/releases/tag/components%40v17.43.0)
+- [layout@v0.2.80](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.80)
+- [layout@v0.2.81](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.81)
+- [layout@v0.2.82](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.82)
+- [layout@v0.2.83](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.83)
+- [layout@v0.2.84](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.84)
+- [layout@v0.2.85](https://github.com/migrationsverket/midas/releases/tag/layout%40v0.2.85)
+- [theme@v3.18.0](https://github.com/migrationsverket/midas/releases/tag/theme%40v3.18.0)
