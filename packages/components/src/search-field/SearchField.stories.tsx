@@ -77,3 +77,18 @@ export const Preview: Story = {
   // Rendered wider so it looks like a field in a form, not squeezed into the card
   parameters: { indexPreview: { width: '480px' } },
 }
+
+/** Fills the width in a container that sizes to its content, like a row of
+ * filters, the same way as the other fields */
+export const InFlexRow: Story = {
+  args: { label: 'Sök' },
+  // Centered would shrink the row itself to its content
+  parameters: { layout: 'padded' },
+  decorators: [
+    Story => (
+      <div style={{ display: 'flex' }}>
+        <Story />
+      </div>
+    ),
+  ],
+}
