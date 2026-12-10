@@ -15,6 +15,7 @@ const {
   NotVirtualized,
   WithHelpPopover,
   ServerSideFiltering,
+  InFlexRow,
 } = composeStories(stories)
 
 describe('given a primary ComboBox', async () => {
@@ -248,5 +249,18 @@ describe('given a ComboBox with a help popover', async () => {
     const { getByRole } = await render(<WithHelpPopover />)
     await userEvent.tab()
     await expect.element(getByRole('button').first()).toHaveFocus()
+  })
+})
+
+describe('given a ComboBox in a flex row', async () => {
+  it('should fill the width, like the other fields', async () => {
+    const { container } = await render(
+      <div style={{ width: 400 }}>
+        <InFlexRow />
+      </div>,
+    )
+
+    const field = container.querySelector(`.${styles.combobox}`) as HTMLElement
+    expect(field.getBoundingClientRect().width).toBe(400)
   })
 })

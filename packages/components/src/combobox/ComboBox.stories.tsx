@@ -352,3 +352,15 @@ export const Preview: Story = {
     description: 'Börja skriva för att söka',
   },
 }
+
+/** Fills the width in a container that sizes to its content, like a row of
+ * filters, the same way as the other fields */
+export const InFlexRow: Story = {
+  decorators: [
+    Story => (
+      <div style={{ display: 'flex' }}>
+        <Story />
+      </div>
+    ),
+  ],
+}
