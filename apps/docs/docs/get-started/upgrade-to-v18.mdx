@@ -110,6 +110,21 @@ I 15.3.0 rekommenderade vi sådana importer för mindre bundles, men de behövs 
 
 CSS-filerna, som `@midas-ds/components/default.css` och `@midas-ds/layout/default.css`, importerar du som tidigare.
 
+## Fältens bredd
+
+`ComboBox`, `DatePicker`, `DateRangePicker`, `SearchField` och `Select` fyller nu hela bredden av sin container, som `TextField`, `DateField` och `TimeField` redan gör. Tidigare krympte de till sitt innehåll i en container som också anpassar sig efter innehållet, till exempel en rad med filter i en flexbox, och då kunde det valda värdet klippas av.
+
+Ett fält i en flexbox blir alltså lika brett som ett `TextField` på samma plats. Ska det vara lika brett som sitt innehåll sätter du `width: auto`:
+
+```diff
+  <Select
+    label='Sortera'
++   style={{ width: 'auto' }}
+  >
+```
+
+`Pagination` i `@midas-ds/table-styles` gör redan så för sin `Select`. Uppdaterar du `@midas-ds/components` utan att uppdatera `@midas-ds/table-styles` blir väljaren för antal rader per sida lite bredare.
+
 ## Accordion
 
 `hasBackground` är borttagen, använd `contentBackground`.
@@ -195,21 +210,6 @@ Har du redan `showButton={false}` räcker det att ta bort propen:
     onChange={setQuery}
   />
 ```
-
-## Select
-
-`Select` fyller nu hela bredden av sin container, som `TextField` redan gör. Tidigare krympte den till sitt innehåll i en container som också anpassar sig efter innehållet, till exempel en rad med filter i en flexbox, och då klipptes det valda värdet av.
-
-En `Select` i en flexbox blir alltså lika bred som ett `TextField` på samma plats. Ska den vara lika bred som sitt innehåll sätter du `width: auto`:
-
-```diff
-  <Select
-    label='Sortera'
-+   style={{ width: 'auto' }}
-  >
-```
-
-`Pagination` i `@midas-ds/table-styles` gör redan så. Uppdaterar du `@midas-ds/components` utan att uppdatera `@midas-ds/table-styles` blir väljaren för antal rader per sida lite bredare.
 
 ## Tag och TagGroup
 
