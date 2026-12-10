@@ -167,6 +167,10 @@ describe('given a Button that is unavailable until the user is ready', async () 
     await expect.element(getByRole('status')).toHaveTextContent('')
 
     await userEvent.keyboard('{Escape}')
+    await expect
+      .element(page.getByRole('dialog', { name: 'Flytta ärende' }))
+      .not.toBeInTheDocument()
+
     await userEvent.click(getByText('Alla handlingar är registrerade'))
     await expect.element(button).not.toHaveAttribute('data-unavailable')
     await expect.element(button).not.toHaveAttribute('aria-describedby')
