@@ -1,0 +1,82 @@
+---
+slug: 18.0.0
+title: Release 18.0.0
+authors: midas
+tags: [release-notes, v18]
+date: 2026-12-14
+---
+
+Midas v18 tar bort det som var markerat som deprecated i v17, gör React Aria och Lucide till peer dependencies och tar `@midas-ds/layout` och `@midas-ds/datepicker-styles` till 1.0. Nytt i den här versionen är flerval i `ComboBox`. Hur du uppgraderar steg för steg står i [uppgraderingsguiden](/get-started/upgrade-to-v18).
+
+| Paket                         | Version  |
+| ----------------------------- | -------- |
+| `@midas-ds/components`        | `18.0.0` |
+| `@midas-ds/theme`             | `4.0.0`  |
+| `@midas-ds/layout`            | `1.0.0`  |
+| `@midas-ds/datepicker-styles` | `1.0.0`  |
+| `@midas-ds/table-styles`      | `3.0.0`  |
+
+{/* truncate */}
+
+## 💥 Breaking changes
+
+Varje punkt har ett eget avsnitt med kodexempel i [uppgraderingsguiden](/get-started/upgrade-to-v18).
+
+- **Beroenden:** `react-aria-components` och `lucide-react` är nu peer dependencies, så appen bestämmer versionen och det blir bara en kopia av varje. `lucide-react` behöver vara 1.1.0 eller senare. React 18 stöds fortfarande.
+- **Importer:** `@midas-ds/components` och `@midas-ds/layout` importeras bara från paketets rot. Sökvägar som `@midas-ds/components/button` fungerar inte längre.
+- **Fältens bredd:** `ComboBox`, `DatePicker`, `DateRangePicker`, `SearchField` och `Select` fyller nu bredden på sin container, som de andra fälten.
+- **ComboBox:** listan i `items` filtreras inte längre av komponenten. Statiska listor anger du i `defaultItems`.
+- **SearchField:** den inbyggda sökknappen är borttagen. `Enter` anropar fortfarande `onSubmit`.
+- **Tag och TagGroup:** `dismissable` och `type` är borttagna, och de gamla färgnamnen som `blue` och `green` är ersatta av `sky`, `mint` och de andra nya namnen. Taggar ska ligga i en `TagList`.
+- **Accordion, Card och ColorSchemeSwitch:** `hasBackground`, `CardActionArea` och `defaultValue` är borttagna.
+- **Typer:** `MidasButton`, `MidasPopoverProps` och `MVDSRadioGroupProps` är borttagna.
+- **Tokens:** `@midas-ds/theme` 4.0 tar bort de gamla tokennamnen, som `spacing.*` och de numrerade `size.*`. Värdena är desamma under de nya namnen.
+- **MobileMenu:** menyn i `@midas-ds/layout` öppnas från höger som standard. Med `placement='left'` ligger den kvar till vänster.
+
+Den gamla `Layout` i `@midas-ds/components` är markerad som deprecated men finns kvar i v18, så att du kan uppgradera först och byta till `@midas-ds/layout` som ett eget steg. Den tas bort i v19.
+
+## 🚀 Nya funktioner
+
+### Flerval i ComboBox
+
+Med `selectionMode='multiple'` kan användaren välja flera alternativ i en `ComboBox`. Valen visas som etiketter i fältet och tas bort med krysset, genom att välja alternativet igen eller med tangentbordet.
+
+```tsx
+<ComboBox
+  label='Medborgarskap'
+  description='Välj alla länder du är medborgare i'
+  // highlight-next-line
+  selectionMode='multiple'
+  defaultItems={countries}
+>
+  {country => <ListBoxItem>{country.name}</ListBoxItem>}
+</ComboBox>
+```
+
+Tidigare rekommenderade vi react-select med Midas-stilar för flerval med sök. Använd `ComboBox` i stället i nya implementationer. Se [ComboBox](/components/combobox#flerval) för fler exempel.
+
+### Layout 1.0
+
+`@midas-ds/layout` och `@midas-ds/datepicker-styles` går till 1.0. Från och med nu följer de semver, så en breaking change ger en ny major-version.
+
+### Övrigt
+
+- **MobileMenu:** ny prop `placement` för att välja om menyn öppnas från vänster eller höger.
+- **Ikoner:** ikonerna i Midas-komponenterna och i table-styles följer nu en `LucideProvider` i appen.
+- **Dubbla kopior:** i utvecklingsläge varnar Midas nu i konsolen när appen har mer än en kopia av `react-aria` eller `react-stately`. Då slutar providers och fokushanteringen i overlays att fungera, utan något felmeddelande.
+
+## 🩹 Fixar
+
+- **Select:** platshållaren och det valda värdet visas nu i sin helhet även när fältet är smalt.
+- **ComboBox och Select:** listan håller sig nu i linje med fältet vid skärmkanten, i stället för att sticka ut och scrolla sidan i sidled så att listan stängs.
+- **MobileMenu:** menyknappen med etikett har nu lika mycket utrymme på båda sidor.
+- **Navigation:** fokusmarkeringen på navigeringslänkar syns nu hela, även när länken ligger mot kanten av menyn.
+- **table-styles:** väljarna i pagineringen är nu lika breda som sitt innehåll.
+
+Se alla förändringar i detalj på changelog:
+
+- [components@v18.0.0](https://github.com/migrationsverket/midas/releases/tag/components%40v18.0.0)
+- [theme@v4.0.0](https://github.com/migrationsverket/midas/releases/tag/theme%40v4.0.0)
+- [layout@v1.0.0](https://github.com/migrationsverket/midas/releases/tag/layout%40v1.0.0)
+- [datepicker-styles@v1.0.0](https://github.com/migrationsverket/midas/releases/tag/datepicker-styles%40v1.0.0)
+- [table-styles@v3.0.0](https://github.com/migrationsverket/midas/releases/tag/table-styles%40v3.0.0)
