@@ -38,6 +38,29 @@ export const ControlledExample = () => {
   )
 }
 
+export const ControlledMultipleExample = () => {
+  const [selectedCountries, setSelectedCountries] = useState<Key[]>(['SE'])
+
+  return (
+    <>
+      <ComboBox
+        label='Medborgarskap'
+        description='Välj alla länder du är medborgare i'
+        selectionMode='multiple'
+        value={selectedCountries}
+        onChange={setSelectedCountries}
+        defaultItems={countries}
+      >
+        {country => <ListBoxItem>{country.name}</ListBoxItem>}
+      </ComboBox>
+
+      <pre style={{ marginTop: '1rem' }}>
+        Valda länder: {selectedCountries.join(', ')}
+      </pre>
+    </>
+  )
+}
+
 export const SectionedExample = () => {
   return (
     <ComboBox

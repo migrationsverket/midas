@@ -7,6 +7,7 @@ sidebar_custom_props:
 
 import {
   ControlledExample,
+  ControlledMultipleExample,
   SectionedExample,
   AsyncExample,
   NameAndCodeExample,
@@ -20,12 +21,12 @@ import ListBoxItemApi from '@midas-ds/api/components/ListBoxItem.json'
 import { ComponentHeader } from '@site/src/components/getComponentMetaData'
 
 <ComponentHeader
-  name='Combobox'
+  name='ComboBox'
   friendlyName='Flerval med sök, väljare med sök, dropdown med sök'
   overrideHeadlessLink='https://react-spectrum.adobe.com/react-aria/ComboBox.html'
 />
 
-En ComboBox är en sökbar version av Select. Combobox är lämplig att använda när listan med möjliga val är lång eftersom det ger användaren möjlighet att söka efter ett specifikt värde.
+En ComboBox är en Select med sökfält. Använd den när listan är lång, så att användaren kan söka fram rätt alternativ.
 
 <Playground
   component={ComboBox}
@@ -34,6 +35,7 @@ En ComboBox är en sökbar version av Select. Combobox är lämplig att använda
   controls={{
     label: {},
     description: {},
+    selectionMode: {},
     size: {},
     isDisabled: {},
     isInvalid: {},
@@ -81,11 +83,64 @@ return (
 
 ## Flerval
 
-För närvarande stödjer inte vår ComboBox flerval. Använd [Midas CSS för react-select](/dev/react-select) för detta.
+Sätt `selectionMode='multiple'` för att låta användaren välja flera alternativ. Då är `value` och `defaultValue` en lista med nycklar (`Key[]`), och `onChange` anropas med hela listan.
+
+```tsx
+import React from 'react'
+import { Key } from '@midas-ds/components'
+
+const countries = [
+  { id: 'SE', name: 'Sverige' },
+  { id: 'NO', name: 'Norge' },
+  { id: 'DK', name: 'Danmark' },
+  { id: 'FI', name: 'Finland' },
+  // …
+]
+
+const [selectedCountries, setSelectedCountries] = React.useState<Key[]>(['SE'])
+
+return (
+  <ComboBox
+    label='Medborgarskap'
+    description='Välj alla länder du är medborgare i'
+    // highlight-next-line
+    selectionMode='multiple'
+    value={selectedCountries}
+    onChange={setSelectedCountries}
+    defaultItems={countries}
+  >
+    {country => <ListBoxItem>{country.name}</ListBoxItem>}
+  </ComboBox>
+)
+```
+
+<div className='card'>
+  <ControlledMultipleExample />
+</div>
+
+:::tip
+Tidigare rekommenderade vi [react-select med Midas-stilar](/dev/react-select) för flerval med sök. Från och med v18 används ComboBox med `selectionMode='multiple'` i stället.
+:::
+
+### Ta bort val
+
+Användaren tar bort ett val genom att klicka på krysset i etiketten eller välja alternativet i listan igen. Med tangentbordet:
+
+| Tangent                              | Åtgärd                                                                                                          |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `Backspace` i ett tomt textfält      | Ta bort det senast valda                                                                                        |
+| `Shift+Tab` från textfältet          | Gå till krysset i den sista etiketten (eller den som senast hade fokus), och en gång till till själva etiketten |
+| `Enter` på krysset                   | Ta bort etiketten                                                                                               |
+| `←` / `→` bland etiketterna          | Flytta mellan etiketterna                                                                                       |
+| `Delete` / `Backspace` på en etikett | Ta bort etiketten                                                                                               |
+
+När en etikett tas bort med tangentbordet flyttas fokus till nästa etikett. När den sista etiketten tas bort flyttas fokus till textfältet, så att fokus inte går förlorat.
+
+Medan listan är öppen döljs etiketterna för skärmläsare, eftersom React Aria döljer allt utanför en öppen ComboBox-lista. De blir nåbara igen när listan stängs.
 
 ## Sektioner
 
-Vid många val kan alternativen struktureras i sektioner genom att dela in dem enligt följande:
+Dela in långa listor i sektioner med `ListBoxSection` och `ListBoxHeader`.
 
 ```tsx
 import { Collection, ListBoxHeader, ListBoxItem, ListBoxSection } from '@midas-ds/components'
@@ -130,11 +185,7 @@ return (
     {section => (
       <ListBoxSection id={section.name}>
         <ListBoxHeader>{section.name}</ListBoxHeader>
-        <Collection items={section.children}>
-          {item => {
-            return <ListBoxItem id={item.id}>{item.name}</ListBoxItem>
-          }}
-        </Collection>
+        <Collection items={section.children}>{item => <ListBoxItem id={item.id}>{item.name}</ListBoxItem>}</Collection>
       </ListBoxSection>
     )}
   </ComboBox>
@@ -146,7 +197,7 @@ return (
 </div>
 
 :::info
-`ListBox` renderas alltid via React Arias `Virtualizer`, vilket kräver en riktig webbläsares layoutmotor. I miljöer utan detta (t.ex. `happy-dom` eller `jsdom`, vanligt vid testning) kan sektionerade listor sluta rendera alternativ efter den första sektionens rubrik. Sätt `listBoxProps={{ virtualized: false }}` för att stänga av virtualisering, av testskäl eller andra anledningar.
+Om sektionerade listor slutar efter den första rubriken i tester med `jsdom` eller `happy-dom`, sätt `listBoxProps={{ virtualized: false }}`. Listan virtualiseras som standard, och det kräver en riktig webbläsare.
 :::
 
 ## Namn och kod
@@ -214,13 +265,10 @@ return (
     defaultFilter={() => true}
     allowsEmptyCollection
     listBoxProps={{
-      renderEmptyState: () =>
-        list.isLoading ? null : <ListBoxEmptyState>Inga träffar</ListBoxEmptyState>,
+      renderEmptyState: () => (list.isLoading ? null : <ListBoxEmptyState>Inga träffar</ListBoxEmptyState>),
     }}
   >
-    <Collection items={list.items}>
-      {product => <ListBoxItem id={product.id}>{product.title}</ListBoxItem>}
-    </Collection>
+    <Collection items={list.items}>{product => <ListBoxItem id={product.id}>{product.title}</ListBoxItem>}</Collection>
     {list.isLoading && <ListBoxLoadMoreItem isLoading />}
   </ComboBox>
 )
@@ -234,17 +282,11 @@ return (
 
 ## Skapa alternativ
 
-Använd `onAction` på `<ListBoxItem>` för att utföra valfria handlingar när användaren klickar eller trycker enter. Detta exempel visar hur användaren kan skapa ett nytt alternativ för angivet `inputValue`.
+Använd `onAction` på `ListBoxItem` för att göra något annat än att välja när användaren klickar eller trycker på `Enter`, till exempel skapa ett nytt alternativ av det användaren har skrivit.
 
 ```tsx
 const ItemActionExample = () => {
-  const [items, setItems] = useState([
-    'Ekonomi',
-    'HR',
-    'IT',
-    'Juridik',
-    'Kommunikation',
-  ])
+  const [items, setItems] = useState(['Ekonomi', 'HR', 'IT', 'Juridik', 'Kommunikation'])
   const [inputValue, setInputValue] = useState('')
   const selectedItem = items.includes(inputValue) ? inputValue : null
 
@@ -265,9 +307,7 @@ const ItemActionExample = () => {
       onChange={selectItem}
     >
       {inputValue.length > 0 && selectedItem === null && (
-        <ListBoxItem onAction={createItem}>
-          {`Skapa "${inputValue}"`}
-        </ListBoxItem>
+        <ListBoxItem onAction={createItem}>{`Skapa "${inputValue}"`}</ListBoxItem>
       )}
       {items.map(item => (
         <ListBoxItem
