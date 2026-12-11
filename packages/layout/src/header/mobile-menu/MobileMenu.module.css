@@ -6,21 +6,6 @@
   &.right {
     margin-inline: auto calc(var(--midas-space-30) - var(--midas-space-medium));
   }
-
-  /* With the gap above, the label ends up space-medium from the edge, as the
-   * Header's own padding */
-  &[data-orientation='vertical'] {
-    padding-inline-start: calc(
-      var(--midas-space-medium) - var(--midas-space-30) - var(--border-width)
-    );
-  }
-
-  &.right[data-orientation='vertical'] {
-    padding-inline: calc(var(--midas-space-medium) - var(--border-width))
-      calc(
-        var(--midas-space-medium) - var(--midas-space-30) - var(--border-width)
-      );
-  }
 }
 
 .overlay {
