@@ -10,7 +10,6 @@ const {
   Example,
   WithHeaderAndBody,
   LegacyWithActions,
-  LegacyWithPrimaryAction,
   LegacyWithLink,
   LegacyWithCustomLink,
 } = composeStories(stories)
@@ -64,19 +63,6 @@ describe('given a Card with Actions', async () => {
     await expect.element(button).not.toHaveFocus()
 
     await userEvent.tab()
-    await userEvent.tab()
-
-    await expect.element(button).toHaveFocus()
-  })
-})
-
-describe('given a Card with a primary action', async () => {
-  it('should be possible to focus the primary action area', async () => {
-    const { getByRole } = await render(<LegacyWithPrimaryAction />)
-    const button = getByRole('button').first()
-
-    await expect.element(button).not.toHaveFocus()
-
     await userEvent.tab()
 
     await expect.element(button).toHaveFocus()

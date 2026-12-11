@@ -5,7 +5,7 @@ import type {
   ComboBoxProps as AriaComboBoxProps,
   ValidationResult,
 } from 'react-aria-components'
-import { Button, Input, ComboBox as AriaComboBox } from 'react-aria-components'
+import { Button, Group, ComboBox as AriaComboBox } from 'react-aria-components'
 import { ChevronDown } from 'lucide-react'
 import clsx from '../utils/clsx'
 import { InfoPopoverProps, Label } from '../label'
@@ -17,20 +17,20 @@ import { LabelWrapper } from '../label/LabelWrapper'
 import { useLocalizedStringFormatter } from '../utils/intl'
 import messages from './intl/translations.json'
 import { ListBoxEmptyState } from '../list-box/list-box-empty-state/ListBoxEmptyState'
+import { ComboBoxTags } from './ComboBoxTags'
+import { ComboBoxInput } from './ComboBoxInput'
+import type { SelectionMode } from '../common/types'
 
-export interface ComboBoxProps<T extends object> extends Omit<
-  AriaComboBoxProps<T>,
-  'children'
-> {
+export interface ComboBoxProps<
+  T extends object,
+  M extends SelectionMode = 'single',
+> extends Omit<AriaComboBoxProps<T, M>, 'children'> {
   label?: string
   description?: string
   errorMessage?: string | ((validation: ValidationResult) => string)
-  /** The options in the list. They are filtered by the search text, use
-   * `defaultFilter={() => true}` if they are already filtered elsewhere, for
-   * example on a server.
-   *
-   * In the next major version, `items` will no longer be filtered, as in React
-   * Aria. Use `defaultItems` for a static list that should be filtered */
+  /** The options in the list, when the consumer controls them, for example
+   * after filtering on a server. They are not filtered by the search text. Use
+   * `defaultItems` for a static list that should be filtered */
   items?: Iterable<T>
   children: ReactNode | ((item: T) => ReactNode)
   placeholder?: string
@@ -47,7 +47,7 @@ export interface ComboBoxProps<T extends object> extends Omit<
   listBoxProps?: ListBoxProps<T>
 }
 
-export function ComboBox<T extends object>({
+export function ComboBox<T extends object, M extends SelectionMode = 'single'>({
   label,
   description,
   errorMessage,
@@ -59,19 +59,25 @@ export function ComboBox<T extends object>({
   popover,
   listBoxProps,
   ...props
-}: ComboBoxProps<T>) {
+}: ComboBoxProps<T, M>) {
   const inputRef = useRef<HTMLInputElement>(null)
   const strings = useLocalizedStringFormatter(messages)
 
-  const handlePointerUp: PointerEventHandler<HTMLInputElement> = event => {
-    if (event.currentTarget.value) {
-      inputRef.current?.select()
+  const handleFieldPointerUp: PointerEventHandler<HTMLDivElement> = event => {
+    const target = event.target as HTMLElement
+
+    if (target.closest('[role="grid"]') || target.closest('button')) {
+      return
     }
+
+    inputRef.current?.focus()
+    inputRef.current?.select()
   }
 
   return (
     <AriaComboBox
       className={clsx(styles.combobox, className)}
+      items={items}
       {...props}
       data-readonly={props.isReadOnly || undefined}
     >
@@ -82,15 +88,33 @@ export function ComboBox<T extends object>({
       {errorPosition === 'top' && (
         <FieldError data-testid='fieldError'>{errorMessage}</FieldError>
       )}
-      <div className={styles.wrap}>
-        <Input
-          className={clsx(styles.inputField, {
+      <Group
+        className={clsx(styles.wrap, { [styles.medium]: size === 'medium' })}
+        isReadOnly={props.isReadOnly}
+        onPointerUp={handleFieldPointerUp}
+      >
+        <div
+          className={clsx(styles.fieldContent, {
             [styles.medium]: size === 'medium',
+            [styles.disabled]: props.isDisabled,
+            [styles.multi]: props.selectionMode === 'multiple',
           })}
-          data-readonly={props.isReadOnly || undefined}
-          onPointerUp={handlePointerUp}
-          ref={inputRef}
-        />
+        >
+          <ComboBoxTags
+            selectionMode={props.selectionMode}
+            isDisabled={props.isDisabled}
+            isReadOnly={props.isReadOnly}
+            inputRef={inputRef}
+          />
+          <ComboBoxInput
+            className={clsx(styles.inputField, {
+              [styles.medium]: size === 'medium',
+              [styles.multi]: props.selectionMode === 'multiple',
+            })}
+            data-readonly={props.isReadOnly || undefined}
+            ref={inputRef}
+          />
+        </div>
         <Button
           className={clsx(styles.button, {
             [styles.medium]: size === 'medium',
@@ -107,13 +131,12 @@ export function ComboBox<T extends object>({
             />
           </div>
         </Button>
-      </div>
+      </Group>
       {errorPosition === 'bottom' && (
         <FieldError data-testid='fieldError'>{errorMessage}</FieldError>
       )}
       <ListBoxPopover offset={4}>
         <ListBox
-          items={items}
           renderEmptyState={() => (
             <ListBoxEmptyState>
               {strings.format('noResultsFound')}

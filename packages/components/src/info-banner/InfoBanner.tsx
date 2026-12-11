@@ -7,7 +7,7 @@ import { useLocalizedStringFormatter } from '../utils/intl'
 import messages from './intl/translations.json'
 import { FeedbackStatusIcon } from '../common/FeedbackStatusIcon'
 import { FeedbackStatus } from '../common/types'
-import { useControlledState } from '@react-stately/utils'
+import { useControlledState } from 'react-stately/useControlledState'
 export interface InfoBannerProps extends React.DetailedHTMLProps<
   React.HTMLAttributes<HTMLDivElement>,
   HTMLDivElement

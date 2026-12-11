@@ -2,7 +2,6 @@
 
 import { Moon, Sun } from 'lucide-react'
 import { ContrastFilled } from '../icons'
-import * as React from 'react'
 import { VisuallyHidden } from 'react-aria'
 import { Key, SelectionIndicator } from 'react-aria-components'
 import { ToggleButton, ToggleButtonGroup } from '../toggle-button'
@@ -26,26 +25,19 @@ export interface ColorSchemeSwitchProps {
   scheme?: ColorScheme
   /** Called when the user selects a new color scheme. Use this to persist the selection, e.g. to `localStorage`. */
   onSchemeChange?: (scheme: ColorScheme) => void
-  /**
-   * @deprecated since v17.9.0 Use `defaultScheme` instead.
-   */
-  defaultValue?: Set<ColorScheme>
   className?: string
 }
 
-export const ColorSchemeSwitch: React.FC<ColorSchemeSwitchProps> = ({
+export const ColorSchemeSwitch = ({
   selector = ':root',
   defaultScheme = 'light dark',
   scheme,
   onSchemeChange,
-  defaultValue,
   className,
-}) => {
+}: ColorSchemeSwitchProps) => {
   const { resolved, onChange } = useColorScheme({
     selector,
-    defaultScheme: defaultValue
-      ? (Array.from(defaultValue)[0] as ColorScheme)
-      : defaultScheme,
+    defaultScheme,
     scheme,
     onSchemeChange,
   })
@@ -69,7 +61,7 @@ export const ColorSchemeSwitch: React.FC<ColorSchemeSwitchProps> = ({
         id='light'
         className={styles.button}
       >
-        <Sun />
+        <Sun size={24} />
         <VisuallyHidden>{strings.format('lightMode')}</VisuallyHidden>
         <SelectionIndicator className={styles.selectionIndicator} />
       </ToggleButton>
@@ -77,7 +69,7 @@ export const ColorSchemeSwitch: React.FC<ColorSchemeSwitchProps> = ({
         id='dark'
         className={styles.button}
       >
-        <Moon />
+        <Moon size={24} />
         <VisuallyHidden>{strings.format('darkMode')}</VisuallyHidden>
         <SelectionIndicator className={styles.selectionIndicator} />
       </ToggleButton>
@@ -85,7 +77,7 @@ export const ColorSchemeSwitch: React.FC<ColorSchemeSwitchProps> = ({
         id='light dark'
         className={styles.button}
       >
-        <ContrastFilled />
+        <ContrastFilled size={24} />
         <VisuallyHidden>{strings.format('system')}</VisuallyHidden>
         <SelectionIndicator className={styles.selectionIndicator} />
       </ToggleButton>

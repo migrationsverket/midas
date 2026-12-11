@@ -62,7 +62,7 @@ function App() {
 
 ### Använd Panel för:
 
-- Situationer användaren behöver stödjande information eller verktyg utan att lämna huvudinnehållet.
+- Situationer där användaren behöver stödjande information eller verktyg utan att lämna huvudinnehållet.
 
 ### Använd inte Panel för:
 
@@ -70,7 +70,7 @@ function App() {
 
 ## Varianter
 
-Komponenten finns i två olika varianter. `overlay` där panelen lägger sig ovanför huvudinnehållet och `push` som ligger i samma nivå som huvudinnehållet och trycker ihop innehållet. Välj variant, overaly eller push baserat på vad som fungerar bäst utifrån användningssituationen, innehållshierarkin och användningsflödet.
+Komponenten finns i två olika varianter. `overlay` där panelen lägger sig ovanför huvudinnehållet och `push` som ligger i samma nivå som huvudinnehållet och trycker ihop innehållet. Välj `overlay` eller `push` baserat på vad som fungerar bäst utifrån användningssituationen, innehållshierarkin och användningsflödet.
 
 - `overlay` passar bäst när panelens innehåll behöver få tillfälligt fokus jämfört med huvudinnehållet.
 - `push` passar bäst när panelens innehåll behöver vara tillgängligt under längre tid, i mer ihållande flöden. Det kan dock vara lämpligt att växla till `overlay` vid smalare brytpunkter som en del i en responsiv design.
@@ -214,7 +214,7 @@ function App() {
 
 :::tip
 
-Använd **`id: 'detail'`** (stabilt) — inte **`id: item.id`** (unikt per rad). Med ett unikt id monteras panelen om för varje val och animeringen spelas upp på nytt.
+Använd **`id: 'detail'`** (stabilt), inte **`id: item.id`** (unikt per rad). Med ett unikt id monteras panelen om för varje val och animeringen spelas upp på nytt.
 
 Se storyn **DetailView** i Storybook för ett fullständigt exempel.
 

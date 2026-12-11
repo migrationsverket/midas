@@ -7,6 +7,9 @@ import { Badge, BadgeContainer } from '../../badge'
 import { useLocalizedStringFormatter } from '../../utils/intl'
 import messages from '../intl/translations.json'
 
+/**
+ * @deprecated since v18.0.0 Use `@midas-ds/layout` instead, see https://designsystem.migrationsverket.se/components/layout/migration
+ */
 export const Navbar: React.FC = () => {
   const { items, clientSideRouter, clientSideHref } = useLayoutContext()
   const strings = useLocalizedStringFormatter(messages)

@@ -1,4 +1,3 @@
-import React from 'react'
 import {
   Header,
   HeaderAction,
@@ -20,7 +19,7 @@ import { Bell, House, Settings, User } from 'lucide-react'
 import { Button } from '@midas-ds/components'
 import { useState } from 'react'
 
-export const OnlyHeaderExample: React.FC = () => (
+export const OnlyHeaderExample = () => (
   <div
     className='card'
     style={{ overflow: 'hidden', padding: 0 }}
@@ -86,15 +85,15 @@ export const DesktopAppExample = () => {
     >
       <Layout>
         <Header>
-          <MobileMenu title='Meny'>
-            <NavigationContent />
-          </MobileMenu>
           <HeaderLogo />
           <HeaderTitle>Mitt system</HeaderTitle>
           <HeaderActions>
             <HeaderAction icon={<Bell />}>Notifieringar</HeaderAction>
             <HeaderAction icon={<User />}>Min profil</HeaderAction>
           </HeaderActions>
+          <MobileMenu title='Meny'>
+            <NavigationContent />
+          </MobileMenu>
         </Header>
 
         <LayoutContent>

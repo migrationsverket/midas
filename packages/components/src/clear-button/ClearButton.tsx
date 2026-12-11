@@ -1,10 +1,9 @@
 'use client'
 
-import * as React from 'react'
-import { Button, MidasButton } from '../button'
+import { Button, type ButtonProps } from '../button'
 import { X } from 'lucide-react'
 
-export const ClearButton: React.FC<MidasButton> = props => {
+export const ClearButton = (props: ButtonProps) => {
   return (
     <Button
       variant='icon'

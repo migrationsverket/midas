@@ -18,8 +18,8 @@ export default {
 } satisfies Meta<typeof SearchField>
 
 /**
- * Default behavior in v17 — the built-in submit button is shown.
- * The button is not in the tab order; use Enter to submit or click the button.
+ * Enter calls `onSubmit`. For a visible submit button, compose your own
+ * `Button` next to the field.
  */
 export const Primary: Story = {
   args: {
@@ -50,19 +50,6 @@ export const Disabled: Story = {
   },
 }
 
-/**
- * Future default in v18 — opt in today with `showButton={false}`.
- * Compose your own `Button` outside `SearchField` for explicit submit.
- * Enter still works for keyboard submission.
- */
-export const WithoutButton: Story = {
-  name: 'Without button (v18 default)',
-  args: {
-    placeholder: 'Sök efter en person',
-    showButton: false,
-  },
-}
-
 export const WithHelpPopover: Story = {
   args: {
     ...Primary.args,
@@ -83,17 +70,25 @@ export const WithLabelAndDescription: Story = {
   },
 }
 
-export const WithLabelAndDescriptionWithoutButton: Story = {
-  args: {
-    ...WithLabelAndDescription.args,
-    showButton: false,
-  },
-}
-
 /** Shown on the components index in the docs, hidden from Storybook */
 export const Preview: Story = {
   ...Primary,
   tags: ['!dev', '!autodocs', '!snapshot'],
   // Rendered wider so it looks like a field in a form, not squeezed into the card
   parameters: { indexPreview: { width: '480px' } },
+}
+
+/** Fills the width in a container that sizes to its content, like a row of
+ * filters, the same way as the other fields */
+export const InFlexRow: Story = {
+  args: { label: 'Sök' },
+  // Centered would shrink the row itself to its content
+  parameters: { layout: 'padded' },
+  decorators: [
+    Story => (
+      <div style={{ display: 'flex' }}>
+        <Story />
+      </div>
+    ),
+  ],
 }

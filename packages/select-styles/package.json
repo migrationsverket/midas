@@ -22,6 +22,6 @@
     }
   },
   "dependencies": {
-    "@midas-ds/theme": "3.18.0"
+    "@midas-ds/theme": "^3.18.0 || ^4.0.0"
   }
 }

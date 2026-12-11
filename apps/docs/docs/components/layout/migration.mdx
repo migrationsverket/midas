@@ -1,18 +1,19 @@
 ---
 title: Migrationsguide
+sidebar_label: Migrera till @midas-ds/layout
 description: Hur du går över från Layout i @midas-ds/components till @midas-ds/layout.
 sidebar_position: 6
 ---
 
 # Migrationsguide
 
-`Layout` från `@midas-ds/components` och `@midas-ds/layout` kan användas parallellt — du behöver inte migrera allt på en gång. Ta det i din egen takt.
+`Layout` från `@midas-ds/components` och `@midas-ds/layout` kan användas parallellt, så du behöver inte migrera allt på en gång. `Layout` från `@midas-ds/components` är `@deprecated` sedan v18 och tas bort i v19, så migreringen behöver vara klar innan du uppgraderar till v19.
 
 ## Vad är nytt?
 
-Den gamla `Layout` är en monolitisk komponent som konfigureras med en enda stor props-struktur. Det nya paketet är komponentbaserat — du sätter ihop strukturen med JSX istället för dataobjekt.
+`Layout` från `@midas-ds/components` är en monolitisk komponent som konfigureras med en enda stor props-struktur. `@midas-ds/layout` är komponentbaserat, du sätter ihop strukturen med JSX i stället för dataobjekt.
 
-| Aspekt | Gammalt (`@midas-ds/components`) | Nytt (`@midas-ds/layout`) |
+| Aspekt | `@midas-ds/components` | `@midas-ds/layout` |
 |--------|----------------------------------|---------------------------|
 | Menystruktur | `items`-array med dataobjekt | `Navigation` + `NavigationLink` i JSX |
 | Användarinfo | `user`-prop (`name`, `title`) | Ditt eget innehåll i `HeaderActions` |
@@ -24,7 +25,7 @@ Den gamla `Layout` är en monolitisk komponent som konfigureras med en enda stor
 
 ## Steg för steg
 
-### 1. Installera det nya paketet
+### 1. Installera `@midas-ds/layout`
 
 ```bash
 npm install @midas-ds/layout
@@ -33,16 +34,16 @@ npm install @midas-ds/layout
 ### 2. Byt ut import
 
 ```tsx
-// Gammalt
+// @midas-ds/components
 import { Layout } from '@midas-ds/components'
 
-// Nytt
+// @midas-ds/layout
 import { Layout, LayoutContent, Main, Header, ... } from '@midas-ds/layout'
 ```
 
 ### 3. Bygg om strukturen
 
-**Gammalt — konfiguration via props:**
+**`@midas-ds/components`, konfiguration via props:**
 
 ```tsx
 <Layout
@@ -68,7 +69,7 @@ import { Layout, LayoutContent, Main, Header, ... } from '@midas-ds/layout'
 </Layout>
 ```
 
-**Nytt — komposition med JSX:**
+**`@midas-ds/layout`, komposition med JSX:**
 
 ```tsx
 <Layout>
@@ -103,7 +104,7 @@ import { Layout, LayoutContent, Main, Header, ... } from '@midas-ds/layout'
 
 ### 4. Migrera routing
 
-**Gammalt:**
+**`@midas-ds/components`:**
 
 ```tsx
 <Layout
@@ -113,7 +114,7 @@ import { Layout, LayoutContent, Main, Header, ... } from '@midas-ds/layout'
 >
 ```
 
-**Nytt** — använd `as`-propen på `NavigationLink`:
+**`@midas-ds/layout`:** använd `as`-propen på `NavigationLink`:
 
 ```tsx
 import { Link as RouterLink } from 'react-router'
@@ -125,7 +126,7 @@ import { Link as RouterLink } from 'react-router'
 
 ### 5. Ta bort `variant="external"`
 
-Den externa varianten (navbar längst ned på mobil) hanteras automatiskt av det nya paketet. Lägg till `Navbar` i din struktur — `Sidebar` och `Navbar` döljer sig automatiskt beroende på skärmstorlek.
+Den externa varianten (navbar längst ned på mobil) hanteras automatiskt i `@midas-ds/layout`. Lägg till `Navbar` i din struktur, `Sidebar` och `Navbar` döljer sig automatiskt beroende på skärmstorlek.
 
 ```tsx
 <Layout>

@@ -1,7 +1,8 @@
 // Shared dependencies, used by both the host and the remote.
 //
-// React, Midas and the react-aria family are shared as singletons, so the
-// page runs one copy of each. With MFE_SHARE=react-only only React is
+// React, Midas, the react-aria family and lucide-react are shared as
+// singletons, so the page runs one copy of each. They're the packages Midas
+// lists as peer dependencies. With MFE_SHARE=react-only only React is
 // shared, which shows what breaks when each app ships its own Midas.
 //
 // requiredVersion is a major range: by default Module Federation takes the
@@ -20,10 +21,11 @@ const react = {
 }
 
 const midas = {
-  '@midas-ds/components': singleton('^17.0.0'),
-  'react-aria-components': singleton('^1.0.0'),
-  'react-aria': singleton('^3.0.0'),
-  'react-stately': singleton('^3.0.0'),
+  '@midas-ds/components': singleton('^18.0.0'),
+  'react-aria-components': singleton('^1.23.0'),
+  'react-aria': singleton('^3.54.0'),
+  'react-stately': singleton('^3.52.0'),
+  'lucide-react': singleton('^1.1.0'),
 }
 
 export const reactOnly = process.env.MFE_SHARE === 'react-only'

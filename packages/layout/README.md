@@ -8,9 +8,13 @@ Modulärt layoutpaket för att sätta ihop sidstruktur med komponenter. Del av [
 ## Installation
 
 ```bash
-npm install @midas-ds/layout
+npm install @midas-ds/layout @midas-ds/components react-aria-components react-aria react-stately lucide-react
 ```
+
+React Aria and Lucide are peer dependencies: your app owns the single copy that every Midas package uses.
+Keep `react-aria-components`, `react-aria` and `react-stately` on versions from the same release.
+See [Beroenden](https://designsystem.migrationsverket.se/get-started/install/#beroenden).
 
 ## Dokumentation
 
-Se [designsystem.migrationsverket.se](https://designsystem.migrationsverket.se/dev/layout/get-started) för fullständig dokumentation, API-referens och exempelkod.
+Se [designsystem.migrationsverket.se](https://designsystem.migrationsverket.se/components/layout/get-started) för fullständig dokumentation, API-referens och exempelkod.

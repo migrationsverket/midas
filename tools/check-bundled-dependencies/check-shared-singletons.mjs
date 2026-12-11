@@ -37,6 +37,7 @@ import {
   findJsFiles,
   findBareImports,
   builtPackages,
+  toPackageName,
 } from './shared.mjs'
 
 // Modules with real module-scope singleton state that every @midas-ds/*
@@ -50,6 +51,9 @@ const WATCHED = [
   { name: 'react-aria-components' },
   { name: 'react-aria' },
   { name: 'react-stately' },
+  // LucideProvider is React context, so a bundled copy would ignore the app's
+  { name: 'lucide-react' },
+  { name: '@midas-ds/components' },
   { prefix: '@react-aria/' },
   { prefix: '@react-stately/' },
   { prefix: '@internationalized/' },
@@ -91,10 +95,10 @@ function isRuntimeImportClause(clause) {
   return entries.some(entry => !/^type\s/.test(entry))
 }
 
-// Story/spec/test files are dev-only — never part of a package's published
-// entry points, so anything they import can never appear in dist output.
-// Counting their imports as "used" would be a false positive.
-const NON_SHIPPING_FILE_RE = /\.(stories|spec|test)\.[tj]sx?$/
+// Story/spec/test files and their fixtures are dev-only — never part of a
+// package's published entry points, so anything they import can never appear
+// in dist output. Counting their imports as "used" would be a false positive.
+const NON_SHIPPING_FILE_RE = /\.(stories|spec|test|fixtures)\.[tj]sx?$/
 
 function findWatchedSourceImports(dir) {
   const found = new Set()
@@ -103,8 +107,11 @@ function findWatchedSourceImports(dir) {
     const content = readFileSync(file, 'utf-8')
     for (const match of content.matchAll(IMPORT_STATEMENT_RE)) {
       const [, clause, specifier] = match
-      if (isWatched(specifier) && isRuntimeImportClause(clause)) {
-        found.add(specifier)
+      // Compared by package name, as in the built output, so subpath
+      // imports such as react-aria/filterDOMProps are watched too
+      const packageName = toPackageName(specifier)
+      if (isWatched(packageName) && isRuntimeImportClause(clause)) {
+        found.add(packageName)
       }
     }
   }

@@ -1,4 +1,4 @@
-import { Children, forwardRef, isValidElement } from 'react'
+import { forwardRef } from 'react'
 import {
   TagGroup as AriaTagGroup,
   TagGroupContext,
@@ -6,7 +6,6 @@ import {
   type TagGroupProps,
 } from 'react-aria-components'
 import clsx from '../../utils/clsx'
-import { TagList } from '../tag-list'
 
 export type { TagGroupProps }
 
@@ -18,24 +17,13 @@ export const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(
       TagGroupContext,
     )
 
-    const providedTagList = Children.toArray(children)
-      .filter(isValidElement)
-      .find(child => child.type === TagList)
-
-    // @deprecated since v17.0.0
-    if (!providedTagList && process.env.NODE_ENV === 'development') {
-      console.warn(
-        'Using a TagGroup without providing a TagList component is deprecated since v17.0.0, see: https://designsystem.migrationsverket.se/components/tag/',
-      )
-    }
-
     return (
       <AriaTagGroup
         className={clsx(className)}
         ref={mergedRef}
         {...rest}
       >
-        {providedTagList ? children : <TagList>{children}</TagList>}
+        {children}
       </AriaTagGroup>
     )
   },

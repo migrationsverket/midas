@@ -16,6 +16,9 @@ type SidebarProps = {
   onLinkClick?: (e: SidebarLinkClickData) => void
 }
 
+/**
+ * @deprecated since v18.0.0 Use `@midas-ds/layout` instead, see https://designsystem.migrationsverket.se/components/layout/migration
+ */
 export const Sidebar: React.FC<SidebarProps> = ({
   onLinkClick,
 }: SidebarProps) => {

@@ -3,9 +3,10 @@ import { RunOptions } from 'axe-core'
 import { options, optionsWithSections } from '@midas-ds/test-utils'
 import { useState } from 'react'
 import { Collection, type Key } from '../aria'
-import { Select, SelectionMode } from './Select'
+import { Select } from './Select'
 import { ListBoxHeader, ListBoxItem, ListBoxSection } from '../list-box'
 import { childrenSource } from '../utils/childrenSource'
+import type { SelectionMode } from '../common/types'
 
 type Story<
   T extends object = Item,
@@ -81,6 +82,39 @@ export const DefaultValue: Story<Item, 'multiple'> = {
     defaultValue: ['kiwi', 'ananas'],
     selectionMode: 'multiple',
   },
+}
+
+/** Fills the width in a container that sizes to its content, like a row of
+ * filters, the same way as the other fields */
+export const SingleInFlexRow: Story = {
+  args: {
+    description: undefined,
+    defaultValue: 'apelsin',
+  },
+  decorators: [
+    Story => (
+      <div style={{ display: 'flex' }}>
+        <Story />
+      </div>
+    ),
+  ],
+}
+
+/** Fills the width in a container that sizes to its content, like a row of
+ * filters, the same way as the other fields */
+export const MultipleInFlexRow: Story<Item, 'multiple'> = {
+  args: {
+    description: undefined,
+    defaultValue: ['kiwi', 'ananas'],
+    selectionMode: 'multiple',
+  },
+  decorators: [
+    Story => (
+      <div style={{ display: 'flex' }}>
+        <Story />
+      </div>
+    ),
+  ],
 }
 
 export const AllKeysSelected: Story<Item, 'multiple'> = {

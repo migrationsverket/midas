@@ -44,6 +44,11 @@ import { Bell, House } from 'lucide-react'
 
 ```tsx
 <Header>
+  <HeaderLogo />
+  <HeaderTitle>Mitt system</HeaderTitle>
+  <HeaderActions>
+    <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
+  </HeaderActions>
   <MobileMenu title='Mitt system'>
     <Navigation>
       <NavigationItem>
@@ -57,11 +62,6 @@ import { Bell, House } from 'lucide-react'
       </NavigationItem>
     </Navigation>
   </MobileMenu>
-  <HeaderLogo />
-  <HeaderTitle>Mitt system</HeaderTitle>
-  <HeaderActions>
-    <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
-  </HeaderActions>
 </Header>
 ```
 
@@ -198,6 +198,8 @@ function AppHeader() {
 
 Navigering på små skärmar/webbläsarfönster (< 768px) görs via Header och komponenten `MobileMenu`. `MobileMenu` renderar ingenting på desktop eftersom den är villkorsstyrd via `useIsMobileDevice()`. Det är därmed säkert att alltid inkludera den i trädet.
 
+Lägg `MobileMenu` sist i `Header`, efter eventuella `HeaderActions`. Menyknappen hamnar då i högra kanten och menyn öppnas från höger. Utan `HeaderActions` skjuts knappen automatiskt ut till höger.
+
 ```tsx
 import {
   Header,
@@ -215,6 +217,12 @@ import { Bell, User, House } from 'lucide-react'
 export const MobileHeaderExample = () => {
   return (
     <Header>
+      <HeaderLogo />
+      <HeaderTitle>Mitt system</HeaderTitle>
+      <HeaderActions>
+        <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
+        <HeaderAction icon={<User size={20} />}>Min profil</HeaderAction>
+      </HeaderActions>
       <MobileMenu title='Mitt system'>
         <Navigation>
           <NavigationItem>
@@ -228,12 +236,6 @@ export const MobileHeaderExample = () => {
           </NavigationItem>
         </Navigation>
       </MobileMenu>
-      <HeaderLogo />
-      <HeaderTitle>Mitt system</HeaderTitle>
-      <HeaderActions>
-        <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
-        <HeaderAction icon={<User size={20} />}>Min profil</HeaderAction>
-      </HeaderActions>
     </Header>
   )
 }

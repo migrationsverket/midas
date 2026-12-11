@@ -4,6 +4,11 @@
   "sourceRoot": "packages/layout/src",
   "projectType": "library",
   "tags": [],
+  "release": {
+    "version": {
+      "adjustSemverBumpsForZeroMajorVersion": false
+    }
+  },
   "targets": {
     "docgen": {},
     "docgen-watch": {}
