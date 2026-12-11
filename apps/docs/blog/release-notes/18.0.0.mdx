@@ -31,7 +31,7 @@ Varje punkt har ett eget avsnitt med kodexempel i [uppgraderingsguiden](/get-sta
 - **Accordion, Card och ColorSchemeSwitch:** `hasBackground`, `CardActionArea` och `defaultValue` är borttagna.
 - **Typer:** `MidasButton`, `MidasPopoverProps` och `MVDSRadioGroupProps` är borttagna.
 - **Tokens:** `@midas-ds/theme` 4.0 tar bort de gamla tokennamnen, som `spacing.*` och de numrerade `size.*`. Värdena är desamma under de nya namnen.
-- **MobileMenu:** menyn i `@midas-ds/layout` öppnas från höger som standard. Med `placement='left'` ligger den kvar till vänster.
+- **MobileMenu:** menyn i `@midas-ds/layout` öppnas från höger som standard, och menyknappen ska ligga sist i `Header`. Med `placement='left'` öppnas den från vänster som förut.
 
 Den gamla `Layout` i `@midas-ds/components` är markerad som deprecated men finns kvar i v18, så att du kan uppgradera först och byta till `@midas-ds/layout` som ett eget steg. Den tas bort i v19.
 
@@ -58,6 +58,8 @@ Tidigare rekommenderade vi react-select med Midas-stilar för flerval med sök. 
 ### Layout 1.0
 
 `@midas-ds/layout` och `@midas-ds/datepicker-styles` går till 1.0. Från och med nu följer de semver, så en breaking change ger en ny major-version.
+
+Den största synliga skillnaden i layout 1.0 är att `MobileMenu` öppnas från höger som standard, och att menyknappen hör hemma i högra kanten av `Header`. Knappen flyttar inte av sig själv, lägg `MobileMenu` sist i `Header`. Se [uppgraderingsguiden](/get-started/upgrade-to-v18#mobilemenu).
 
 ### Övrigt
 
