@@ -22,7 +22,9 @@ export interface TagProps extends AriaTagProps {
     | 'peach'
     | 'pippin'
   /**
-   * Add a button for dismissing the tab
+   * The remove button is shown when the TagGroup has an `onRemove`, as in
+   * React Aria, so this prop no longer does anything.
+   * @deprecated since v18.1.0 Add `onRemove` to the `TagGroup` instead.
    */
   isDismissable?: boolean
 }
@@ -30,27 +32,23 @@ export interface TagProps extends AriaTagProps {
 export const Tag = ({
   className,
   color,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   isDismissable,
   ...props
 }: TagProps) => {
   return (
     <AriaTag
-      className={clsx(
-        styles.tag,
-        isDismissable && styles.dismissable,
-        color && styles[color],
-        className,
-      )}
+      className={clsx(styles.tag, color && styles[color], className)}
       {...props}
       textValue={
         props.textValue ||
         (typeof props.children === 'string' ? props.children : undefined)
       }
     >
-      {composeRenderProps(props.children, children => (
+      {composeRenderProps(props.children, (children, { allowsRemoving }) => (
         <>
           <div className={styles.tagText}>{children}</div>
-          {isDismissable && (
+          {allowsRemoving && (
             <Button
               variant='icon'
               size='medium'

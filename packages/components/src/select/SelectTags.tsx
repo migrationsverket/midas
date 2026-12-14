@@ -41,7 +41,6 @@ export const SelectTags = <
       <TagList items={state.selectedItems}>
         {item => (
           <Tag
-            isDismissable
             id={item.key}
             isDisabled={isDisabled}
             key={item.key}
