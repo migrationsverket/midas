@@ -2,11 +2,72 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://designsystem.migrationsverket.se/release-notes/</id>
     <title>Migrationsverkets designsystem Blog</title>
-    <updated>2026-12-10T00:00:00.000Z</updated>
+    <updated>2026-12-14T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://designsystem.migrationsverket.se/release-notes/"/>
     <subtitle>Migrationsverkets designsystem Blog</subtitle>
     <icon>https://designsystem.migrationsverket.se/img/favicon.ico?v=3</icon>
+    <entry>
+        <title type="html"><![CDATA[Release 18.0.0]]></title>
+        <id>https://designsystem.migrationsverket.se/release-notes/18.0.0/</id>
+        <link href="https://designsystem.migrationsverket.se/release-notes/18.0.0/"/>
+        <updated>2026-12-14T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Midas v18 tar bort det som var markerat som deprecated i v17, gör React Aria och Lucide till peer dependencies och tar @midas-ds/layout och @midas-ds/datepicker-styles till 1.0. Nytt i den här versionen är flerval i ComboBox. Hur du uppgraderar steg för steg står i uppgraderingsguiden.]]></summary>
+        <content type="html"><![CDATA[<p>Midas v18 tar bort det som var markerat som deprecated i v17, gör React Aria och Lucide till peer dependencies och tar <code scope="[object Object]">@midas-ds/layout</code> och <code scope="[object Object]">@midas-ds/datepicker-styles</code> till 1.0. Nytt i den här versionen är flerval i <code scope="[object Object]">ComboBox</code>. Hur du uppgraderar steg för steg står i <a class="" href="https://designsystem.migrationsverket.se/get-started/upgrade-to-v18/">uppgraderingsguiden</a>.</p>
+<table><thead><tr><th>Paket</th><th>Version</th></tr></thead><tbody><tr><td><code scope="[object Object]">@midas-ds/components</code></td><td><code scope="[object Object]">18.0.0</code></td></tr><tr><td><code scope="[object Object]">@midas-ds/theme</code></td><td><code scope="[object Object]">4.0.0</code></td></tr><tr><td><code scope="[object Object]">@midas-ds/layout</code></td><td><code scope="[object Object]">1.0.0</code></td></tr><tr><td><code scope="[object Object]">@midas-ds/datepicker-styles</code></td><td><code scope="[object Object]">1.0.0</code></td></tr><tr><td><code scope="[object Object]">@midas-ds/table-styles</code></td><td><code scope="[object Object]">3.0.0</code></td></tr></tbody></table>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_SAay" id="-breaking-changes">💥 Breaking changes<a href="https://designsystem.migrationsverket.se/release-notes/18.0.0/#-breaking-changes" class="hash-link" aria-label="Direktlänk till 💥 Breaking changes" title="Direktlänk till 💥 Breaking changes" translate="no">​</a></h2>
+<p>Varje punkt har ett eget avsnitt med kodexempel i <a class="" href="https://designsystem.migrationsverket.se/get-started/upgrade-to-v18/">uppgraderingsguiden</a>.</p>
+<ul>
+<li><strong>Beroenden:</strong> <code scope="[object Object]">react-aria-components</code>, <code scope="[object Object]">react-aria</code>, <code scope="[object Object]">react-stately</code> och <code scope="[object Object]">lucide-react</code> är nu peer dependencies, så appen bestämmer versionen och det blir bara en kopia av varje. <code scope="[object Object]">react-aria-components</code> behöver vara 1.23.0 eller senare och <code scope="[object Object]">lucide-react</code> 1.1.0 eller senare. <code scope="[object Object]">@midas-ds/layout</code> och <code scope="[object Object]">@midas-ds/table-styles</code> har <code scope="[object Object]">@midas-ds/components</code> som peer dependency. React 18.3 stöds fortfarande.</li>
+<li><strong>Importer:</strong> <code scope="[object Object]">@midas-ds/components</code> och <code scope="[object Object]">@midas-ds/layout</code> importeras bara från paketets rot. Sökvägar som <code scope="[object Object]">@midas-ds/components/button</code> fungerar inte längre.</li>
+<li><strong>Fältens bredd:</strong> <code scope="[object Object]">ComboBox</code>, <code scope="[object Object]">DatePicker</code>, <code scope="[object Object]">DateRangePicker</code>, <code scope="[object Object]">SearchField</code> och <code scope="[object Object]">Select</code> fyller nu bredden på sin container, som de andra fälten.</li>
+<li><strong>CheckboxGroup:</strong> med <code scope="[object Object]">isRequired</code> och <code scope="[object Object]">validationBehavior='aria'</code> visas inte längre något felmeddelande. Det beror på en ändring i React Aria 1.23.</li>
+<li><strong>ComboBox:</strong> listan i <code scope="[object Object]">items</code> filtreras inte längre av komponenten. Statiska listor anger du i <code scope="[object Object]">defaultItems</code>.</li>
+<li><strong>SearchField:</strong> den inbyggda sökknappen är borttagen. <code scope="[object Object]">Enter</code> anropar fortfarande <code scope="[object Object]">onSubmit</code>.</li>
+<li><strong>Tag och TagGroup:</strong> <code scope="[object Object]">dismissable</code> och <code scope="[object Object]">type</code> är borttagna, och de gamla färgnamnen som <code scope="[object Object]">blue</code> och <code scope="[object Object]">green</code> är ersatta av <code scope="[object Object]">sky</code>, <code scope="[object Object]">mint</code> och de andra nya namnen. Taggar ska ligga i en <code scope="[object Object]">TagList</code>.</li>
+<li><strong>Accordion, Card och ColorSchemeSwitch:</strong> <code scope="[object Object]">hasBackground</code>, <code scope="[object Object]">CardActionArea</code> och <code scope="[object Object]">defaultValue</code> är borttagna.</li>
+<li><strong>Typer:</strong> <code scope="[object Object]">MidasButton</code>, <code scope="[object Object]">MidasPopoverProps</code> och <code scope="[object Object]">MVDSRadioGroupProps</code> är borttagna.</li>
+<li><strong>Tokens:</strong> <code scope="[object Object]">@midas-ds/theme</code> 4.0 tar bort de gamla tokennamnen, som <code scope="[object Object]">spacing.*</code> och de numrerade <code scope="[object Object]">size.*</code>. Värdena är desamma under de nya namnen.</li>
+<li><strong>MobileMenu:</strong> menyn i <code scope="[object Object]">@midas-ds/layout</code> öppnas från höger som standard, och menyknappen ska ligga sist i <code scope="[object Object]">Header</code>. Med <code scope="[object Object]">placement='left'</code> öppnas den från vänster som förut.</li>
+</ul>
+<p>Den gamla <code scope="[object Object]">Layout</code> i <code scope="[object Object]">@midas-ds/components</code> är markerad som deprecated men finns kvar i v18, så att du kan uppgradera först och byta till <code scope="[object Object]">@midas-ds/layout</code> som ett eget steg. Den tas bort i v19.</p>
+<h2 class="anchor anchorTargetStickyNavbar_SAay" id="-nya-funktioner">🚀 Nya funktioner<a href="https://designsystem.migrationsverket.se/release-notes/18.0.0/#-nya-funktioner" class="hash-link" aria-label="Direktlänk till 🚀 Nya funktioner" title="Direktlänk till 🚀 Nya funktioner" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_SAay" id="flerval-i-combobox">Flerval i ComboBox<a href="https://designsystem.migrationsverket.se/release-notes/18.0.0/#flerval-i-combobox" class="hash-link" aria-label="Direktlänk till Flerval i ComboBox" title="Direktlänk till Flerval i ComboBox" translate="no">​</a></h3>
+<p>Med <code scope="[object Object]">selectionMode='multiple'</code> kan användaren välja flera alternativ i en <code scope="[object Object]">ComboBox</code>. Valen visas som etiketter i fältet och tas bort med krysset, genom att välja alternativet igen eller med tangentbordet.</p>
+<div class="language-tsx codeBlockContainer_ZGJx theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_kX1v"><pre tabindex="0" class="prism-code language-tsx codeBlock_TAPP thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_AdAo"><div class="token-line" style="color:#393A34"><span class="token tag punctuation" style="color:#393A34">&lt;</span><span class="token tag class-name" style="color:#116329">ComboBox</span><span class="token tag" style="color:#165F27"></span><br></div><div class="token-line" style="color:#393A34"><span class="token tag" style="color:#165F27">  </span><span class="token tag attr-name" style="color:#0550AE">label</span><span class="token tag attr-value punctuation attr-equals" style="color:#393A34">=</span><span class="token tag attr-value punctuation" style="color:#393A34">'</span><span class="token tag attr-value" style="color:#C6105F">Medborgarskap</span><span class="token tag attr-value punctuation" style="color:#393A34">'</span><span class="token tag" style="color:#165F27"></span><br></div><div class="token-line" style="color:#393A34"><span class="token tag" style="color:#165F27">  </span><span class="token tag attr-name" style="color:#0550AE">description</span><span class="token tag attr-value punctuation attr-equals" style="color:#393A34">=</span><span class="token tag attr-value punctuation" style="color:#393A34">'</span><span class="token tag attr-value" style="color:#C6105F">Välj alla länder du är medborgare i</span><span class="token tag attr-value punctuation" style="color:#393A34">'</span><span class="token tag" style="color:#165F27"></span><br></div><div class="token-line theme-code-block-highlighted-line" style="color:#393A34"><span class="token tag" style="color:#165F27">  </span><span class="token tag attr-name" style="color:#0550AE">selectionMode</span><span class="token tag attr-value punctuation attr-equals" style="color:#393A34">=</span><span class="token tag attr-value punctuation" style="color:#393A34">'</span><span class="token tag attr-value" style="color:#C6105F">multiple</span><span class="token tag attr-value punctuation" style="color:#393A34">'</span><span class="token tag" style="color:#165F27"></span><br></div><div class="token-line" style="color:#393A34"><span class="token tag" style="color:#165F27">  </span><span class="token tag attr-name" style="color:#0550AE">defaultItems</span><span class="token tag script language-javascript script-punctuation punctuation" style="color:#393A34">=</span><span class="token tag script language-javascript punctuation" style="color:#393A34">{</span><span class="token tag script language-javascript" style="color:#24292E">countries</span><span class="token tag script language-javascript punctuation" style="color:#393A34">}</span><span class="token tag" style="color:#165F27"></span><br></div><div class="token-line" style="color:#393A34"><span class="token tag" style="color:#165F27"></span><span class="token tag punctuation" style="color:#393A34">&gt;</span><span class="token plain-text"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain-text">  </span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain">country </span><span class="token arrow operator" style="color:#CD3B49">=&gt;</span><span class="token plain"> </span><span class="token tag punctuation" style="color:#393A34">&lt;</span><span class="token tag class-name" style="color:#116329">ListBoxItem</span><span class="token tag punctuation" style="color:#393A34">&gt;</span><span class="token punctuation" style="color:#393A34">{</span><span class="token plain">country</span><span class="token punctuation" style="color:#393A34">.</span><span class="token property-access">name</span><span class="token punctuation" style="color:#393A34">}</span><span class="token tag punctuation" style="color:#393A34">&lt;/</span><span class="token tag class-name" style="color:#116329">ListBoxItem</span><span class="token tag punctuation" style="color:#393A34">&gt;</span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain-text"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain-text"></span><span class="token tag punctuation" style="color:#393A34">&lt;/</span><span class="token tag class-name" style="color:#116329">ComboBox</span><span class="token tag punctuation" style="color:#393A34">&gt;</span><br></div></code></pre></div></div>
+<p>Tidigare rekommenderade vi react-select med Midas-stilar för flerval med sök. Använd <code scope="[object Object]">ComboBox</code> i stället i nya implementationer. Se <a class="" href="https://designsystem.migrationsverket.se/components/combobox/#flerval">ComboBox</a> för fler exempel.</p>
+<h3 class="anchor anchorTargetStickyNavbar_SAay" id="layout-10">Layout 1.0<a href="https://designsystem.migrationsverket.se/release-notes/18.0.0/#layout-10" class="hash-link" aria-label="Direktlänk till Layout 1.0" title="Direktlänk till Layout 1.0" translate="no">​</a></h3>
+<p><code scope="[object Object]">@midas-ds/layout</code> och <code scope="[object Object]">@midas-ds/datepicker-styles</code> går till 1.0. Från och med nu följer de semver, så en breaking change ger en ny major-version.</p>
+<p>Den största synliga skillnaden är att <code scope="[object Object]">MobileMenu</code> öppnas från höger, se <a class="" href="https://designsystem.migrationsverket.se/get-started/upgrade-to-v18/#mobilemenu">uppgraderingsguiden</a>.</p>
+<h3 class="anchor anchorTargetStickyNavbar_SAay" id="övrigt">Övrigt<a href="https://designsystem.migrationsverket.se/release-notes/18.0.0/#%C3%B6vrigt" class="hash-link" aria-label="Direktlänk till Övrigt" title="Direktlänk till Övrigt" translate="no">​</a></h3>
+<ul>
+<li><strong>MobileMenu:</strong> ny prop <code scope="[object Object]">placement</code> för att välja om menyn öppnas från vänster eller höger.</li>
+<li><strong>Ikoner:</strong> ikonerna i Midas-komponenterna och i table-styles följer nu en <code scope="[object Object]">LucideProvider</code> i appen.</li>
+<li><strong>Dubbla kopior:</strong> i utvecklingsläge varnar Midas nu i konsolen när appen har mer än en kopia av <code scope="[object Object]">react-aria</code> eller <code scope="[object Object]">react-stately</code>. Med två kopior slutar providers och fokushanteringen i overlays att fungera utan att något fel syns, därav varningen.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_SAay" id="-fixar">🩹 Fixar<a href="https://designsystem.migrationsverket.se/release-notes/18.0.0/#-fixar" class="hash-link" aria-label="Direktlänk till 🩹 Fixar" title="Direktlänk till 🩹 Fixar" translate="no">​</a></h2>
+<ul>
+<li><strong>Select:</strong> platshållaren och det valda värdet visas nu i sin helhet även när fältet är smalt.</li>
+<li><strong>ComboBox och Select:</strong> listan håller sig nu i linje med fältet vid skärmkanten, i stället för att sticka ut och scrolla sidan i sidled så att listan stängs.</li>
+<li><strong>MobileMenu:</strong> menyknappen med etikett har nu lika mycket utrymme på båda sidor.</li>
+<li><strong>Navigation:</strong> fokusmarkeringen på navigeringslänkar syns nu hela, även när länken ligger mot kanten av menyn.</li>
+<li><strong>table-styles:</strong> väljarna i pagineringen är nu lika breda som sitt innehåll.</li>
+</ul>
+<p>Se alla förändringar i detalj på changelog:</p>
+<ul>
+<li><a href="https://github.com/migrationsverket/midas/releases/tag/components%40v18.0.0" target="_blank" rel="noopener noreferrer" class="">components@v18.0.0</a></li>
+<li><a href="https://github.com/migrationsverket/midas/releases/tag/theme%40v4.0.0" target="_blank" rel="noopener noreferrer" class="">theme@v4.0.0</a></li>
+<li><a href="https://github.com/migrationsverket/midas/releases/tag/layout%40v1.0.0" target="_blank" rel="noopener noreferrer" class="">layout@v1.0.0</a></li>
+<li><a href="https://github.com/migrationsverket/midas/releases/tag/datepicker-styles%40v1.0.0" target="_blank" rel="noopener noreferrer" class="">datepicker-styles@v1.0.0</a></li>
+<li><a href="https://github.com/migrationsverket/midas/releases/tag/table-styles%40v3.0.0" target="_blank" rel="noopener noreferrer" class="">table-styles@v3.0.0</a></li>
+</ul>]]></content>
+        <author>
+            <name>Midas</name>
+        </author>
+        <category label="release-notes" term="release-notes"/>
+        <category label="v18" term="v18"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Release 17.43.0]]></title>
         <id>https://designsystem.migrationsverket.se/release-notes/17.43.0/</id>
@@ -1177,52 +1238,6 @@ accepterar nu <code scope="[object Object]">className</code> för att applicera 
 </ul>
 <!-- -->
 <p>Se alla förändringar i detalj på <a href="https://github.com/migrationsverket/midas/releases/tag/v10.3.0" target="_blank" rel="noopener noreferrer" class="">changelog</a>.</p>]]></content>
-        <author>
-            <name>Midas</name>
-        </author>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Release 10.2.0]]></title>
-        <id>https://designsystem.migrationsverket.se/release-notes/10.2.0/</id>
-        <link href="https://designsystem.migrationsverket.se/release-notes/10.2.0/"/>
-        <updated>2025-06-18T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Nya funktioner ✨]]></summary>
-        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_SAay" id="nya-funktioner-">Nya funktioner ✨<a href="https://designsystem.migrationsverket.se/release-notes/10.2.0/#nya-funktioner-" class="hash-link" aria-label="Direktlänk till Nya funktioner ✨" title="Direktlänk till Nya funktioner ✨" translate="no">​</a></h2>
-<ul>
-<li><strong>Skeleton:</strong> har en ny prop <code scope="[object Object]">isOnLayer01</code> för användning på alternativ bakgrund.<!-- -->
-<ul>
-<li>Vi påbörjar utfasning av tokens <code scope="[object Object]">fieldSkeleton</code> och <code scope="[object Object]">buttonBackgroundSkeleton</code>, vad god använd <code scope="[object Object]">skeleton01</code> istället.</li>
-</ul>
-</li>
-<li><strong>Grid:</strong> Grid har ett nytt API med bland annat responsiva brytpunkter, läs mer under <a class="" href="https://designsystem.migrationsverket.se/components/grid/">dokumentation för Grid</a>.<!-- -->
-<ul>
-<li>Vi påbörjar utfasning av <code scope="[object Object]">fluid</code>, vad god använd <code scope="[object Object]">isContained</code> istället.</li>
-<li>Vi påbörjar utfasning av <code scope="[object Object]">Flex</code>, vad god använd <code scope="[object Object]">Grid</code> istället.</li>
-<li>Vi påbörjar utfasning av <code scope="[object Object]">col</code> propen för <code scope="[object Object]">GridItem</code>, vad god använd <code scope="[object Object]">size</code> istället.</li>
-<li>Vi påbörjar utfasning av <code scope="[object Object]">FlexItem</code>, vad god använd <code scope="[object Object]">GridItem</code> istället.</li>
-</ul>
-</li>
-<li><strong>Table:</strong> har en ny prop <code scope="[object Object]">size</code>
-<ul>
-<li>Vi påbörjar utfasning av <code scope="[object Object]">narrow</code>, vad god använd <code scope="[object Object]">size</code> istället.</li>
-</ul>
-</li>
-<li><strong>Calendar:</strong> har nu stöd för disabled state</li>
-<li><strong>bundle:</strong> Vi delar nu upp vår bundle i mindre "chunks" för att reducera storleken på appar som använder enstaka Midaskomponenter.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_SAay" id="fixar-">Fixar 💉<a href="https://designsystem.migrationsverket.se/release-notes/10.2.0/#fixar-" class="hash-link" aria-label="Direktlänk till Fixar 💉" title="Direktlänk till Fixar 💉" translate="no">​</a></h2>
-<ul>
-<li><strong>Radio, Calendar</strong> Vi hanterar nu css syntax errors for media queries</li>
-<li><strong>Calendar</strong> Felaktig färg för dag-knapp åtgärdad</li>
-<li><strong>TextField:</strong> Radera <code scope="[object Object]">height:100%</code></li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_SAay" id="kosmetika-">Kosmetika 🎨<a href="https://designsystem.migrationsverket.se/release-notes/10.2.0/#kosmetika-" class="hash-link" aria-label="Direktlänk till Kosmetika 🎨" title="Direktlänk till Kosmetika 🎨" translate="no">​</a></h2>
-<ul>
-<li><strong>LinkButton:</strong> Byter ut Chevron-ikon till Arrow-ikon</li>
-<li><strong>Table:</strong> Uppdaterar marginaler och utfyllnad</li>
-</ul>
-<!-- -->
-<p>Se alla förändringar i detalj på <a href="https://github.com/migrationsverket/midas/releases/tag/v10.2.0" target="_blank" rel="noopener noreferrer" class="">changelog</a>.</p>]]></content>
         <author>
             <name>Midas</name>
         </author>
