@@ -5,8 +5,8 @@ import * as stories from './ComboBox.stories'
 import styles from './ComboBox.module.css'
 import { render } from '../../test-utils'
 import { ComboBox } from './ComboBox'
-import { ListBoxItem } from '../list-box'
-import { I18nProvider } from '../aria'
+import { ListBoxItem, ListBoxLoadMoreItem } from '../list-box'
+import { Collection, I18nProvider } from '../aria'
 
 const {
   Primary,
@@ -203,6 +203,31 @@ describe('given a ComboBox with items passed via items', async () => {
         items={municipalities}
       >
         {municipality => <ListBoxItem>{municipality.name}</ListBoxItem>}
+      </ComboBox>,
+    )
+
+    await userEvent.click(getByRole('combobox'))
+    await userEvent.keyboard('80')
+
+    await expect
+      .element(getByRole('option', { name: 'Göteborg' }))
+      .toBeVisible()
+    expect(getByRole('option').elements()).toHaveLength(2)
+  })
+  it('should not filter them when the children are a Collection with a loading item', async () => {
+    const municipalities = [
+      { id: '1280', name: 'Malmö' },
+      { id: '1480', name: 'Göteborg' },
+    ]
+    const { getByRole } = await render(
+      <ComboBox
+        label='Kommun'
+        items={municipalities}
+      >
+        <Collection items={municipalities}>
+          {municipality => <ListBoxItem>{municipality.name}</ListBoxItem>}
+        </Collection>
+        <ListBoxLoadMoreItem isLoading={false} />
       </ComboBox>,
     )
 

@@ -144,7 +144,7 @@ export const AsyncExample = () => {
       description='Sök på namn eller typ av produkt, t.ex. laptop'
       inputValue={list.filterText}
       onInputChange={list.setFilterText}
-      defaultFilter={() => true}
+      items={list.items}
       allowsEmptyCollection
       listBoxProps={{
         renderEmptyState: () =>

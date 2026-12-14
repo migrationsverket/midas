@@ -233,7 +233,7 @@ return (
 
 ## Sökning på servern \{#asynkron-laddning\}
 
-När alternativen hämtas från en server sköter servern sökningen. Som standard filtrerar ComboBox ändå alternativen på söktexten, och då försvinner träffar där sökningen matchade något som inte syns i alternativet, till exempel en kod eller ett id. Stäng av filtreringen med `defaultFilter={() => true}`.
+När alternativen hämtas från en server sköter servern sökningen. Lägg listan från servern i `items`, så visar ComboBox den som den är utan att filtrera den på söktexten. Då syns även träffar där sökningen matchade något som inte står i alternativet, till exempel en kod eller ett id.
 
 I exemplet söker API:et även i produktbeskrivningen. En sökning på "laptop" ger bland annat Lenovo Yoga 920, fast namnet inte innehåller söktexten.
 
@@ -262,7 +262,7 @@ return (
     inputValue={list.filterText}
     onInputChange={list.setFilterText}
     // highlight-next-line
-    defaultFilter={() => true}
+    items={list.items}
     allowsEmptyCollection
     listBoxProps={{
       renderEmptyState: () => (list.isLoading ? null : <ListBoxEmptyState>Inga träffar</ListBoxEmptyState>),
