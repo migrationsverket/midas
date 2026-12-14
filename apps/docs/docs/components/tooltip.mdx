@@ -118,10 +118,9 @@ export const ControlledTooltip = () => {
   <ControlledTooltip />
 </div>
 
-### Valfritt element som Trigger
+### Valfritt element som trigger
 
-TooltipTrigger fungerar direkt med alla **focusable** React Aria-komponenter (t.ex. Button, Link, etc.). Anpassade trigger-element,
-såsom tredjepartskomponenter och andra DOM-element, stöds också genom att de omsluts med `<Focusable>`-komponenten.
+`TooltipTrigger` fungerar direkt med `Button`, `Link` och andra komponenter i Midas som kan få fokus. Andra element och komponenter från andra bibliotek lägger du i `Focusable`.
 
 ```tsx
 import { Focusable } from '@midas-ds/components'
@@ -143,10 +142,18 @@ import { Focusable } from '@midas-ds/components'
   <CustomTriggerTooltip />
 </div>
 
-Observera att element under `<Focusable>` måste ha en ARIA-roll eller använda ett lämpligt semantiskt HTML-element
-så att skärmläsare kan läsa upp innehållet i verktygstipset. Detta gäller bara element som inte redan är _focusable_
-eller _pressable_. Se [React Aria Tooltip Custom trigger](https://react-spectrum.adobe.com/react-aria/Tooltip.html#custom-trigger)
-för referens.
+:::warning[Tillgänglighet]
+Elementet i `Focusable` måste vara ett interaktivt HTML-element, till exempel `<button>` eller `<a>`, eller ha en interaktiv ARIA-roll som `button`. Annars läser skärmläsare inte upp tooltipen. En egen komponent måste sätta `ref` och alla props på sitt DOM-element.
+:::
+
+```tsx
+const CustomTrigger = forwardRef((props, ref) => (
+  <button
+    {...props}
+    ref={ref}
+  />
+))
+```
 
 ## API
 
