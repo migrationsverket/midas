@@ -35,35 +35,42 @@ Inmatningsfält anpassat för sökning.
   }}
 />
 
-Enter-tangenten triggar `onSubmit`.
+När användaren trycker Enter anropas `onSubmit` med söktexten.
 
 ## Med etikett och beskrivning
 
-Precis som andra fält kan `SearchField` ta en `label` och `description`. Används när fältet inte har en tydlig kontext från omgivningen.
+Precis som andra fält kan `SearchField` ha en `label` och en `description`. Använd dem när det inte framgår av sammanhanget vad fältet söker i.
 
-## Sök med extern knapp
+## Med sökknapp
 
-När du behöver mer kontroll över knappens placering eller utseende — komponera en egen `Button` bredvid fältet.
+`SearchField` har ingen egen sökknapp. Behöver du en lägger du en `Button` bredvid fältet. Låt både knappen och Enter starta sökningen.
 
 ```tsx
 const [query, setQuery] = React.useState('')
 
-<SearchField
-  placeholder='Sök efter frukter'
-  onChange={setQuery}
-/>
-<Button onPress={() => handleSubmit(query)}>Sök</Button>
+<div style={{ display: 'flex' }}>
+  <SearchField
+    aria-label='Sök efter frukter'
+    placeholder='Sök efter frukter'
+    onChange={setQuery}
+    onSubmit={search}
+  />
+  <Button onPress={() => search(query)}>Sök</Button>
+</div>
 ```
 
 export const SearchWithButton = () => {
   const [query, setQuery] = React.useState('')
+  const search = value => console.log('Sök:', value)
   return (
-    <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
+    <div style={{ display: 'flex' }}>
       <SearchField
+        aria-label='Sök efter frukter'
         placeholder='Sök efter frukter'
         onChange={setQuery}
+        onSubmit={search}
       />
-      <Button onPress={() => console.log('submit:', query)}>Sök</Button>
+      <Button onPress={() => search(query)}>Sök</Button>
     </div>
   )
 }
