@@ -1,3 +1,51 @@
+# 1.0.0 (2026-12-14)
+
+### 🚀 Features
+
+- ⚠️  **layout,mobile-menu:** open the menu from the right by default ([811348d83ac](https://github.com/migrationsverket/midas/commit/811348d83ac))
+- **layout,mobile-menu:** add placement prop for a right-hand drawer ([f3e595dc634](https://github.com/migrationsverket/midas/commit/f3e595dc634))
+- ⚠️  **components,layout:** drop wildcard exports ([#1556](https://github.com/migrationsverket/midas/pull/1556))
+- ⚠️  **components,layout,table-styles:** use peer dependencies ([87f2cc93938](https://github.com/migrationsverket/midas/commit/87f2cc93938))
+
+### 🩹 Fixes
+
+- **layout,mobile-menu:** use the same padding on both sides of the vertical trigger ([812aca35087](https://github.com/migrationsverket/midas/commit/812aca35087))
+- **layout,navigation-link:** update focus-visible styling ([76162675c98](https://github.com/migrationsverket/midas/commit/76162675c98))
+
+### 🏭 Refactoring
+
+- **layout:** use current tokens instead of the deprecated spacing and size aliases ([ca64da39cec](https://github.com/migrationsverket/midas/commit/ca64da39cec))
+
+### 📖 Documentation changes
+
+- **docs,layout:** drop the beta notice and update the install section for 1.0 ([04adb085b19](https://github.com/migrationsverket/midas/commit/04adb085b19))
+- install, Lucide and v18 migration guides ([ae80ca33696](https://github.com/migrationsverket/midas/commit/ae80ca33696))
+
+### 🔧 Maintenance
+
+- ⚠️  **datepicker-styles,layout:** release as 1.0.0 ([fcc6655a2f0](https://github.com/migrationsverket/midas/commit/fcc6655a2f0))
+
+### ⚠️  Breaking Changes
+
+- **datepicker-styles,layout:** release as 1.0.0  ([fcc6655a2f0](https://github.com/migrationsverket/midas/commit/fcc6655a2f0))
+  @midas-ds/layout and @midas-ds/datepicker-styles
+  are released as 1.0.0. Their public API now follows semver, so
+  future breaking changes bump the major version.
+- **layout,mobile-menu:** open the menu from the right by default  ([811348d83ac](https://github.com/migrationsverket/midas/commit/811348d83ac))
+  MobileMenu's placement defaults to 'right'. Place it last
+  in the Header, or set placement='left' to keep the drawer on the left.
+- **components,layout:** drop wildcard exports  ([#1556](https://github.com/migrationsverket/midas/pull/1556))
+- **components,layout,table-styles:** use peer dependencies  ([87f2cc93938](https://github.com/migrationsverket/midas/commit/87f2cc93938))
+  react-aria-components, react-aria, react-stately and
+  lucide-react are peer dependencies, and @midas-ds/layout and
+  @midas-ds/table-styles peer on @midas-ds/components. Install them in the
+  app, keep the three React Aria packages on the same release, and update
+  lucide-react to 1.x. See /get-started/upgrade-to-v18.
+
+### 🧱 Updated Dependencies
+
+- Updated components to 18.0.0
+
 ## 0.2.85 (2026-12-09)
 
 ### 🧱 Updated Dependencies

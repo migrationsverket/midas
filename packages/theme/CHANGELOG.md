@@ -1,3 +1,14 @@
+# 4.0.0 (2026-12-14)
+
+### 🚀 Features
+
+- ⚠️  **theme:** remove the deprecated token aliases ([14ab70701ce](https://github.com/migrationsverket/midas/commit/14ab70701ce))
+
+### ⚠️  Breaking Changes
+
+- **theme:** remove the deprecated token aliases  ([14ab70701ce](https://github.com/migrationsverket/midas/commit/14ab70701ce))
+  The spacing.*, size.00–size.150 and size.control-sm aliases and the tag.blue, tag.green, tag.yellow, tag.lagoonblue, tag.purple, tag.orange and tag.red tokens are removed, in CSS and JS. Use space.*, base.*, size.control-md and tag.sky, tag.mint, tag.cream, tag.lagoon, tag.lavender, tag.peach and tag.pippin instead.
+
 ## 3.18.0 (2026-12-08)
 
 ### 🚀 Features

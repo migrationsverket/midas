@@ -1,3 +1,36 @@
+# 3.0.0 (2026-12-14)
+
+### 🚀 Features
+
+- **components,table-styles:** follow LucideProvider ([d991934d838](https://github.com/migrationsverket/midas/commit/d991934d838))
+- ⚠️  **components,layout,table-styles:** use peer dependencies ([87f2cc93938](https://github.com/migrationsverket/midas/commit/87f2cc93938))
+
+### 🩹 Fixes
+
+- **table-styles:** keep the pagination selects as wide as their content ([d56542d3459](https://github.com/migrationsverket/midas/commit/d56542d3459))
+
+### 📖 Documentation changes
+
+- install, Lucide and v18 migration guides ([ae80ca33696](https://github.com/migrationsverket/midas/commit/ae80ca33696))
+
+### 🔧 Maintenance
+
+- **components,datepicker-styles,select-styles,table-styles:** accept theme 4 alongside theme 3 ([a44d925ab73](https://github.com/migrationsverket/midas/commit/a44d925ab73))
+
+### ⚠️  Breaking Changes
+
+- **components,layout,table-styles:** use peer dependencies  ([87f2cc93938](https://github.com/migrationsverket/midas/commit/87f2cc93938))
+  react-aria-components, react-aria, react-stately and
+  lucide-react are peer dependencies, and @midas-ds/layout and
+  @midas-ds/table-styles peer on @midas-ds/components. Install them in the
+  app, keep the three React Aria packages on the same release, and update
+  lucide-react to 1.x. See /get-started/upgrade-to-v18.
+
+### 🧱 Updated Dependencies
+
+- Updated components to 18.0.0
+- Updated theme to 4.0.0
+
 ## 2.2.32 (2026-12-09)
 
 ### 🧱 Updated Dependencies

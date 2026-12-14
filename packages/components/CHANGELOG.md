@@ -1,3 +1,90 @@
+# 18.0.0 (2026-12-14)
+
+### 🚀 Features
+
+- **components,combobox:** add multi select ([f5294d9cd27](https://github.com/migrationsverket/midas/commit/f5294d9cd27))
+- ⚠️  **components,layout:** drop wildcard exports ([#1556](https://github.com/migrationsverket/midas/pull/1556))
+- ⚠️  **components,tag:** remove the old color names ([80637a83559](https://github.com/migrationsverket/midas/commit/80637a83559))
+- **components,table-styles:** follow LucideProvider ([d991934d838](https://github.com/migrationsverket/midas/commit/d991934d838))
+- **components:** warn about split React Aria copies ([ed3ffa8510b](https://github.com/migrationsverket/midas/commit/ed3ffa8510b))
+- ⚠️  **components,layout,table-styles:** use peer dependencies ([87f2cc93938](https://github.com/migrationsverket/midas/commit/87f2cc93938))
+- **components,layout:** deprecate the old Layout in favour of @midas-ds/layout ([1c9bc8c1435](https://github.com/migrationsverket/midas/commit/1c9bc8c1435))
+- ⚠️  **components,tag:** remove dismissable, type and the automatic TagList ([35c17992690](https://github.com/migrationsverket/midas/commit/35c17992690))
+- ⚠️  **components,button,popover,radio:** remove the old props type aliases ([3147faf844b](https://github.com/migrationsverket/midas/commit/3147faf844b))
+- ⚠️  **components,color-scheme-switch:** remove defaultValue ([dd209ead0bc](https://github.com/migrationsverket/midas/commit/dd209ead0bc))
+- ⚠️  **components,search-field:** remove the built-in submit button ([7c2189c69c2](https://github.com/migrationsverket/midas/commit/7c2189c69c2))
+- ⚠️  **components,accordion:** remove hasBackground ([893ba54a92c](https://github.com/migrationsverket/midas/commit/893ba54a92c))
+- ⚠️  **components,card:** remove CardActionArea ([f96e75a5558](https://github.com/migrationsverket/midas/commit/f96e75a5558))
+
+### 🩹 Fixes
+
+- **components,combobox:** keep tags when read-only ([90fbca13717](https://github.com/migrationsverket/midas/commit/90fbca13717))
+- **components,list-box:** keep the popover in line with its trigger at the viewport edge ([ef59f06c898](https://github.com/migrationsverket/midas/commit/ef59f06c898))
+- ⚠️  **components,search-field:** fill the width like the other fields ([163496077a3](https://github.com/migrationsverket/midas/commit/163496077a3))
+- ⚠️  **components,date-picker:** fill the width like the other fields ([b7eabe38702](https://github.com/migrationsverket/midas/commit/b7eabe38702))
+- ⚠️  **components,combobox:** fill the width like the other fields ([e6cd3571e2a](https://github.com/migrationsverket/midas/commit/e6cd3571e2a))
+- **components,select:** show the whole placeholder and value when the Select is narrow ([d94f36a3b43](https://github.com/migrationsverket/midas/commit/d94f36a3b43))
+- ⚠️  **components,select:** fill the width like the other fields ([5acfef39e05](https://github.com/migrationsverket/midas/commit/5acfef39e05))
+- ⚠️  **components,combobox:** pass items to React Aria so controlled lists are not filtered ([4c547b148ee](https://github.com/migrationsverket/midas/commit/4c547b148ee))
+
+### 🏭 Refactoring
+
+- **components,select:** move SelectionMode to the common types ([650de8ef34d](https://github.com/migrationsverket/midas/commit/650de8ef34d))
+- **components,tag:** simplify selecting the color class ([41b56a44c0c](https://github.com/migrationsverket/midas/commit/41b56a44c0c))
+- **components,clear-button:** use a plain function instead of React.FC ([ae3a1b4cb62](https://github.com/migrationsverket/midas/commit/ae3a1b4cb62))
+
+### 📖 Documentation changes
+
+- install, Lucide and v18 migration guides ([ae80ca33696](https://github.com/migrationsverket/midas/commit/ae80ca33696))
+
+### 🔧 Maintenance
+
+- **components,datepicker-styles,select-styles,table-styles:** accept theme 4 alongside theme 3 ([a44d925ab73](https://github.com/migrationsverket/midas/commit/a44d925ab73))
+
+### 🧪 Tests updated
+
+- update visual regression screenshots ([e7bcd64cd03](https://github.com/migrationsverket/midas/commit/e7bcd64cd03))
+- update visual regression screenshots ([5768c66b908](https://github.com/migrationsverket/midas/commit/5768c66b908))
+- **components,button:** check that the explanation closes on Escape ([983362672f7](https://github.com/migrationsverket/midas/commit/983362672f7))
+
+### ⚠️  Breaking Changes
+
+- **components,search-field:** fill the width like the other fields  ([163496077a3](https://github.com/migrationsverket/midas/commit/163496077a3))
+  SearchField now fills its container (width: 100%) like TextField and Select. A SearchField in a flex row that should stay as wide as its content needs width: auto.
+- **components,date-picker:** fill the width like the other fields  ([b7eabe38702](https://github.com/migrationsverket/midas/commit/b7eabe38702))
+  DatePicker and DateRangePicker now fill their container (width: 100%) like TextField and Select. A date picker in a flex row that should stay as wide as its content needs width: auto.
+- **components,combobox:** fill the width like the other fields  ([e6cd3571e2a](https://github.com/migrationsverket/midas/commit/e6cd3571e2a))
+  ComboBox now fills its container (width: 100%) like TextField and Select. A ComboBox in a flex row that should stay as wide as its content needs width: auto.
+- **components,layout:** drop wildcard exports  ([#1556](https://github.com/migrationsverket/midas/pull/1556))
+- **components,tag:** remove the old color names  ([80637a83559](https://github.com/migrationsverket/midas/commit/80637a83559))
+  Tag no longer accepts blue, green, yellow, lagoonblue, purple, orange and red. Use sky, mint, cream, lagoon, lavender, peach and pippin.
+- **components,layout,table-styles:** use peer dependencies  ([87f2cc93938](https://github.com/migrationsverket/midas/commit/87f2cc93938))
+  react-aria-components, react-aria, react-stately and
+  lucide-react are peer dependencies, and @midas-ds/layout and
+  @midas-ds/table-styles peer on @midas-ds/components. Install them in the
+  app, keep the three React Aria packages on the same release, and update
+  lucide-react to 1.x. See /get-started/upgrade-to-v18.
+- **components,select:** fill the width like the other fields  ([5acfef39e05](https://github.com/migrationsverket/midas/commit/5acfef39e05))
+  Select now fills its container (width: 100%) like TextField and ComboBox. A Select in a flex row that should stay as wide as its content needs width: auto.
+- **components,tag:** remove dismissable, type and the automatic TagList  ([35c17992690](https://github.com/migrationsverket/midas/commit/35c17992690))
+  Tag no longer accepts dismissable and type, use isDismissable and color instead. TagGroup no longer wraps its children in a TagList, add the TagList yourself.
+- **components,button,popover,radio:** remove the old props type aliases  ([3147faf844b](https://github.com/migrationsverket/midas/commit/3147faf844b))
+  MidasButton, MidasPopoverProps and MVDSRadioGroupProps are removed. Use ButtonProps, PopoverProps and RadioGroupProps instead.
+- **components,color-scheme-switch:** remove defaultValue  ([dd209ead0bc](https://github.com/migrationsverket/midas/commit/dd209ead0bc))
+  ColorSchemeSwitch no longer accepts defaultValue. Use defaultScheme with a single value instead of a Set.
+- **components,search-field:** remove the built-in submit button  ([7c2189c69c2](https://github.com/migrationsverket/midas/commit/7c2189c69c2))
+  SearchField no longer renders a submit button, and showButton and buttonText are removed. Enter still calls onSubmit. Compose your own Button next to the field if you need one.
+- **components,accordion:** remove hasBackground  ([893ba54a92c](https://github.com/migrationsverket/midas/commit/893ba54a92c))
+  AccordionItem no longer accepts hasBackground. Use contentBackground='inherit' instead of hasBackground={false}, and remove hasBackground otherwise.
+- **components,card:** remove CardActionArea  ([f96e75a5558](https://github.com/migrationsverket/midas/commit/f96e75a5558))
+  CardActionArea is removed. Use CardActions with one or more buttons, or CardLink if the whole card should be a link.
+- **components,combobox:** pass items to React Aria so controlled lists are not filtered  ([4c547b148ee](https://github.com/migrationsverket/midas/commit/4c547b148ee))
+  items are no longer filtered by the search text. Use defaultItems for a static list that should be filtered.
+
+### 🧱 Updated Dependencies
+
+- Updated theme to 4.0.0
+
 ## 17.43.0 (2026-12-09)
 
 ### 🚀 Features

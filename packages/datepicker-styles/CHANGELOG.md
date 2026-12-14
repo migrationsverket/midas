@@ -1,3 +1,30 @@
+# 1.0.0 (2026-12-14)
+
+### 🩹 Fixes
+
+- **datepicker-styles:** name the story helper a fixture so the singleton check skips it ([e253de8c24d](https://github.com/migrationsverket/midas/commit/e253de8c24d))
+- **datepicker-styles,select-styles:** range for theme ([4efeb76ce65](https://github.com/migrationsverket/midas/commit/4efeb76ce65))
+
+### 🏭 Refactoring
+
+- **datepicker-styles:** use size.control-md instead of the deprecated size.control-sm ([4ed7af63dbc](https://github.com/migrationsverket/midas/commit/4ed7af63dbc))
+
+### 🔧 Maintenance
+
+- ⚠️  **datepicker-styles,layout:** release as 1.0.0 ([fcc6655a2f0](https://github.com/migrationsverket/midas/commit/fcc6655a2f0))
+- **components,datepicker-styles,select-styles,table-styles:** accept theme 4 alongside theme 3 ([a44d925ab73](https://github.com/migrationsverket/midas/commit/a44d925ab73))
+
+### ⚠️  Breaking Changes
+
+- **datepicker-styles,layout:** release as 1.0.0  ([fcc6655a2f0](https://github.com/migrationsverket/midas/commit/fcc6655a2f0))
+  @midas-ds/layout and @midas-ds/datepicker-styles
+  are released as 1.0.0. Their public API now follows semver, so
+  future breaking changes bump the major version.
+
+### 🧱 Updated Dependencies
+
+- Updated theme to 4.0.0
+
 ## 0.3.9 (2026-12-08)
 
 ### 🧱 Updated Dependencies

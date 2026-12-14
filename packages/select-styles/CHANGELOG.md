@@ -1,3 +1,17 @@
+## 1.1.80 (2026-12-14)
+
+### 🩹 Fixes
+
+- **datepicker-styles,select-styles:** range for theme ([4efeb76ce65](https://github.com/migrationsverket/midas/commit/4efeb76ce65))
+
+### 🔧 Maintenance
+
+- **components,datepicker-styles,select-styles,table-styles:** accept theme 4 alongside theme 3 ([a44d925ab73](https://github.com/migrationsverket/midas/commit/a44d925ab73))
+
+### 🧱 Updated Dependencies
+
+- Updated theme to 4.0.0
+
 ## 1.1.79 (2026-12-08)
 
 ### 🧱 Updated Dependencies
