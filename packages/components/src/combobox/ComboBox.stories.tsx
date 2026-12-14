@@ -204,7 +204,7 @@ export const AsynchronousLoadingWithEmptyMessage: Story = {
         {...args}
         inputValue={list.filterText}
         onInputChange={list.setFilterText}
-        defaultFilter={() => true}
+        items={list.items}
       >
         <Collection items={list.items}>
           {item => (
@@ -290,7 +290,7 @@ export const InfiniteScroll: Story = {
         {...args}
         inputValue={list.filterText}
         onInputChange={list.setFilterText}
-        defaultFilter={() => true}
+        items={list.items}
       >
         <Collection items={list.items}>
           {item => (
