@@ -15,6 +15,9 @@ export interface MidasHeader {
   headerChildren?: React.ReactNode
 }
 
+/**
+ * @deprecated since v18.0.0 Use `@midas-ds/layout` instead, see https://designsystem.migrationsverket.se/components/layout/migration
+ */
 export const Header: React.FC = () => {
   const {
     title,

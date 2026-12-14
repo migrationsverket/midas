@@ -5,6 +5,8 @@ import React from 'react'
 import { useAsyncList } from 'react-stately'
 import { Collection } from '../aria'
 import { ComboBox } from './ComboBox'
+import type { SelectionMode } from '../common/types'
+import { childrenSource } from '../utils/childrenSource'
 import {
   ListBoxHeader,
   ListBoxItem,
@@ -16,57 +18,50 @@ type Item = (typeof options)[0]
 
 type Section = (typeof optionsWithSections)[0]
 
-type Story<T extends object = Item> = StoryObj<typeof ComboBox<T>>
+type Story<
+  T extends object = Item,
+  M extends SelectionMode = 'single',
+> = StoryObj<typeof ComboBox<T, M>>
+
+const sectionsSource = childrenSource(
+  'ComboBox',
+  `{section => (
+  <ListBoxSection id={section.name}>
+    <ListBoxHeader>{section.name}</ListBoxHeader>
+    <Collection items={section.children}>
+      {item => <ListBoxItem id={item.id}>{item.name}</ListBoxItem>}
+    </Collection>
+  </ListBoxSection>
+)}`,
+)
 
 export default {
   component: ComboBox,
   title: 'Components/ComboBox',
   tags: ['autodocs'],
+  parameters: childrenSource(
+    'ComboBox',
+    '{item => <ListBoxItem>{item.name}</ListBoxItem>}',
+  ),
   args: {
-    label: 'Etikett',
-    placeholder: 'Placeholder',
-    description: 'Beskrivning',
+    children: item => <ListBoxItem>{item.name}</ListBoxItem>,
+    className: 'test',
+    description: 'Description',
     errorMessage: 'Fel!',
     errorPosition: 'top',
+    defaultItems: options,
+    label: 'Välj en frukt',
+    placeholder: 'Välj eller sök frukt',
     size: 'large',
   },
-  argTypes: {
-    placeholder: { control: 'text' },
-  },
-  render: args => (
-    <ComboBox {...args}>
-      <ListBoxItem id='apple'>Apple</ListBoxItem>
-      <ListBoxItem id='lemon'>Lemon</ListBoxItem>
-    </ComboBox>
-  ),
 } satisfies Meta<typeof ComboBox<Item>>
 
-export const Primary: Story = {
-  args: {
-    placeholder: 'Välj eller sök frukt',
-    label: 'Välj en frukt',
-    description: 'Description',
-    className: 'test',
-  },
-  render: args => (
-    <ComboBox
-      data-testid='test'
-      defaultItems={options}
-      {...args}
-    >
-      {item => <ListBoxItem>{item.name}</ListBoxItem>}
-    </ComboBox>
-  ),
-}
+export const Primary: Story = {}
 
 export const Invalid: Story = {
   args: {
     isInvalid: true,
   },
-}
-
-export const DS1253: Story = {
-  tags: ['!dev', '!autodocs', '!snapshot'],
 }
 
 export const MediumSizeInvalid: Story = {
@@ -104,97 +99,74 @@ export const Disabled: Story = {
 export const ReadOnly: Story = {
   args: {
     isReadOnly: true,
-    defaultSelectedKey: 'lemon',
+    defaultSelectedKey: options[0].id,
   },
-}
-
-export const Required: Story = {
-  args: {
-    'aria-label': 'test',
-    isRequired: true,
-  },
-  tags: ['!dev', '!autodocs', '!snapshot'],
-  render: args => (
-    <form>
-      <ComboBox {...args}>
-        <ListBoxItem>Hej</ListBoxItem>
-      </ComboBox>
-      <button type='submit'>Submit</button>
-    </form>
-  ),
 }
 
 // The generic type is infered from the items prop in real life
 export const Sectioned: Story<Section> = {
+  parameters: sectionsSource,
   args: {
-    placeholder: 'Välj eller sök frukt',
-    label: 'Välj en frukt',
-    description: 'Description',
     className: 'test',
     defaultItems: optionsWithSections,
+    children: section => (
+      <ListBoxSection id={section.name}>
+        <ListBoxHeader>{section.name}</ListBoxHeader>
+        <Collection items={section.children}>
+          {item => <ListBoxItem id={item.id}>{item.name}</ListBoxItem>}
+        </Collection>
+      </ListBoxSection>
+    ),
   },
-  render: args => (
-    <ComboBox {...args}>
-      {section => (
-        <ListBoxSection id={section.name}>
-          <ListBoxHeader>{section.name}</ListBoxHeader>
-          <Collection items={section.children}>
-            {item => <ListBoxItem id={item.id}>{item.name}</ListBoxItem>}
-          </Collection>
-        </ListBoxSection>
-      )}
-    </ComboBox>
-  ),
+}
+
+export const Multiple: Story<Item, 'multiple'> = {
+  args: {
+    selectionMode: 'multiple',
+  },
+}
+
+export const MultipleDefaultValue: Story<Item, 'multiple'> = {
+  args: {
+    ...Multiple.args,
+    description: 'Ananas och Kiwi är förvalda',
+    defaultValue: ['ananas', 'kiwi'],
+  },
+}
+
+export const MultipleReadOnly: Story<Item, 'multiple'> = {
+  args: {
+    ...Multiple.args,
+    description: 'Ananas och Kiwi är förvalda, skrivskyddad',
+    defaultValue: ['ananas', 'kiwi'],
+    isReadOnly: true,
+  },
+}
+
+export const MultipleAllSelected: Story<Item, 'multiple'> = {
+  args: {
+    ...Multiple.args,
+    description: 'Alla alternativ är valda',
+    defaultValue: options.map(({ id }) => id),
+  },
+}
+
+export const MultipleWithSections: Story<Section, 'multiple'> = {
+  parameters: sectionsSource,
+  args: {
+    selectionMode: 'multiple',
+    defaultItems: optionsWithSections,
+    children: Sectioned.args?.children,
+  },
 }
 
 export const NotVirtualized: Story<Section> = {
   tags: ['!autodocs', '!snapshot'],
+  parameters: sectionsSource,
   args: {
     ...Sectioned.args,
     listBoxProps: { virtualized: false },
-  },
-  render: args => (
-    <ComboBox {...args}>
-      {section => (
-        <ListBoxSection id={section.name}>
-          <ListBoxHeader>{section.name}</ListBoxHeader>
-          <Collection items={section.children}>
-            {item => <ListBoxItem id={item.id}>{item.name}</ListBoxItem>}
-          </Collection>
-        </ListBoxSection>
-      )}
-    </ComboBox>
-  ),
-}
-
-export const PerformanceTest: Story = {
-  tags: ['!dev', '!autodocs'],
-  render: args => {
-    const [numberOfItems, setNumberOfItems] = React.useState(25)
-
-    const items = [...Array(numberOfItems).keys()].map(n => ({
-      name: n.toString(),
-      id: n,
-    }))
-
-    return (
-      <>
-        <label>
-          Adjust load
-          <input
-            type='number'
-            step={25}
-            value={numberOfItems}
-            onChange={e => setNumberOfItems(parseInt(e.target.value))}
-          />
-        </label>
-        <ComboBox {...args}>
-          {items.map(({ name, id }) => (
-            <ListBoxItem key={id}>{name}</ListBoxItem>
-          ))}
-        </ComboBox>
-      </>
-    )
+    children: Sectioned.args?.children,
   },
 }
 
@@ -204,6 +176,7 @@ export const AsynchronousLoadingWithEmptyMessage: Story = {
     placeholder: 'Välj eller sök karaktär',
     description: 'Anropar ett externt API',
     allowsEmptyCollection: true,
+    defaultItems: undefined,
   },
   render: args => {
     const list = useAsyncList<Item>({
@@ -259,9 +232,9 @@ const searchMunicipalities = (query: string) =>
     ),
   )
 
-/** The server has already filtered the items, so the ComboBox's own
- * filtering is turned off with `defaultFilter`. Search for "128" to find
- * items whose label doesn't contain the search text */
+/** The server has already filtered the items, and `items` are never
+ * filtered by the ComboBox. Search for "128" to find items whose label
+ * doesn't contain the search text */
 export const ServerSideFiltering: Story<(typeof municipalities)[0]> = {
   tags: ['!snapshot'],
   args: {
@@ -269,6 +242,7 @@ export const ServerSideFiltering: Story<(typeof municipalities)[0]> = {
     description: 'Sök på namn eller kommunkod',
     placeholder: undefined,
     errorMessage: undefined,
+    defaultItems: undefined,
   },
   render: args => {
     const [inputValue, setInputValue] = React.useState('')
@@ -278,11 +252,9 @@ export const ServerSideFiltering: Story<(typeof municipalities)[0]> = {
         {...args}
         inputValue={inputValue}
         onInputChange={setInputValue}
-        defaultFilter={() => true}
+        items={searchMunicipalities(inputValue)}
       >
-        <Collection items={searchMunicipalities(inputValue)}>
-          {municipality => <ListBoxItem>{municipality.name}</ListBoxItem>}
-        </Collection>
+        {municipality => <ListBoxItem>{municipality.name}</ListBoxItem>}
       </ComboBox>
     )
   },
@@ -344,6 +316,70 @@ export const WithHelpPopover: Story = {
   },
 }
 
+// Hidden stories
+
+export const PerformanceTest: Story = {
+  tags: ['!dev', '!autodocs'],
+  render: args => {
+    const [numberOfItems, setNumberOfItems] = React.useState(25)
+
+    const items = [...Array(numberOfItems).keys()].map(n => ({
+      name: n.toString(),
+      id: n,
+    }))
+
+    return (
+      <>
+        <label>
+          Adjust load
+          <input
+            type='number'
+            step={25}
+            value={numberOfItems}
+            onChange={e => setNumberOfItems(parseInt(e.target.value))}
+          />
+        </label>
+        <ComboBox {...args}>
+          {items.map(({ name, id }) => (
+            <ListBoxItem key={id}>{name}</ListBoxItem>
+          ))}
+        </ComboBox>
+      </>
+    )
+  },
+}
+
+export const Required: Story = {
+  args: {
+    'aria-label': 'test',
+    isRequired: true,
+  },
+  tags: ['!dev', '!autodocs', '!snapshot'],
+  decorators: Component => (
+    <form>
+      <Component />
+      <button type='submit'>Submit</button>
+    </form>
+  ),
+}
+
+export const MultipleRequired: Story<Item, 'multiple'> = {
+  tags: ['!dev', '!autodocs', '!snapshot'],
+  args: {
+    'aria-label': 'test',
+    selectionMode: 'multiple',
+    isRequired: true,
+
+    defaultValue: ['ananas', 'kiwi'],
+  },
+  decorators: Component => (
+    <form onSubmit={e => e.preventDefault()}>
+      <Component />
+      <button type='submit'>Submit</button>
+    </form>
+  ),
+}
+
 /** Shown on the components index in the docs, hidden from Storybook */
 export const Preview: Story = {
   ...Primary,
@@ -353,4 +389,16 @@ export const Preview: Story = {
     placeholder: 'Sök eller välj land',
     description: 'Börja skriva för att söka',
   },
+}
+
+/** Fills the width in a container that sizes to its content, like a row of
+ * filters, the same way as the other fields */
+export const InFlexRow: Story = {
+  decorators: [
+    Story => (
+      <div style={{ display: 'flex' }}>
+        <Story />
+      </div>
+    ),
+  ],
 }

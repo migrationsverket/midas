@@ -3,15 +3,18 @@
 import clsx from 'clsx'
 import { Button, useLocalizedStringFormatter } from '@midas-ds/components'
 import { X } from 'lucide-react'
-import { useControlledState } from '@react-stately/utils'
+import { useControlledState } from 'react-stately/useControlledState'
 import { type PressEvent } from 'react-aria-components'
 import { AnimationEvent, forwardRef, ReactNode, useEffect, useRef } from 'react'
+import { filterDOMProps } from 'react-aria/filterDOMProps'
+import { useObjectRef } from 'react-aria/useObjectRef'
+// Not public API: React Aria uses these for its own overlays and has no public
+// entry point for them. The old @react-aria/utils package re-exports the same
+// path. Panel's animation tests catch it if a React Aria release moves them
 import {
-  filterDOMProps,
   useEnterAnimation,
   useExitAnimation,
-  useObjectRef,
-} from '@react-aria/utils'
+} from 'react-aria/private/utils/animation'
 import { PanelBody, PanelBodyProps } from './panel-body'
 import { PanelContent } from './panel-content'
 import { PanelHeader } from './panel-header'

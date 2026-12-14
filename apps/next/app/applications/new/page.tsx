@@ -72,7 +72,7 @@ export default function NewApplication() {
             label='Country of citizenship'
             isRequired
             onSelectionChange={key => setCountry(key as string)}
-            items={COUNTRIES}
+            defaultItems={COUNTRIES}
             popover={{ children: 'If you hold dual citizenship, enter the country whose passport you will use for travel to Sweden.' }}
           >
             {item => <ListBoxItem id={item.id}>{item.name}</ListBoxItem>}

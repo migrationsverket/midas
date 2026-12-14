@@ -34,6 +34,10 @@ export default defineConfig([
           ignoredDependencies: [
             // peer dependencies
             'react-dom',
+            // The peer range is the next major of @midas-ds/components, which
+            // the workspace only reaches when it's released. The dependency
+            // policy test and check-bundled-dependencies cover the declaration
+            '@midas-ds/components',
           ],
           includeTransitiveDependencies: false,
           ignoredFiles: [

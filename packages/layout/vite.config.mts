@@ -7,6 +7,8 @@ import { libInjectCss } from 'vite-plugin-lib-inject-css'
 import { globSync } from 'glob'
 import { fileURLToPath } from 'node:url'
 import preserveUseClientDirective from 'rollup-plugin-preserve-use-client'
+import { externalsFrom } from '../../tools/dependency-policy/src/externals'
+import manifest from './package.json' with { type: 'json' }
 
 const root = import.meta.dirname
 const src = resolve(root, 'src')
@@ -67,17 +69,7 @@ export default defineConfig({
       transformMixedEsModules: true,
     },
     rolldownOptions: {
-      external: [
-        '@midas-ds/components',
-        '@react-aria/utils',
-        '@react-stately/utils',
-        'clsx',
-        'lucide-react',
-        'react-aria-components',
-        'react-dom',
-        'react',
-        'react/jsx-runtime',
-      ],
+      external: externalsFrom(manifest),
       output: {
         assetFileNames: 'assets/[name][extname]',
         entryFileNames: '[name].js',

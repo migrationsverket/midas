@@ -18,10 +18,10 @@ export const typeLabels: Record<ApplicationType, string> = {
   family: 'Family reunification',
 }
 
-export const statusColor: Record<ApplicationStatus, 'yellow' | 'green' | 'red'> = {
-  pending: 'yellow',
-  approved: 'green',
-  rejected: 'red',
+export const statusColor: Record<ApplicationStatus, 'cream' | 'mint' | 'pippin'> = {
+  pending: 'cream',
+  approved: 'mint',
+  rejected: 'pippin',
 }
 
 export const statusLabel: Record<ApplicationStatus, string> = {

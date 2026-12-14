@@ -4,6 +4,11 @@
   "sourceRoot": "packages/datepicker-styles/src",
   "projectType": "library",
   "tags": [],
+  "release": {
+    "version": {
+      "adjustSemverBumpsForZeroMajorVersion": false
+    }
+  },
   "targets": {
     "build": {
       "dependsOn": ["^build"]

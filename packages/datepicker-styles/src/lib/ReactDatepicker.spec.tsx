@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { page, server, userEvent } from 'vitest/browser'
-import { BasicDatePicker, MonthPicker } from './ReactDatepicker'
+import { BasicDatePicker, MonthPicker } from './ReactDatepicker.fixtures'
 
 // react-datepicker.css restyles markup react-datepicker generates itself, so
 // this renders the real picker via the shared fixtures and asserts on the

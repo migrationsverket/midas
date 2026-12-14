@@ -32,20 +32,18 @@
   },
   "exports": {
     ".": "./index.js",
-    "./default.css": "./assets/default.css",
-    "./*/index.js": "./*/index.js",
-    "./*": "./*/index.js"
+    "./default.css": "./assets/default.css"
   },
   "peerDependencies": {
+    "@midas-ds/components": "^18.0.0",
     "react": "^18.3.1 || ^19.0.0",
-    "react-dom": "^18.3.1 || ^19.0.0"
+    "react-dom": "^18.3.1 || ^19.0.0",
+    "react-aria-components": "^1.23.0",
+    "react-aria": "^3.54.0",
+    "react-stately": "^3.52.0",
+    "lucide-react": "^1.1.0"
   },
   "dependencies": {
-    "@midas-ds/components": "17.43.0",
-    "@react-aria/utils": "3.34.1",
-    "@react-stately/utils": "3.12.1",
-    "lucide-react": ">=0.563.0 <2.0.0",
-    "clsx": "^2.1.1",
-    "react-aria-components": "1.21.1"
+    "clsx": "^2.1.1"
   }
 }

@@ -11,8 +11,9 @@ fungerar komponenterna var för sig men inte tillsammans, och det syns sällan s
 
 Kort sammanfattat:
 
-- Dela `@midas-ds/components`, `react-aria-components`, `react-aria` och `react-stately` som
-  singletons, inte bara `react` och `react-dom`.
+- Dela `@midas-ds/components`, `react-aria-components`, `react-aria`, `react-stately` och
+  `lucide-react` som singletons, inte bara `react` och `react-dom`. Det är samma paket som Midas har som
+  [peer dependencies](/get-started/install#beroenden).
 - Låt bara skalet (värdappen, "host") importera `default.css` och rendera de globala
   leverantörerna: `I18nProvider`, `GlobalToastRegion`, `RouterProvider` och `ColorSchemeSwitch`.
 - Håll alla appar på samma major-version av Midas, och uppdatera skalet först.
@@ -24,8 +25,8 @@ när bara React delas.
 ## Dela Midas som singleton
 
 Midas och React Aria har tillstånd på modulnivå: toast-kön, språkinställning, routing och
-hantering av fokus och overlays. Varje kopia av paketen på sidan får sitt eget tillstånd. Därför
-måste alla appar använda samma kopia.
+hantering av fokus och overlays. Lucide har `LucideProvider`. Varje kopia av paketen på sidan får sitt
+eget tillstånd. Därför måste alla appar använda samma kopia.
 
 ```ts title="vite.config.ts (alla appar, både skal och remotes)"
 import { federation } from '@module-federation/vite'
@@ -40,10 +41,11 @@ export default defineConfig({
         react: singleton('^19.0.0'),
         'react-dom': singleton('^19.0.0'),
         'react/jsx-runtime': singleton('^19.0.0'),
-        '@midas-ds/components': singleton('^17.0.0'),
-        'react-aria-components': singleton('^1.0.0'),
-        'react-aria': singleton('^3.0.0'),
-        'react-stately': singleton('^3.0.0'),
+        '@midas-ds/components': singleton('^18.0.0'),
+        'react-aria-components': singleton('^1.23.0'),
+        'react-aria': singleton('^3.54.0'),
+        'react-stately': singleton('^3.52.0'),
+        'lucide-react': singleton('^1.1.0'),
       },
     }),
   ],
@@ -52,12 +54,16 @@ export default defineConfig({
 
 `shared` ser likadan ut med `@module-federation/enhanced` för webpack och Rspack.
 
-Använder ni `@midas-ds/layout` delar ni även det på samma sätt.
+Använder ni `@midas-ds/layout` eller `@midas-ds/table-styles` delar ni även dem på samma sätt.
+
+Ange samma intervall som Midas har för sina peer dependencies, se tabellen under
+[Beroenden](/get-started/install#beroenden). Låt alla appar lista `react-aria-components`, `react-aria` och
+`react-stately` med versioner från samma release.
 
 ### Varför `requiredVersion`?
 
 Utan `requiredVersion` hämtar Module Federation versionen från appens `package.json`. Har en app
-låst Midas till exakt `17.20.0` kräver den exakt den versionen, och ni får en varning i konsolen
+låst Midas till exakt `18.0.0` kräver den exakt den versionen, och ni får en varning i konsolen
 när en annan version används. Med `strictVersion` slutar appen fungera. Ange därför ett intervall
 på major-nivå.
 
@@ -78,7 +84,7 @@ När det finns flera kopior av `@midas-ds/components` på sidan varnar Midas i k
 utveckling:
 
 ```
-Several copies of @midas-ds/components are running on this page (17.38.0 and 17.20.0). ...
+Several copies of @midas-ds/components are running on this page (18.2.0 and 18.0.0). ...
 ```
 
 Samma varning kan dyka upp utan micro frontends, om pakethanteraren har installerat två
@@ -134,7 +140,7 @@ Rendera följande en gång, i skalet. Remotes som delar Midas med skalet använd
 
 När Midas delas som singleton använder alla appar samma version. Module Federation väljer den
 högsta versionen som finns på sidan, även om den kommer från en remote. En app som är byggd mot
-`17.20.0` kan alltså köras med `17.38.0`.
+`18.0.0` kan alltså köras med `18.2.0`.
 
 Det fungerar inom samma major-version, med ett undantag: design tokens kommer från skalets
 `default.css`. Är skalet äldre än komponenterna saknas tokens som har lagts till senare, och

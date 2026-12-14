@@ -4,15 +4,14 @@ import { page, userEvent } from 'vitest/browser'
 import styles from './SearchField.module.css'
 import * as stories from './SearchField.stories'
 import { render } from '../../test-utils'
-import { I18nProvider } from '../aria'
 
 const {
   Primary,
   CustomValidation,
   Invalid,
-  WithoutButton,
   WithHelpPopover,
   WithLabelAndDescription,
+  InFlexRow,
 } = composeStories(stories)
 
 const handleChange = vi.fn()
@@ -64,63 +63,11 @@ describe('given a primary SearchField', async () => {
   })
 })
 
-describe('given a SearchField with showButton={false}', async () => {
-  it('should not render a submit button', async () => {
-    await render(<WithoutButton />)
+describe('given a SearchField without a value', async () => {
+  it('should not render any button', async () => {
+    await render(<Primary />)
 
     await expect.element(page.getByRole('button')).not.toBeInTheDocument()
-  })
-})
-
-describe('given a SearchField with the default built-in button', async () => {
-  beforeEach(async () => {
-    await render(
-      <Primary
-        onChange={handleChange}
-        onSubmit={handleSubmit}
-      />,
-    )
-
-    await userEvent.tab()
-    await userEvent.keyboard('hello')
-  })
-
-  afterEach(() => {
-    vi.resetAllMocks()
-  })
-
-  it('should be possible to submit a search string using the mouse', async () => {
-    await userEvent.click(page.getByRole('button').last())
-
-    expect(handleChange).toHaveBeenCalledWith('hello')
-    expect(handleSubmit).toHaveBeenCalledWith('hello')
-  })
-
-  it('should not include the submit button in the tab order', async () => {
-    await userEvent.tab()
-
-    await expect.element(page.getByRole('searchbox')).not.toHaveFocus()
-
-    expect(handleSubmit).not.toHaveBeenCalled()
-  })
-})
-
-describe('given a SearchField with only buttonText set (backward compat)', async () => {
-  afterEach(() => {
-    vi.resetAllMocks()
-  })
-
-  it('should show the button when only buttonText is passed', async () => {
-    await render(
-      <Primary
-        buttonText='Find'
-        onSubmit={handleSubmit}
-      />,
-    )
-
-    await expect
-      .element(page.getByRole('button', { name: 'Find' }))
-      .toBeInTheDocument()
   })
 })
 
@@ -221,26 +168,6 @@ describe('given a SearchField with onSubmit inside a <form>', async () => {
     await userEvent.tab()
     await userEvent.keyboard('hello')
     await userEvent.keyboard('[Enter]')
-
-    expect(handleSubmit).toHaveBeenCalledWith('hello')
-    expect(handleFormSubmit).not.toHaveBeenCalled()
-  })
-
-  it('should fire onSubmit and NOT submit the form when the search button is clicked', async () => {
-    await render(
-      <form
-        onSubmit={e => {
-          e.preventDefault()
-          handleFormSubmit()
-        }}
-      >
-        <Primary onSubmit={handleSubmit} />
-      </form>,
-    )
-
-    await userEvent.tab()
-    await userEvent.keyboard('hello')
-    await userEvent.click(page.getByRole('button').last())
 
     expect(handleSubmit).toHaveBeenCalledWith('hello')
     expect(handleFormSubmit).not.toHaveBeenCalled()
@@ -351,44 +278,6 @@ describe('given a SearchField without onSubmit inside a <form>', async () => {
 
     expect(handleFormSubmit).not.toHaveBeenCalled()
   })
-
-  it('should submit the form on Enter when showButton is false', async () => {
-    await render(
-      <form
-        onSubmit={e => {
-          e.preventDefault()
-          handleFormSubmit()
-        }}
-      >
-        <Primary showButton={false} />
-      </form>,
-    )
-
-    await userEvent.tab()
-    await userEvent.keyboard('hello')
-    await userEvent.keyboard('[Enter]')
-
-    expect(handleFormSubmit).toHaveBeenCalledOnce()
-  })
-
-  it('should NOT submit the form when the search button is clicked (type=button)', async () => {
-    await render(
-      <form
-        onSubmit={e => {
-          e.preventDefault()
-          handleFormSubmit()
-        }}
-      >
-        <Primary />
-      </form>,
-    )
-
-    await userEvent.tab()
-    await userEvent.keyboard('hello')
-    await userEvent.click(page.getByRole('button').last())
-
-    expect(handleFormSubmit).not.toHaveBeenCalled()
-  })
 })
 
 describe('given a SearchField without onSubmit outside a <form>', async () => {
@@ -461,18 +350,6 @@ describe('given a SearchField without a label', async () => {
   })
 })
 
-describe('given a Swedish locale', async () => {
-  it('renders the default submit button with Swedish text', async () => {
-    const { container } = await render(
-      <I18nProvider locale='sv'>
-        <Primary />
-      </I18nProvider>,
-    )
-
-    expect(container.innerHTML).toContain('Sök')
-  })
-})
-
 describe('given a SearchField with a help popover', async () => {
   it('should render the popover trigger', async () => {
     const { getByRole } = await render(<WithHelpPopover />)
@@ -486,5 +363,18 @@ describe('given a SearchField with a help popover', async () => {
     const { getByRole } = await render(<WithHelpPopover />)
     await userEvent.tab()
     await expect.element(getByRole('button').first()).toHaveFocus()
+  })
+})
+
+describe('given a SearchField in a flex row', async () => {
+  it('should fill the width, like the other fields', async () => {
+    const { container } = await render(
+      <div style={{ width: 400 }}>
+        <InFlexRow />
+      </div>,
+    )
+
+    const field = container.querySelector(`.${styles.container}`) as HTMLElement
+    expect(field.getBoundingClientRect().width).toBe(400)
   })
 })

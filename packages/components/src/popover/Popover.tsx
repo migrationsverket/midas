@@ -14,11 +14,6 @@ export interface PopoverProps extends AriaPopoverProps {
   hideArrow?: boolean
 }
 
-/**
- * @deprecated since v17.0.0 please use `PopoverProps` instead
- */
-export type MidasPopoverProps = PopoverProps
-
 export const Popover = forwardRef<HTMLElement, PopoverProps>((props, ref) => {
   const [mergedProps, mergedRef] = useContextProps(props, ref, PopoverContext)
   const { className, hideArrow = false, offset = 4, ...rest } = mergedProps

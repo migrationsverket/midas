@@ -8,7 +8,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import DatePickerV8 from 'react-datepicker-v8'
 import type DatePicker from 'react-datepicker'
-import { BasicDatePicker, MonthPicker } from './ReactDatepicker'
+import { BasicDatePicker, MonthPicker } from './ReactDatepicker.fixtures'
 
 // v8 and v9 share the same props for everything the fixtures use; the cast
 // only bridges the two packages' separate type declarations.

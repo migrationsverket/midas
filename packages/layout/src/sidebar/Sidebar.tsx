@@ -4,8 +4,8 @@ import React, { type CSSProperties } from 'react'
 import clsx from 'clsx'
 import { PanelLeftClose } from 'lucide-react'
 import { Button, useLocalizedStringFormatter } from '@midas-ds/components'
-import { useControlledState } from '@react-stately/utils'
-import { filterDOMProps } from '@react-aria/utils'
+import { useControlledState } from 'react-stately/useControlledState'
+import { filterDOMProps } from 'react-aria/filterDOMProps'
 import {
   PanelBody,
   PanelBodyProps,

@@ -18,20 +18,17 @@
   font-size: var(--midas-typography-font-size-20);
   line-height: var(--midas-typography-line-height-20);
 
-  &.sky,
-  &.blue {
+  &.sky {
     background-color: var(--midas-tag-sky-background);
     border-color: var(--midas-tag-sky-border-color);
   }
 
-  &.mint,
-  &.green {
+  &.mint {
     background-color: var(--midas-tag-mint-background);
     border-color: var(--midas-tag-mint-border-color);
   }
 
-  &.cream,
-  &.yellow {
+  &.cream {
     background-color: var(--midas-tag-cream-background);
     border-color: var(--midas-tag-cream-border-color);
   }
@@ -41,26 +38,22 @@
     border-color: var(--midas-tag-teal-border-color);
   }
 
-  &.lagoon,
-  &.lagoonblue {
+  &.lagoon {
     background-color: var(--midas-tag-lagoon-background);
     border-color: var(--midas-tag-lagoon-border-color);
   }
 
-  &.lavender,
-  &.purple {
+  &.lavender {
     background-color: var(--midas-tag-lavender-background);
     border-color: var(--midas-tag-lavender-border-color);
   }
 
-  &.peach,
-  &.orange {
+  &.peach {
     background-color: var(--midas-tag-peach-background);
     border-color: var(--midas-tag-peach-border-color);
   }
 
-  &.pippin,
-  &.red {
+  &.pippin {
     background-color: var(--midas-tag-pippin-background);
     border-color: var(--midas-tag-pippin-border-color);
   }

@@ -38,13 +38,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           <AppLayoutProvider>
             <Layout>
               <Header data-debug='Header'>
-                <MobileMenu title='Next App'>
-                  <SidebarNavigation />
-                </MobileMenu>
                 <Link href='/'>
                   <Logo />
                 </Link>
                 <AppHeaderActions />
+                <MobileMenu title='Next App'>
+                  <SidebarNavigation />
+                </MobileMenu>
               </Header>
               <LayoutContent>
                 <Sidebar

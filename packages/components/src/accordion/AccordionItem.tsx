@@ -30,11 +30,6 @@ export interface AccordionItemProps extends DisclosureProps {
    * @default 'neutral'
    **/
   contentBackground?: 'neutral' | 'inherit'
-  /**
-   * Adds a neutral background to the content area. When using `type`, set to `false` to let the status color show through the content area as well.
-   * @deprecated since v17.31.0 Use `contentBackground` instead. `hasBackground={false}` equals `contentBackground="inherit"`.
-   **/
-  hasBackground?: boolean
   isContained?: boolean
   /** Component size when used with `isContained`  (large: height 48px, medium: height 40px)
    *  @default 'large'
@@ -52,8 +47,7 @@ export const AccordionItem = ({
   className,
   headingLevel = 'h2',
   type,
-  contentBackground: contentBackgroundFromProp,
-  hasBackground,
+  contentBackground = 'neutral',
   size = 'large',
   isContained: isContainedFromProp,
   iconAriaLabel,
@@ -62,9 +56,6 @@ export const AccordionItem = ({
   const context = useContext(AccordionContext)
   const isContained = isContainedFromProp ?? context?.isContained ?? false
   const titleIsReactNode = typeof title === 'object'
-  const contentBackground =
-    contentBackgroundFromProp ??
-    (hasBackground === false ? 'inherit' : 'neutral')
 
   useEffect(() => {
     if (type && !isContained) {

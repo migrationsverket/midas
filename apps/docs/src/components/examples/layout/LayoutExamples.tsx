@@ -1,7 +1,6 @@
-import React from 'react'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
-export const BasicExample: React.FC = props => {
+export const BasicExample = () => {
   const layoutExampleUrl = useBaseUrl('/layout-examples/layout')
 
   return (
@@ -15,7 +14,7 @@ export const BasicExample: React.FC = props => {
   )
 }
 
-export const ExternalExample: React.FC = props => {
+export const ExternalExample = () => {
   const layoutExampleUrl = useBaseUrl('/layout-examples/layout-external')
 
   return (

@@ -137,7 +137,7 @@ export default function EditDraft({
             isRequired
             defaultSelectedKey={draft.country || undefined}
             onSelectionChange={key => setCountry(key as string)}
-            items={COUNTRIES}
+            defaultItems={COUNTRIES}
             popover={{
               children:
                 'If you hold dual citizenship, enter the country whose passport you will use for travel to Sweden.',

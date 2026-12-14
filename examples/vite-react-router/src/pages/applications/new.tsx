@@ -141,7 +141,7 @@ function ApplicationsNew() {
         <ComboBox
           label='Country of citizenship'
           isRequired
-          items={countries}
+          defaultItems={countries}
           value={country}
           onChange={setCountry}
           popover={{

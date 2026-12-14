@@ -65,15 +65,15 @@ export default function App() {
   return (
     <Layout>
       <Header>
-        <MobileMenu title='Meny'>
-          <NavigationContent />
-        </MobileMenu>
         <HeaderLogo />
         <HeaderTitle>Mitt system</HeaderTitle>
         <HeaderActions>
           <HeaderAction icon={<Bell />}>Notifieringar</HeaderAction>
           {/* Fler actions */}
         </HeaderActions>
+        <MobileMenu title='Meny'>
+          <NavigationContent />
+        </MobileMenu>
       </Header>
       <LayoutContent>
         <Sidebar title='Navigation'>

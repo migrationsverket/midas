@@ -4,6 +4,10 @@
   display: flex;
   flex-direction: column;
 
+  /* Fills its container like the other fields, also in one that sizes
+   * to its content, such as a flex row */
+  width: 100%;
+
   &[data-disabled] {
     cursor: not-allowed;
   }

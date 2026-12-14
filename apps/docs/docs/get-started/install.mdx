@@ -7,9 +7,13 @@ sidebar_position: 2
 Midas kan installeras och användas i ett React-projekt med en pakethanterare som till exempel npm eller yarn.
 Alla komponenter är inkluderade i ett paket för att underlätta installation och uppdatering av komponentbiblioteket.
 
-```bash npm2yarn
-npm install @midas-ds/components
+```bash
+npm install @midas-ds/components react-aria-components react-aria react-stately lucide-react
 ```
+
+React Aria och Lucide är [peer dependencies](#beroenden): ditt projekt äger dem, och Midas använder samma kopia
+som du. Med npm och pnpm räcker det i och för sig med `npm install @midas-ds/components`, eftersom de installerar
+peer dependencies automatiskt, men vi rekommenderar att du listar dem själv så att du styr versionerna.
 
 ## Snabbstart
 
@@ -76,17 +80,57 @@ Du kan nu använda Midas design tokens som CSS-variabler. Läs mer om våra [tok
 }
 ```
 
-## Headless-bibliotek och andra beroenden
+## Beroenden
 
-Midas bygger på flertalet beroenden som kan vara bra att känna till. Förutom att vara ett komponentbibliotek baserat på React,
-så innehåller Midas även verktyg och bibliotek som underlättar utveckling och säkerställer tillgänglighet.
+Midas bygger på några bibliotek som också ditt projekt använder, direkt eller via Midas:
 
-- [React Aria](https://react-spectrum.adobe.com/react-aria/): Alla komponenter med några få undantag baseras på React Arias bibliotek för att säkerställa tillgänglighet
-  och användarvänlighet. Använder du en komponent från Midas kan det även vara värt att läsa React Arias motsvarande dokumentation.
-  Dessa finns länkade på komponentsidan.
-- [Lucide Icons](https://lucide.dev/): Midas använder Lucide Icons för att tillhandahålla ikoner i komponenter. `lucide-react` är ett
-  beroende till `@midas-ds/components`, `@midas-ds/layout` och `@midas-ds/table-styles` och installeras automatiskt. Midas stöder
-  både `lucide-react` 0.x (från 0.563.0) och 1.x, så använder du Lucide även i din egen applikation delar ni på en och samma kopia.
+- [React Aria](https://react-spectrum.adobe.com/react-aria/): Alla komponenter med några få undantag baseras på
+  React Aria för att säkerställa tillgänglighet och användarvänlighet. Använder du en komponent från Midas kan det
+  även vara värt att läsa React Arias motsvarande dokumentation. Dessa finns länkade på komponentsidan.
+- [Lucide Icons](https://lucide.dev/): Ikonerna i Midas kommer från `lucide-react`, och props som `icon` på
+  `Button` tar emot en Lucide-ikon.
+
+De här paketen får bara finnas i **en kopia** i din app. React Aria håller reda på fokus, overlays, språk och routing,
+och Lucide har `LucideProvider`. Med två kopior slutar komponenterna att fungera tillsammans, utan att något
+felmeddelande visas. Därför är de _peer dependencies_ till Midas: ditt projekt installerar dem, och alla
+Midas-paket använder samma kopia som du.
+
+| Paket                   | Version    | Krävs av                                                             |
+| ----------------------- | ---------- | -------------------------------------------------------------------- |
+| `react`, `react-dom`    | `18`, `19` | Alla paket                                                           |
+| `react-aria-components` | `^1.23.0`  | `@midas-ds/components`, `@midas-ds/layout`, `@midas-ds/table-styles` |
+| `react-aria`            | `^3.54.0`  | `@midas-ds/components`, `@midas-ds/layout`, `@midas-ds/table-styles` |
+| `react-stately`         | `^3.52.0`  | `@midas-ds/components`, `@midas-ds/layout`                           |
+| `lucide-react`          | `^1.1.0`   | `@midas-ds/components`, `@midas-ds/layout`, `@midas-ds/table-styles` |
+| `@midas-ds/components`  | `^18.0.0`  | `@midas-ds/layout`, `@midas-ds/table-styles`                         |
+
+Du kan uppdatera React Aria och Lucide i din egen takt, så länge versionen ligger inom intervallet ovan.
+
+### Håll React Aria-paketen i takt
+
+`react-aria-components` kräver exakt de versioner av `react-aria` och `react-stately` som släpptes samtidigt med den.
+Lista därför antingen alla tre i ditt projekt, med versioner från samma release, eller ingen av dem.
+Listar du bara `react-aria-components` kan pakethanteraren installera en annan version av `react-aria` åt Midas, och
+då finns det två kopior.
+
+Uppdatera dem tillsammans:
+
+```bash
+npm install react-aria-components@latest react-aria@latest react-stately@latest
+```
+
+Om två kopior ändå hamnar i projektet varnar Midas i konsolen under utveckling:
+
+```
+@midas-ds/components and react-aria-components use different copies of react-aria. ...
+```
+
+Kör `npm ls react-aria react-stately` för att se vilka versioner som installerats och varifrån de kommer.
+
+### Yarn
+
+Yarn installerar inte peer dependencies automatiskt. Lägg till dem själv med kommandot ovan, annars varnar Yarn
+och appen kan inte bygga.
 
 ## Rapportera buggar eller förslag till nya features
 
@@ -94,7 +138,8 @@ Hittat en bugg eller förbättringsmöjlighet? Skapa ett [issue på GitHub](http
 
 ## Uppgradera från tidigare version
 
-Senaste ändringar och eventuella instruktioner för migrering hittas på [release notes](/release-notes). Det finns också en
+Senaste ändringar och eventuella instruktioner för migrering hittas på [release notes](/release-notes).
+Uppgraderar du från v17, se [Uppgradera till v18](/get-started/upgrade-to-v18). Det finns också en
 mer detaljerad [changelog](https://github.com/migrationsverket/midas/releases) för varje release.
 
 :::info[Kommande breaking changes i v18]

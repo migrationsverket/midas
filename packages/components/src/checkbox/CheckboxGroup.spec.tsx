@@ -4,7 +4,8 @@ import styles from './Checkbox.module.css'
 import { composeStories } from '@storybook/react-vite'
 import * as stories from './CheckboxGroup.stories'
 import { render } from '../../test-utils'
-import { I18nProvider } from '../aria'
+import { Form, I18nProvider } from '../aria'
+import { Button } from '../button'
 
 const {
   Primary,
@@ -13,25 +14,47 @@ const {
   ShowSelectAll,
 } = composeStories(stories)
 
-const Required = () => (
+const Required = ({
+  validationBehavior = 'aria',
+}: {
+  validationBehavior?: 'aria' | 'native'
+}) => (
   <Primary
     {...Primary.args}
     isRequired
     isInvalid={undefined}
     label='Invalid (by required)'
     description='This is a working test'
-    validationBehavior='aria'
+    validationBehavior={validationBehavior}
     errorMessage='Du måste välja en av frukterna'
   />
 )
 
 describe('given a required CheckboxGroup', async () => {
-  it('should display correct error message when invalid', async () => {
-    const { getByText } = await render(<Required />)
+  it('should display the error message when a form is submitted without a selection', async () => {
+    const { getByRole, getByText } = await render(
+      <Form>
+        <Required validationBehavior='native' />
+        <Button type='submit'>Skicka</Button>
+      </Form>,
+    )
+
+    await getByRole('button', { name: 'Skicka' }).click()
 
     await expect
       .element(getByText('Du måste välja en av frukterna'))
       .toBeVisible()
+  })
+
+  // As in React Aria's other fields, isRequired with aria validation is only
+  // announced, not shown as an error, until the group is validated
+  it('should not display the error message before validation with aria validation', async () => {
+    const { getByRole, getByText } = await render(<Required />)
+
+    await expect.element(getByRole('group')).not.toHaveAttribute('data-invalid')
+    await expect
+      .element(getByText('Du måste välja en av frukterna'))
+      .not.toBeInTheDocument()
   })
 
   it('All checkboxes should be required', async () => {

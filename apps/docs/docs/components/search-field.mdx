@@ -28,7 +28,6 @@ Inmatningsfält anpassat för sökning.
     description: {},
     placeholder: {},
     size: {},
-    showButton: {},
     isDisabled: {},
     isInvalid: {},
     errorMessage: { showWhen: 'isInvalid' },
@@ -36,15 +35,11 @@ Inmatningsfält anpassat för sökning.
   }}
 />
 
-Fältet renderar en sökknapp som standard. Enter-tangenten fungerar alltid för att trigga `onSubmit`.
+Enter-tangenten triggar `onSubmit`.
 
 ## Med etikett och beskrivning
 
 Precis som andra fält kan `SearchField` ta en `label` och `description`. Används när fältet inte har en tydlig kontext från omgivningen.
-
-## Utan knapp
-
-För realtidsfiltrering eller när ett explicit submit-steg inte behövs kan knappen döljas med `showButton={false}`. Använd `onChange` för att reagera på varje tangenttryckning.
 
 ## Sök med extern knapp
 
@@ -55,7 +50,6 @@ const [query, setQuery] = React.useState('')
 
 <SearchField
   placeholder='Sök efter frukter'
-  showButton={false}
   onChange={setQuery}
 />
 <Button onPress={() => handleSubmit(query)}>Sök</Button>
@@ -67,7 +61,6 @@ export const SearchWithButton = () => {
     <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
       <SearchField
         placeholder='Sök efter frukter'
-        showButton={false}
         onChange={setQuery}
       />
       <Button onPress={() => console.log('submit:', query)}>Sök</Button>
@@ -78,14 +71,6 @@ export const SearchWithButton = () => {
 <div className='card'>
   <SearchWithButton />
 </div>
-
-:::info[Kommande förändring i v18]
-
-Den inbyggda sökknappen kommer inte längre att visas som standard i v18. Beteendet med `showButton={false}` ovan är vad som blir standard.
-
-Vill du förbereda dig redan nu? Använd `showButton={false}` och komponera en egen `Button` — se exemplet ovan. Migreringen är en enkel prop-förändring.
-
-:::
 
 ## API
 

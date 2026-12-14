@@ -341,17 +341,6 @@
         "$description": "Tag kantlinje blå"
       }
     },
-    "blue": {
-      "background": {
-        "$value": "light-dark({color.sky.20}, {color.sky.180})",
-        "$description": "@deprecated Använd tag.sky istället."
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.sky.60}",
-        "$description": "@deprecated Använd tag.sky istället."
-      }
-    },
     "mint": {
       "background": {
         "$value": "light-dark({color.mint.20}, {color.mint.180})",
@@ -363,17 +352,6 @@
         "$description": "Tag kantlinje grön"
       }
     },
-    "green": {
-      "background": {
-        "$value": "light-dark({color.mint.20}, {color.mint.180})",
-        "$description": "@deprecated Använd tag.mint istället."
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.mint.60}",
-        "$description": "@deprecated Använd tag.mint istället."
-      }
-    },
     "cream": {
       "background": {
         "$value": "light-dark({color.cream.20}, {color.cream.180})",
@@ -383,17 +361,6 @@
         "$type": "color",
         "$value": "{color.cream.60}",
         "$description": "Tag kantlinje gul"
-      }
-    },
-    "yellow": {
-      "background": {
-        "$value": "light-dark({color.cream.20}, {color.cream.180})",
-        "$description": "@deprecated Använd tag.cream istället."
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.cream.60}",
-        "$description": "@deprecated Använd tag.cream istället."
       }
     },
     "teal": {
@@ -418,17 +385,6 @@
         "$description": "Tag kantlinje lagunblå"
       }
     },
-    "lagoonblue": {
-      "background": {
-        "$value": "light-dark({color.lagoon.20}, {color.lagoon.180})",
-        "$description": "@deprecated Använd tag.lagoon istället."
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.lagoon.60}",
-        "$description": "@deprecated Använd tag.lagoon istället."
-      }
-    },
     "lavender": {
       "background": {
         "$value": "light-dark({color.lavender.20}, {color.lavender.180})",
@@ -438,17 +394,6 @@
         "$type": "color",
         "$value": "{color.lavender.60}",
         "$description": "Tag kantlinje lila"
-      }
-    },
-    "purple": {
-      "background": {
-        "$value": "light-dark({color.lavender.20}, {color.lavender.180})",
-        "$description": "@deprecated Använd tag.lavender istället."
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.lavender.60}",
-        "$description": "@deprecated Använd tag.lavender istället."
       }
     },
     "peach": {
@@ -462,17 +407,6 @@
         "$description": "Tag kantlinje orange"
       }
     },
-    "orange": {
-      "background": {
-        "$value": "light-dark({color.peach.20}, {color.peach.180})",
-        "$description": "@deprecated Använd tag.peach istället."
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.peach.60}",
-        "$description": "@deprecated Använd tag.peach istället."
-      }
-    },
     "pippin": {
       "background": {
         "$value": "light-dark({color.pippin.20}, {color.pippin.180})",
@@ -482,17 +416,6 @@
         "$type": "color",
         "$value": "{color.pippin.60}",
         "$description": "Tag kantlinje röd"
-      }
-    },
-    "red": {
-      "background": {
-        "$value": "light-dark({color.pippin.20}, {color.pippin.180})",
-        "$description": "@deprecated Använd tag.pippin istället."
-      },
-      "borderColor": {
-        "$type": "color",
-        "$value": "{color.pippin.60}",
-        "$description": "@deprecated Använd tag.pippin istället."
       }
     }
   },

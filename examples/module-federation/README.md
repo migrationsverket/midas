@@ -4,7 +4,7 @@ Two apps on one page with [`@module-federation/vite`](https://module-federation.
 
 It follows the [micro frontends guide](https://designsystem.migrationsverket.se/dev/micro-frontends/):
 
-- React, `@midas-ds/components`, `react-aria-components`, `react-aria` and `react-stately` are shared as singletons (`shared.ts`)
+- React, `@midas-ds/components`, `react-aria-components`, `react-aria`, `react-stately` and `lucide-react` are shared as singletons (`shared.ts`). They're the packages Midas lists as peer dependencies
 - only the host imports `default.css` and renders `I18nProvider` and `GlobalToastRegion`
 - the remote imports `default.css` only in `standalone.tsx`, which is used when it runs on its own
 

@@ -31,10 +31,10 @@ const typeLabels: Record<string, string> = {
   family: 'Family reunification',
 }
 
-const statusColor: Record<ApplicationStatus, 'yellow' | 'green' | 'red'> = {
-  pending: 'yellow',
-  approved: 'green',
-  rejected: 'red',
+const statusColor: Record<ApplicationStatus, 'cream' | 'mint' | 'pippin'> = {
+  pending: 'cream',
+  approved: 'mint',
+  rejected: 'pippin',
 }
 
 const statusLabel: Record<ApplicationStatus, string> = {

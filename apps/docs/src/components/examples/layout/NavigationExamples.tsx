@@ -1,4 +1,3 @@
-import React from 'react'
 import {
   NavigationItem,
   NavigationLink,
@@ -7,7 +6,7 @@ import {
 import { Badge, BadgeContainer } from '@midas-ds/components'
 import { Bell, FileText } from 'lucide-react'
 
-export const NavigationExample: React.FC = () => (
+export const NavigationExample = () => (
   <div className='card'>
     <div style={{ width: 240 }}>
       <SidebarContext.Provider value={{ isCollapsed: false }}>
@@ -24,7 +23,7 @@ export const NavigationExample: React.FC = () => (
   </div>
 )
 
-export const NavigationBadgeExample: React.FC = () => (
+export const NavigationBadgeExample = () => (
   <div className='card'>
     <div style={{ width: 240 }}>
       <SidebarContext.Provider value={{ isCollapsed: false }}>

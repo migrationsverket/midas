@@ -3,6 +3,10 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
+  /* Fills its container like the other fields, also in one that sizes
+   * to its content, such as a flex row */
+  width: 100%;
 }
 
 .inputField {

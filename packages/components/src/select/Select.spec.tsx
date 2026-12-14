@@ -5,6 +5,10 @@ import { options } from '@midas-ds/test-utils'
 import { page, userEvent } from 'vitest/browser'
 import { render } from '../../test-utils'
 import { I18nProvider } from '../aria'
+import { Select } from './Select'
+import { ListBoxItem } from '../list-box'
+import { TextField } from '../textfield'
+import styles from './Select.module.css'
 
 const {
   Primary,
@@ -381,5 +385,89 @@ describe('given a Select with a help popover', async () => {
         ),
       )
       .toBeVisible()
+  })
+})
+
+describe('given a short selected value in a narrow Select', async () => {
+  it('should show the whole value when it fits next to the chevron', async () => {
+    const { getByRole } = await render(
+      <div style={{ width: 130 }}>
+        <Select
+          label='Label'
+          defaultValue='apelsin'
+        >
+          <ListBoxItem id='apelsin'>Apelsin</ListBoxItem>
+        </Select>
+      </div>,
+    )
+
+    const value = getByRole('button')
+      .first()
+      .getByText('Apelsin')
+      .element() as HTMLElement
+    expect(value.scrollWidth).toBeLessThanOrEqual(value.clientWidth)
+  })
+})
+
+describe('given a long selected value in a narrow Select', async () => {
+  it('should cut off the value and keep the chevron inside the trigger', async () => {
+    const { getByRole } = await render(
+      <div style={{ width: 200 }}>
+        <Select
+          label='Label'
+          defaultValue='long'
+        >
+          <ListBoxItem id='long'>
+            Ett mycket långt alternativ som inte får plats i fältet
+          </ListBoxItem>
+        </Select>
+      </div>,
+    )
+
+    const trigger = getByRole('button').first().element() as HTMLElement
+    const value = getByRole('button')
+      .first()
+      .getByText(/Ett mycket långt/)
+      .element() as HTMLElement
+    const chevron = trigger.querySelector('svg') as SVGElement
+    expect(value.scrollWidth).toBeGreaterThan(value.clientWidth)
+    expect(chevron.getBoundingClientRect().right).toBeLessThanOrEqual(
+      trigger.getBoundingClientRect().right,
+    )
+  })
+})
+
+describe('given a Select next to a TextField in rows that size to their content', async () => {
+  it('should be as wide as the TextField, like the other fields', async () => {
+    const { getByTestId } = await render(
+      <div style={{ width: 400 }}>
+        <div
+          style={{ display: 'flex' }}
+          data-testid='select-row'
+        >
+          <Select
+            label='Select'
+            defaultValue='mango'
+          >
+            <ListBoxItem id='mango'>Mango</ListBoxItem>
+          </Select>
+        </div>
+        <div
+          style={{ display: 'flex' }}
+          data-testid='textfield-row'
+        >
+          <TextField label='TextField' />
+        </div>
+      </div>,
+    )
+
+    const select = getByTestId('select-row')
+      .element()
+      .querySelector(`.${styles.select}`) as HTMLElement
+    const textField = getByTestId('textfield-row').element()
+      .firstElementChild as HTMLElement
+    expect(select.getBoundingClientRect().width).toBe(
+      textField.getBoundingClientRect().width,
+    )
   })
 })

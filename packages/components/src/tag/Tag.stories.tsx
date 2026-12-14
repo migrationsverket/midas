@@ -96,15 +96,6 @@ export const WithIcon: Story = {
   },
 }
 
-export const WithoutTagList: Story = {
-  tags: ['!autodocs', '!dev'],
-  render: args => (
-    <TagGroup aria-label='Taggar'>
-      <Tag {...args} />
-    </TagGroup>
-  ),
-}
-
 /** Shown on the components index in the docs, hidden from Storybook */
 export const Preview: Story = {
   tags: ['!dev', '!autodocs', '!snapshot'],

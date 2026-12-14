@@ -9,8 +9,12 @@ React component library implementing Midas Design System (Migrationsverket)
 Add `@midas-ds/components` to your project:
 
 ```
-npm install @midas-ds/components
+npm install @midas-ds/components react-aria-components react-aria react-stately lucide-react
 ```
+
+React Aria and Lucide are peer dependencies: your app owns the single copy that every Midas package uses.
+Keep `react-aria-components`, `react-aria` and `react-stately` on versions from the same release.
+See [Beroenden](https://designsystem.migrationsverket.se/get-started/install/#beroenden).
 
 And then import the components you need:
 

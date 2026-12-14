@@ -31,6 +31,10 @@
     flex-direction: row;
     gap: var(--midas-space-10);
 
+    /* Select fills its container like the other fields. Here it's as wide
+     * as its content */
+    width: auto;
+
     label {
       align-items: center;
       display: flex;

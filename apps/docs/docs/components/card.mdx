@@ -9,7 +9,6 @@ import { ComponentHeader } from '@site/src/components/getComponentMetaData'
 import {
   BasicExample,
   ActionExample,
-  ActionAreaExample,
   LinkExample,
   ImageExample,
   HorizontalExample,
@@ -196,41 +195,6 @@ import { Link as ReactRouterLink } from 'react-router'
   </CardContent>
 </Card>
 ```
-
-### Primär handling
-
-:::warning
-Sedan version 17.14 fasar vi ut primär handling och `CardActionArea`, vänligen använd `CardActions` istället.
-:::
-
-Ett kort kan även ha en primär handling med `<CardActionArea>` som är den mest relevanta åtgärden för kortet. Denna gör att hela ytan blir klickbar. En `<CardActionArea>` bör alltid innehålla en `<CardTitle>` för att ge en beskrivning av vad kortet innebär för skärmläsare.
-
-```tsx
-<Card>
-  <CardActionArea onPress={() => alert('Clicked!')}>
-    <CardContent>
-      <CardTitle>Dina uppgifter</CardTitle>
-      <Text>Namn: Namn Namnsson</Text>
-      <CardActions>
-        <Button
-          variant='icon'
-          icon={Pen}
-        >
-          Ändra
-        </Button>
-        <Button
-          variant='icon'
-          icon={X}
-        >
-          Avbryt
-        </Button>
-      </CardActions>
-    </CardContent>
-  </CardActionArea>
-</Card>
-```
-
-<ActionAreaExample />
 
 ### Horisontell layout
 

@@ -1,7 +1,6 @@
 import {
   Button,
   Card,
-  CardActionArea,
   CardActions,
   CardContent,
   CardImage,
@@ -18,7 +17,7 @@ import {
   MenuPopover,
   ButtonGroup,
 } from '@midas-ds/components'
-import { Pen, Trash2, X, EllipsisVertical, Phone } from 'lucide-react'
+import { Pen, Trash2, EllipsisVertical, Phone } from 'lucide-react'
 import React from 'react'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 
@@ -69,35 +68,6 @@ export const ActionExample: React.FC = () => (
   </div>
 )
 
-export const ActionAreaExample: React.FC = () => (
-  <div className='card'>
-    <Card style={{ maxWidth: '320px' }}>
-      <CardActionArea onPress={() => alert('Klickat på CardActionArea')}>
-        <CardContent>
-          <CardTitle>Dina uppgifter</CardTitle>
-          <Text>Namn: Namn Namnsson</Text>
-        </CardContent>
-      </CardActionArea>
-
-      <CardContent>
-        <CardActions>
-          <Button
-            variant='icon'
-            icon={Pen}
-          >
-            Ändra
-          </Button>
-          <Button
-            variant='icon'
-            icon={X}
-          >
-            Avbryt
-          </Button>
-        </CardActions>
-      </CardContent>
-    </Card>
-  </div>
-)
 
 export const LinkExample: React.FC = () => (
   <div className='card'>

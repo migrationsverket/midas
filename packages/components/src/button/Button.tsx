@@ -66,11 +66,6 @@ export interface ButtonProps extends AriaButtonProps {
   isUnavailable?: boolean
 }
 
-/**
- * @deprecated since v17.0.0 please use `ButtonProps` instead
- */
-export type MidasButton = ButtonProps
-
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (props, ref) => {
     const [mergedProps, mergedRef] = useContextProps(props, ref, ButtonContext)

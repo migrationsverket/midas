@@ -1,0 +1,16 @@
+{
+  "name": "dependency-policy",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/dependency-policy/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "test": {
+      "inputs": [
+        "default",
+        "{workspaceRoot}/packages/*/package.json",
+        "{workspaceRoot}/package-lock.json"
+      ]
+    }
+  }
+}

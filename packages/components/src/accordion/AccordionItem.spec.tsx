@@ -111,35 +111,4 @@ describe('given an AccordionItem with contentBackground', async () => {
       TRANSPARENT,
     )
   })
-
-  it('should map the deprecated hasBackground={false} to "inherit"', async () => {
-    const { getByText } = await render(
-      <Success
-        defaultExpanded
-        hasBackground={false}
-      >
-        Content
-      </Success>,
-    )
-    await expect.element(getByText('Content')).toBeVisible()
-    expect(getContentBackground(getByText('Content').element())).toBe(
-      TRANSPARENT,
-    )
-  })
-
-  it('should let contentBackground win over the deprecated hasBackground', async () => {
-    const { getByText } = await render(
-      <Success
-        defaultExpanded
-        hasBackground={false}
-        contentBackground='neutral'
-      >
-        Content
-      </Success>,
-    )
-    await expect.element(getByText('Content')).toBeVisible()
-    expect(getContentBackground(getByText('Content').element())).not.toBe(
-      TRANSPARENT,
-    )
-  })
 })
