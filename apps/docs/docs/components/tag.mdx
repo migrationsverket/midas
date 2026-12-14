@@ -10,7 +10,7 @@ import { Playground } from '@site/src/components/Playground/Playground'
 import TagApi from '@midas-ds/api/components/Tag.json'
 import TagGroupApi from '@midas-ds/api/components/TagGroup.json'
 import TagListApi from '@midas-ds/api/components/TagList.json'
-import { DynamicExample } from '@site/src/components/examples/tag/TagExamples'
+import { DismissableExample, DynamicExample } from '@site/src/components/examples/tag/TagExamples'
 import { ComponentHeader } from '@site/src/components/getComponentMetaData'
 import { Tag, TagGroup, TagList, Card, CardContent, CardTitle, Text, CardActions, Button } from '@midas-ds/components'
 import { ScooterIcon } from 'lucide-react'
@@ -115,22 +115,32 @@ Tag finns i nio färger.
 
 ## Dismissable
 
-Det går att göra det möjligt för användaren att stänga tag via `isDismissable`.
+Ge `TagGroup` en `onRemove` så får varje tagg en knapp för att ta bort den. `onRemove` får nycklarna för de taggar som ska bort, och du tar bort dem ur din lista. En tagg som har fokus kan också tas bort med Delete eller Backspace.
 
 ```tsx
-<TagGroup aria-label='Taggar'>
-  <TagList>
-    <Tag isDismissable>Default</Tag>
+import { useListData } from 'react-stately'
+
+const list = useListData({
+  initialItems: [
+    { id: 'utredning', name: 'Utredning' },
+    { id: 'beslut', name: 'Beslut' },
+    { id: 'overklagande', name: 'Överklagande' },
+  ],
+})
+
+<TagGroup
+  aria-label='Filter'
+  // highlight-next-line
+  onRemove={keys => list.remove(...keys)}
+>
+  <TagList items={list.items}>
+    {item => <Tag>{item.name}</Tag>}
   </TagList>
 </TagGroup>
 ```
 
 <div className='card'>
-  <TagGroup aria-label='Taggar'>
-    <TagList>
-      <Tag isDismissable>Default</Tag>
-    </TagList>
-  </TagGroup>
+  <DismissableExample />
 </div>
 
 ## Ikoner
