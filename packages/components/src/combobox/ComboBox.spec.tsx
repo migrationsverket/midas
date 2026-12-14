@@ -373,6 +373,19 @@ describe('given a ComboBox with a default multi-value', async () => {
       .toBeVisible()
   })
 
+  it('should keep its tags when pressing Delete on a focused tag in a read-only ComboBox', async () => {
+    await render(<MultipleReadOnly />)
+
+    const tagGrid = page.getByRole('grid')
+    await userEvent.click(tagGrid.getByRole('row', { name: 'Ananas' }))
+    await userEvent.keyboard('[Delete]')
+
+    await expect
+      .element(tagGrid.getByRole('row', { name: 'Ananas' }))
+      .toBeInTheDocument()
+    expect(tagGrid.getByRole('row').elements()).toHaveLength(2)
+  })
+
   it('should only show the placeholder while nothing is selected', async () => {
     const { getByRole } = await render(<MultipleDefaultValue />)
     const comboBox = getByRole('combobox')
