@@ -21,6 +21,7 @@ const {
   Multiple,
   MultipleDefaultValue,
   MultipleAllSelected,
+  MultipleReadOnly,
   MultipleRequired,
 } = composeStories(stories)
 
@@ -353,6 +354,22 @@ describe('given a ComboBox with a default multi-value', async () => {
       .not.toBeInTheDocument()
     await expect
       .element(tagGrid.getByText('Ananas', { exact: true }))
+      .toBeVisible()
+  })
+
+  it('should keep its chips when pressing Backspace in a read-only ComboBox', async () => {
+    const { getByRole } = await render(<MultipleReadOnly />)
+
+    const comboBox = getByRole('combobox')
+    await userEvent.click(comboBox)
+    await userEvent.keyboard('[Backspace][Backspace]')
+
+    const tagGrid = page.getByRole('grid')
+    await expect
+      .element(tagGrid.getByText('Ananas', { exact: true }))
+      .toBeVisible()
+    await expect
+      .element(tagGrid.getByText('Kiwi', { exact: true }))
       .toBeVisible()
   })
 
