@@ -26,9 +26,9 @@ The CSS variables are prefixed with `midas`.
 @import '@midas-ds/theme/variables.css';
 
 body {
-  background-color: var(--midas-color-background-default);
-  font-family: var(--midas-typography-font-family);
-  font-size: var(--midas-font-size-base);
+  background-color: var(--midas-background-base);
+  color: var(--midas-text-primary);
+  font: var(--midas-typography-body);
 }
 ```
 
@@ -38,21 +38,21 @@ You can import the tokens directly into your JavaScript or TypeScript files to u
 
 ```typescript
 // Example: Using tokens in a JavaScript file
-import { variables } from '@midas-ds/theme';
+import { variables } from '@midas-ds/theme'
 
 const customStyle = {
-  backgroundColor: variables.color.background.default,
-  padding: variables.spacing.base,
-};
+  backgroundColor: variables.backgroundBase,
+  padding: variables.spaceMedium,
+}
 ```
 
 ## Contributing
 
-The source of truth for all design tokens is located in the `tokens/` directory, organized into JSON files by category (e.g., `colors.json`, `spacing.json`).
+The source of truth for all design tokens is located in the `tokens/` directory, organized into JSON files by category (e.g., `colors.json`, `space.json`).
 
 To make changes to the theme:
 
 1.  Modify the desired token values in the JSON files under the `tokens/` directory.
-2.  Run the build script `sd.build.mjs` to regenerate the theme assets. This will update the files in the `src/lib/style-dictionary-dist/` directory.
+2.  Run `npx nx build theme` to regenerate the theme assets. This updates the files in the `src/lib/style-dictionary-dist/` directory.
 
 This process ensures that all theme assets are kept in sync with the master token definitions.

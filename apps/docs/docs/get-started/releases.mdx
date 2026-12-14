@@ -6,11 +6,11 @@ sidebar_position: 2.5
 
 Midas paket (`@midas-ds/components`, `@midas-ds/theme`, m.fl.) versionshanteras enligt [Semantic Versioning](https://semver.org/), formatet `MAJOR.MINOR.PATCH`, t.ex. `2.4.1`:
 
-| Del | Innebär |
-|-----|---------|
+| Del       | Innebär                                       |
+| --------- | --------------------------------------------- |
 | **MAJOR** | Breaking changes: du kan behöva ändra din kod |
-| **MINOR** | Ny funktionalitet, bakåtkompatibel |
-| **PATCH** | Buggfix eller annan bakåtkompatibel ändring |
+| **MINOR** | Ny funktionalitet, bakåtkompatibel            |
+| **PATCH** | Buggfix eller annan bakåtkompatibel ändring   |
 
 ## Hur ofta kommer nya versioner?
 
@@ -29,4 +29,4 @@ Vi strävar efter att regelbundet skriva release notes som beskriver nya feature
 
 Vi räknar en **breaking change** utifrån kontraktet: props, exporterade typer och funktionalitet, inte pixel-för-pixel-utseende. Rena visuella justeringar (färger, mellanrum, storlekar) landar normalt i en PATCH eller MINOR, även om de är synliga, eftersom de inte kräver att du ändrar din kod.
 
-När vi väl behöver göra en breaking change tar vi bort funktionalitet stegvis, aldrig direkt: den markeras `@deprecated` i minst en major-version innan den faktiskt tas bort, så du hinner migrera i din egen takt. Planerade breaking changes samlas dessutom i förväg i ett GitHub-ärende, se t.ex. [kommande ändringar i v18](https://github.com/migrationsverket/midas/issues/1109), som även listar **future flags** (opt-in-props) du kan börja använda redan idag för att förbereda dig.
+När vi väl behöver göra en breaking change tar vi bort funktionalitet stegvis, aldrig direkt: den markeras `@deprecated` i minst en major-version innan den faktiskt tas bort, så du hinner migrera i din egen takt. Planerade breaking changes samlas dessutom i förväg i ett GitHub-ärende, som även listar **future flags** (opt-in-props) du kan börja använda innan den nya versionen släpps. Så gjorde vi till exempel [inför v18](https://github.com/migrationsverket/midas/issues/1109).
