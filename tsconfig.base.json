@@ -15,7 +15,9 @@
     "importHelpers": true,
     "paths": {
       "@midas-ds/components": ["./packages/components/src/index.ts"],
-      "@midas-ds/components/*": ["./packages/components/src/*"],
+      "@midas-ds/components/default.css": [
+        "./packages/components/src/default.css"
+      ],
       "@midas-ds/datepicker-styles/*": ["./packages/datepicker-styles/src/*"],
       "@midas-ds/docgen": ["./tools/docgen/src/index.ts"],
       "@midas-ds/release-local": ["./tools/release-local/src/index.ts"],
@@ -33,7 +35,7 @@
       "@midas-ds/visual-testing": ["./tools/visual-testing/src/index.ts"],
       "@midas-ds/visual-testing/*": ["./tools/visual-testing/src/*"],
       "@midas-ds/layout": ["./packages/layout/src/index.ts"],
-      "@midas-ds/layout/*": ["./packages/layout/src/*"]
+      "@midas-ds/layout/default.css": ["./packages/layout/src/default.css"]
     }
   },
   "exclude": ["node_modules", "tmp"]
