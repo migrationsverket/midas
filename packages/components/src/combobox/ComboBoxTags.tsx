@@ -46,7 +46,8 @@ export const ComboBoxTags = ({
   return (
     <TagGroup
       aria-label={strings.format('selectedItems')}
-      onRemove={handleRemove}
+      // Without onRemove, React Aria doesn't remove tags from the keyboard
+      onRemove={isDisabled || isReadOnly ? undefined : handleRemove}
       selectionBehavior='toggle'
       className={styles.tags}
     >
