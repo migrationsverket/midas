@@ -10,8 +10,10 @@ export const ComboBoxInput = forwardRef<HTMLInputElement, InputProps>(
     const state = useContext(ComboBoxStateContext)
 
     const handleKeyDown: KeyboardEventHandler<HTMLInputElement> = event => {
+      // A read-only ComboBox keeps its tags, as it hides their dismiss buttons
       if (
         event.key === 'Backspace' &&
+        !event.currentTarget.readOnly &&
         event.currentTarget.value === '' &&
         event.currentTarget.selectionStart === 0
       ) {
