@@ -57,7 +57,6 @@ export const ComboBoxTags = ({
       >
         {item => (
           <Tag
-            isDismissable={!isDisabled && !isReadOnly}
             id={item.key}
             isDisabled={isDisabled}
             key={item.key}

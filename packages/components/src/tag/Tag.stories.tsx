@@ -3,6 +3,7 @@ import { Tag } from './Tag'
 import { TagGroup } from './tag-group'
 import { TagList } from './tag-list'
 import { ScooterIcon } from 'lucide-react'
+import { useListData } from 'react-stately'
 
 type Story = StoryObj<typeof Tag>
 
@@ -16,7 +17,6 @@ export default {
   tags: ['autodocs'],
   args: {
     children: 'Title',
-    isDismissable: true,
     className: 'test-class',
   },
   render: args => {
@@ -87,12 +87,34 @@ export const Disabled: Story = {
 
 export const WithIcon: Story = {
   args: {
-    isDismissable: false,
     children: (
       <>
         <ScooterIcon /> Scooters
       </>
     ),
+  },
+}
+
+/** The remove button is shown when the TagGroup has an `onRemove`, as in
+ * React Aria. Delete and Backspace remove the focused tag too. */
+export const Dismissable: Story = {
+  render: () => {
+    const list = useListData({
+      initialItems: [
+        { id: 'utredning', name: 'Utredning' },
+        { id: 'beslut', name: 'Beslut' },
+        { id: 'overklagande', name: 'Överklagande' },
+      ],
+    })
+
+    return (
+      <TagGroup
+        aria-label='Filter'
+        onRemove={keys => list.remove(...keys)}
+      >
+        <TagList items={list.items}>{item => <Tag>{item.name}</Tag>}</TagList>
+      </TagGroup>
+    )
   },
 }
 

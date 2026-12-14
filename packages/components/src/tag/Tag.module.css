@@ -94,6 +94,6 @@
   }
 }
 
-.dismissable .tagText {
+.tag[data-allows-removing] .tagText {
   padding: 5px 0 5px var(--midas-space-small);
 }

@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
+import { userEvent } from 'vitest/browser'
 import { composeStories } from '@storybook/react-vite'
 import * as stories from './Tag.stories'
 import styles from './Tag.module.css'
 import { render } from '../../test-utils'
 
-const { Primary } = composeStories(stories)
+const { Primary, Dismissable } = composeStories(stories)
 
 describe('given a Primary Tag', async () => {
   it('should preserve its classNames when being passed new ones', async () => {
@@ -63,10 +64,40 @@ describe('given a Primary Tag', async () => {
     })
   })
 
-  describe('isDismissable', () => {
-    it('should be dismissable when using isDismissable=true', async () => {
+  describe('removing', () => {
+    it('should show a remove button when the TagGroup has onRemove', async () => {
+      const { getByRole } = await render(<Dismissable />)
+      await expect
+        .element(getByRole('button', { name: /Beslut/ }))
+        .toBeVisible()
+    })
+
+    it('should not show a remove button that does nothing, even with the deprecated isDismissable', async () => {
       const { getByRole } = await render(<Primary isDismissable />)
-      await expect.element(getByRole('button')).toBeVisible()
+      await expect.element(getByRole('row')).toBeVisible()
+      expect(getByRole('button').elements()).toHaveLength(0)
+    })
+
+    it('should remove the tag when its button is pressed and the TagGroup has onRemove', async () => {
+      const { getByRole } = await render(<Dismissable />)
+
+      await userEvent.click(getByRole('button', { name: /Beslut/ }))
+
+      await expect
+        .element(getByRole('row', { name: 'Beslut' }))
+        .not.toBeInTheDocument()
+      expect(getByRole('row').elements()).toHaveLength(2)
+    })
+
+    it('should remove the focused tag with Backspace', async () => {
+      const { getByRole } = await render(<Dismissable />)
+
+      await userEvent.click(getByRole('row', { name: 'Utredning' }))
+      await userEvent.keyboard('[Backspace]')
+
+      await expect
+        .element(getByRole('row', { name: 'Utredning' }))
+        .not.toBeInTheDocument()
     })
   })
 })
