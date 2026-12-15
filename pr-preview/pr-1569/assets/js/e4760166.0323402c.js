@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunkdocs=self.webpackChunkdocs||[]).push([["4527"],{31256(e){e.exports=JSON.parse('{"metadata":{"permalink":"/pr-preview/pr-1569/release-notes/page/4","page":4,"postsPerPage":10,"totalPages":4,"totalCount":32,"previousPage":"/pr-preview/pr-1569/release-notes/page/3","blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
