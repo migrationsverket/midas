@@ -60,7 +60,7 @@ export const Disabled: Story = {
 }
 
 /**
- * Four items with collapseOverflow will automatically collapse on smaller screens
+ * Four items with collapseOverflow don't collapse, since the guidelines only collapse more than four
  */
 export const FourItems: Story = {
   args: {

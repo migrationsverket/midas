@@ -116,11 +116,7 @@ describe('given a Breadcrumbs with collapseOverflow and five items', async () =>
 
 describe('given a Breadcrumbs with collapseOverflow and four items', async () => {
   it('should render every breadcrumb', async () => {
-    const { getByRole } = await render(
-      <div style={{ width: '1200px' }}>
-        <FourItems />
-      </div>,
-    )
+    const { getByRole } = await render(<FourItems />)
 
     await expect.poll(() => getByRole('listitem').all()).toHaveLength(4)
     await expect
@@ -164,61 +160,17 @@ describe('given a Breadcrumb with an href', async () => {
   })
 })
 
-describe('given a Breadcrumbs with collapseOverflow that does not fit on one line', async () => {
-  it('should collapse, and expand again when there is room', async () => {
-    const { getByRole, getByTestId } = await render(
-      <div
-        data-testid='wrapper'
-        style={{ width: '200px' }}
-      >
+describe('given a Breadcrumbs with collapseOverflow and four items that do not fit on one line', async () => {
+  it('should wrap instead of collapsing', async () => {
+    const { getByRole } = await render(
+      <div style={{ width: '200px' }}>
         <FourItems />
       </div>,
     )
-
-    await expect.poll(() => getByRole('listitem').all()).toHaveLength(3)
-    await expect
-      .element(getByRole('button', { name: 'More breadcrumbs' }))
-      .toBeVisible()
-
-    getByTestId('wrapper').element().setAttribute('style', 'width: 1200px')
 
     await expect.poll(() => getByRole('listitem').all()).toHaveLength(4)
     await expect
       .element(getByRole('button', { name: 'More breadcrumbs' }))
       .not.toBeInTheDocument()
-
-    getByTestId('wrapper').element().setAttribute('style', 'width: 200px')
-
-    await expect.poll(() => getByRole('listitem').all()).toHaveLength(3)
-  })
-
-  it('should expand again inside a flex row', async () => {
-    const { getByRole, getByTestId } = await render(
-      <div
-        data-testid='wrapper'
-        style={{ display: 'flex', width: '200px' }}
-      >
-        <FourItems />
-        <button>Sibling</button>
-      </div>,
-    )
-
-    await expect.poll(() => getByRole('listitem').all()).toHaveLength(3)
-
-    getByTestId('wrapper')
-      .element()
-      .setAttribute('style', 'display: flex; width: 1200px')
-
-    await expect.poll(() => getByRole('listitem').all()).toHaveLength(4)
-  })
-
-  it('should not collapse without collapseOverflow', async () => {
-    const { getByRole } = await render(
-      <div style={{ width: '200px' }}>
-        <FourItems collapseOverflow={false} />
-      </div>,
-    )
-
-    await expect.poll(() => getByRole('listitem').all()).toHaveLength(4)
   })
 })
