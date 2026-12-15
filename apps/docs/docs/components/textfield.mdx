@@ -27,6 +27,10 @@ Inmatningsfält när användaren ska fylla i kortare information, tex namn, pers
   controls={{
     label: {},
     description: {},
+    type: {
+      options: ['email', 'tel', 'url', 'password'],
+      unsetLabel: 'text',
+    },
     size: {},
     isDisabled: {},
     isReadOnly: {},

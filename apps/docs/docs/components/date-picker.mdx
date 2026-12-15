@@ -92,13 +92,21 @@ export const DatePickerExample = () => {
 
 ### DateRangePicker
 
-```tsx
-<DateRangePicker label='Ange din semesterperiod' />
-```
-
-<div className='card'>
-  <DateRangePicker label='Ange din semesterperiod' />
-</div>
+<Playground
+  component={DateRangePicker}
+  api={DateRangePickerApi}
+  initialProps={{ label: 'Ange din semesterperiod' }}
+  controls={{
+    label: {},
+    description: {},
+    size: {},
+    isDisabled: {},
+    isReadOnly: {},
+    isInvalid: {},
+    errorMessage: { showWhen: 'isInvalid' },
+    errorPosition: { showWhen: 'isInvalid' },
+  }}
+/>
 
 ### Begränsa val
 
