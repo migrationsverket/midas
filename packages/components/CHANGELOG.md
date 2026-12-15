@@ -1,3 +1,9 @@
+## 18.2.0 (2026-12-15)
+
+### 🚀 Features
+
+- **components,breadcrumbs:** add overflow menu ([#1532](https://github.com/migrationsverket/midas/pull/1532))
+
 ## 18.1.2 (2026-12-15)
 
 ### 🩹 Fixes
