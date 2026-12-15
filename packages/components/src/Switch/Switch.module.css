@@ -1,0 +1,125 @@
+.switchField {
+  padding-top: var(--midas-space-small);
+  padding-bottom: var(--midas-space-small);
+}
+
+.switchButton {
+  display: flex;
+  align-items: center;
+  gap: var(--midas-space-50);
+  color: var(--midas-text-primary);
+  font-family: var(--midas-typography-font-family);
+
+  .track {
+    border: 1px solid var(--midas-border-color-primary);
+    border-radius: var(--midas-base-100);
+    transition: background-color 400ms ease-in-out;
+    box-sizing: border-box;
+    overflow: clip;
+
+    .handle {
+      background-color: var(--midas-switch-handle-unchecked);
+      box-sizing: border-box;
+      border-radius: 50%;
+      transition: all 200ms;
+    }
+  }
+
+  .medium {
+    padding: var(--midas-base-10);
+    height: var(--midas-base-100);
+    width: var(--midas-base-150);
+
+    .handle {
+      height: 1.125rem;
+      width: 1.125rem;
+    }
+  }
+
+  .large {
+    padding: 3px;
+    height: var(--midas-base-130);
+    width: 4.5rem;
+
+    .handle {
+      width: 1.95rem;
+      height: 1.95rem;
+    }
+  }
+
+  &[data-hovered] {
+    .track {
+      background-color: var(--midas-background-hover);
+    }
+
+    &[data-selected] {
+      .track {
+        background-color: var(--midas-switch-background-checked-hover);
+
+        .handle {
+          background-color: var(--midas-switch-handle-checked);
+        }
+      }
+    }
+  }
+
+  &[data-pressed] {
+    .handle {
+      background-color: var(--midas-switch-handle-active);
+      border-radius: 45%;
+      scale: 1.05 1;
+    }
+  }
+
+  &[data-selected] {
+    .track {
+      background-color: var(--midas-switch-background-enabled);
+
+      .handle {
+        background-color: var(--midas-switch-handle-checked);
+      }
+    }
+
+    .large {
+      .handle {
+        transform: translateX(2.1rem);
+      }
+    }
+
+    .medium {
+      .handle {
+        transform: translateX(var(--midas-base-100));
+      }
+    }
+
+    &[data-disabled] {
+      color: var(--midas-text-disabled);
+
+      .track {
+        background-color: var(
+          --midas-field-disabled,
+          var(--midas-field-01-disabled)
+        );
+      }
+    }
+  }
+
+  &[data-disabled] {
+    .track {
+      border: 1px solid var(--midas-border-color-disabled);
+    }
+
+    .handle {
+      background-color: var(--midas-border-color-disabled);
+    }
+  }
+
+  &[data-focus-visible] .track {
+    box-shadow: var(--midas-state-focus);
+
+    @media (forced-colors: active) {
+      outline: 3px solid highlight;
+      outline-offset: 2px;
+    }
+  }
+}

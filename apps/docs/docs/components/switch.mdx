@@ -1,0 +1,136 @@
+---
+title: Switch
+description: Används för att låta användaren växla mellan två alternativ
+---
+
+import { PropTable } from '@site/src/components/PropsTable'
+import { ComponentHeader } from '@site/src/components/getComponentMetaData'
+import { Switch, Checkbox } from '@midas-ds/components'
+import SwitchApi from '@midas-ds/api/components/Switch.json'
+import SwitchButtonApi from '@midas-ds/api/components/SwitchButton.json'
+import SwitchFieldApi from '@midas-ds/api/components/SwitchField.json'
+import { ControlledExample } from '@site/src/components/examples/switch/SwitchExamples'
+
+<ComponentHeader
+  name='Switch'
+  friendlyName='Växlare'
+/>
+
+Komponent som används för att låta användaren växla mellan två ömsesidigt uteslutande lägen (på eller av) med omedelbar effekt.
+
+```tsx
+import { Switch } from '@midas-ds/components'
+```
+
+```tsx
+<Switch>Jag godkänner villkoren</Switch>
+```
+
+<div className='card'>
+  <Switch>Jag godkänner villkoren</Switch>
+</div>
+
+## Varianter
+
+### Förvalt alternativ (okontrollerat)
+
+Använd attributet `defaultSelected` för att en Switch ska vara förvald.
+En switch måste alltid ha ett tydligt startläge och får aldrig lämnas obesvarad.
+Vårt default läge bör alltid var ”Av” då användaren måste ta ett aktivt val att vilja ha ”På” switchen.
+
+```tsx
+<Switch defaultSelected />
+```
+
+<div className='card'>
+  <Switch defaultSelected />
+</div>
+
+### Förvalt alternativ (kontrollerat)
+
+Använd attributet `isSelected` och eventet `onChange` för att använda controlled mode på Switch.
+
+```tsx
+import React from 'react'
+
+const [isSelected, setIsSelected] = React.useState(false)
+
+return (
+  <Switch
+    isSelected={isSelected}
+    onChange={setIsSelected}
+  >
+    Jag godkänner villkoren
+  </Switch>
+)
+```
+
+<div className='card'>
+  <ControlledExample />
+</div>
+
+### Inaktiverad
+
+Sätt `isDisabled` på Switch för att inaktivera reglaget när användaren inte har behörighet eller möjlighet att ändra inställningen.
+
+```tsx
+<Switch
+  isSelected
+  isDisabled
+>
+  Jag är en förvald disabled Switch
+</Switch>
+```
+
+<div className='card'>
+  <Switch
+    isSelected
+    isDisabled
+  >
+    Jag är en förvald disabled Switch
+  </Switch>
+</div>
+
+```tsx
+<Switch isDisabled> Jag är en disabled Switch</Switch>
+```
+
+<div className='card'>
+  <Switch isDisabled>Jag är en disabled Switch</Switch>
+</div>
+
+### Storlek
+
+Använd egenskapen `size` för att justera switchens storlek.
+
+```tsx
+<Switch size='large'>Jag är en stor switch</Switch>
+```
+
+<div className='card'>
+  <Switch size='large'>Jag är en stor switch</Switch>
+</div>
+
+```tsx
+<Switch>Jag är en medium (default) switch</Switch>
+```
+
+<div className='card'>
+  <Switch>Jag är en medium (default) switch</Switch>
+</div>
+
+
+## Riktlinjer
+
+- Switch ska endast användas för inställningar som aktiveras eller inaktiveras direkt i realtid utan att användaren behöver spara.
+  Den är inte avsedd att användas i formulär där ändringar skickas in med en bekräftelseknapp, då ska [Checkbox](/components/checkbox) användas istället.
+- När användaren klickar eller trycker på en switch ska systemet uppdateras direkt.
+  Om ändringen tar längre tid än en sekund att genomföra ska en [Spinner](/components/spinner) visas för att indikera att systemet arbetar med uppgiften.
+
+## API
+
+<PropTable
+  doc={SwitchApi}
+  defaultOpen={true}
+/>
+
