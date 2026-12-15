@@ -1,3 +1,13 @@
+## 18.1.1 (2026-12-15)
+
+### 🩹 Fixes
+
+- **components,popover:** skip the closing transition when the user prefers reduced motion ([2ce39bcd577](https://github.com/migrationsverket/midas/commit/2ce39bcd577))
+
+### 📖 Documentation changes
+
+- **components,combobox:** use items for server-filtered lists instead of defaultFilter ([0d5f4adaa3a](https://github.com/migrationsverket/midas/commit/0d5f4adaa3a))
+
 ## 18.1.0 (2026-12-15)
 
 ### 🚀 Features
