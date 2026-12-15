@@ -117,7 +117,9 @@
 }
 
 @media (prefers-reduced-motion) {
-  .popover {
+  /* [data-exiting] sets its own transition, which would win over .popover */
+  .popover,
+  .popover[data-exiting] {
     transition: none;
   }
 }
