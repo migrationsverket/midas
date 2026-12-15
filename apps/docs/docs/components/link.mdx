@@ -7,6 +7,7 @@ sidebar_custom_props:
 
 import { PropTable } from '@site/src/components/PropsTable'
 import { Playground } from '@site/src/components/Playground/Playground'
+import { FileText } from 'lucide-react'
 import LinkApi from '@midas-ds/api/components/Link.json'
 import { ComponentHeader } from '@site/src/components/getComponentMetaData'
 import { Link } from '@midas-ds/components'
@@ -29,6 +30,7 @@ import { Link } from '@midas-ds/components'
   initialProps={{ children: 'Läs mer om ansökan', href: '#' }}
   controls={{
     children: {},
+    icon: { options: { FileText }, import: 'lucide-react' },
     standalone: {},
   }}
 />
