@@ -8,7 +8,8 @@ sidebar_custom_props:
 import { PropTable } from '@site/src/components/PropsTable'
 import { Playground } from '@site/src/components/Playground/Playground'
 import CalendarApi from '@midas-ds/api/components/Calendar.json'
-import { Calendar } from '@midas-ds/components'
+import RangeCalendarApi from '@midas-ds/api/components/RangeCalendar.json'
+import { Calendar, RangeCalendar } from '@midas-ds/components'
 import { ComponentHeader } from '@site/src/components/getComponentMetaData'
 import { RangeCalendarExample } from '@site/src/components/examples/calendar/CalendarExamples'
 
@@ -25,6 +26,7 @@ Fristående kalenderkomponent
   api={CalendarApi}
   initialProps={{ 'aria-label': 'Kalender' }}
   controls={{
+    selectionMode: {},
     showMonthYearPicker: {},
     isDisabled: {},
     isReadOnly: {},
@@ -44,7 +46,20 @@ uncontrolled value sätts med `defaultValue`.
 
 ### RangeCalendar
 
-Samma props som [DateRangePicker](../date-picker#daterangepicker), exempel nedan med controlled value:
+Samma props som [DateRangePicker](../date-picker#daterangepicker).
+
+<Playground
+  component={RangeCalendar}
+  api={RangeCalendarApi}
+  initialProps={{ 'aria-label': 'Kalender' }}
+  controls={{
+    showMonthYearPicker: {},
+    isDisabled: {},
+    isReadOnly: {},
+  }}
+/>
+
+Exempel med controlled value:
 
 ```tsx
 import { RangeCalendar, type DateValue } from '@midas-ds/components'
@@ -88,5 +103,14 @@ Fungerar likadant på både `Calendar` och `RangeCalendar` (och därmed även `D
 
 ## API
 
+### Calendar
+
 <PropTable doc={CalendarApi} />
+
+### RangeCalendar
+
+<PropTable
+  doc={RangeCalendarApi}
+  defaultOpen={false}
+/>
 ````
