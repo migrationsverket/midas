@@ -1,3 +1,13 @@
+## 18.1.0 (2026-12-15)
+
+### 🚀 Features
+
+- **components,tag:** show the remove button when the TagGroup has onRemove ([67113ec7a63](https://github.com/migrationsverket/midas/commit/67113ec7a63))
+
+### 🩹 Fixes
+
+- **components,combobox:** don't let Delete remove tags in a read-only ComboBox ([bbc0fcd28bd](https://github.com/migrationsverket/midas/commit/bbc0fcd28bd))
+
 # 18.0.0 (2026-12-14)
 
 ### 🚀 Features
