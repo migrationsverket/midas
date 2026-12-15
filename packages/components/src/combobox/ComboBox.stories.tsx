@@ -7,6 +7,7 @@ import { Collection } from '../aria'
 import { ComboBox } from './ComboBox'
 import type { SelectionMode } from '../common/types'
 import { childrenSource } from '../utils/childrenSource'
+import { Text } from '../text'
 import {
   ListBoxHeader,
   ListBoxItem,
@@ -57,6 +58,35 @@ export default {
 } satisfies Meta<typeof ComboBox<Item>>
 
 export const Primary: Story = {}
+
+/**
+ * Use `<Text slot='label'>` and `<Text slot='description'>` to add a
+ * description to an option. The label is used as the option's `textValue`.
+ */
+export const TextSlots: Story = {
+  args: {
+    defaultItems: undefined,
+    children: (
+      <>
+        <ListBoxItem id='apple'>
+          <Text slot='label'>Äpple</Text>
+          <Text slot='description'>Sött och krispigt</Text>
+        </ListBoxItem>
+        <ListBoxItem id='lemon'>
+          <Text slot='label'>Citron</Text>
+          <Text slot='description'>Surt och saftigt</Text>
+        </ListBoxItem>
+        <ListBoxItem
+          id='durian'
+          isDisabled
+        >
+          <Text slot='label'>Durian</Text>
+          <Text slot='description'>Slut i lager</Text>
+        </ListBoxItem>
+      </>
+    ),
+  },
+}
 
 export const Invalid: Story = {
   args: {

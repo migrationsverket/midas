@@ -4,6 +4,7 @@ import {
   MenuItemProps as AriaMenuItemProps,
 } from 'react-aria-components'
 import { Check, ChevronRight } from 'lucide-react'
+import { getTextValue } from '../utils/getTextValue'
 import styles from './Menu.module.css'
 
 export type MenuItemProps<T> = AriaMenuItemProps<T>
@@ -11,10 +12,7 @@ export type MenuItemProps<T> = AriaMenuItemProps<T>
 export const MenuItem = <T extends object>(props: MenuItemProps<T>) => (
   <AriaMenuItem
     {...props}
-    textValue={
-      props.textValue ||
-      (typeof props.children === 'string' ? props.children : undefined)
-    }
+    textValue={props.textValue || getTextValue(props.children)}
     className={clsx(styles.menuItem, props.className)}
   >
     {renderProps => {

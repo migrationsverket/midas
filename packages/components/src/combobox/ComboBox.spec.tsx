@@ -23,6 +23,7 @@ const {
   MultipleAllSelected,
   MultipleReadOnly,
   MultipleRequired,
+  TextSlots,
 } = composeStories(stories)
 
 describe('given a primary ComboBox', async () => {
@@ -536,5 +537,18 @@ describe('given a ComboBox in a flex row', async () => {
 
     const field = container.querySelector(`.${styles.combobox}`) as HTMLElement
     expect(field.getBoundingClientRect().width).toBe(400)
+  })
+})
+
+describe('given a ComboBox with label and description text slots', async () => {
+  it('should filter by the label and fill the input with it on selection', async () => {
+    const { getByRole } = await render(<TextSlots />)
+
+    await userEvent.click(getByRole('combobox'))
+    await userEvent.keyboard('cit')
+
+    expect(getByRole('option').elements()).toHaveLength(1)
+    await userEvent.click(getByRole('option', { name: 'Citron' }))
+    await expect.element(getByRole('combobox')).toHaveValue('Citron')
   })
 })

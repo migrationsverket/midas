@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { server } from 'vitest/browser'
+import { server, userEvent } from 'vitest/browser'
 import { composeStories } from '@storybook/react-vite'
 import * as stories from './ListBox.stories'
 import { render } from '../../test-utils'
@@ -7,7 +7,8 @@ import { I18nProvider } from '../aria'
 import { ListBox } from './ListBox'
 import { ListBoxLoadMoreItem } from './ListBoxLoadMoreItem'
 
-const { SelectionModeSingle, NotVirtualized } = composeStories(stories)
+const { SelectionModeSingle, NotVirtualized, TextSlots } =
+  composeStories(stories)
 
 describe('given a ListBoxItem in a ListBox with selectionMode="single"', async () => {
   it('should change cursor on hover', async () => {
@@ -78,5 +79,46 @@ describe('given a ListBox with virtualized={false}', async () => {
     expect(
       container.querySelector('[style*="contain: size layout style"]'),
     ).toBeFalsy()
+  })
+})
+
+describe('given a ListBox with label and description text slots', async () => {
+  it('should label and describe the options by the slots', async () => {
+    const { getByRole } = await render(<TextSlots />)
+    const apple = getByRole('option', { name: 'Äpple' })
+
+    await expect.element(apple).toHaveAccessibleDescription('Sött och krispigt')
+  })
+
+  it('should use the label as the textValue, for typeahead', async () => {
+    const { getByRole } = await render(<TextSlots />)
+
+    await userEvent.tab()
+    await userEvent.keyboard('c')
+
+    await expect
+      .element(getByRole('option', { name: 'Citron' }))
+      .toHaveAttribute('data-focused')
+  })
+
+  it('should style the description smaller than the label', async () => {
+    const { getByText } = await render(<TextSlots />)
+    const label = getComputedStyle(getByText('Äpple').element())
+    const description = getComputedStyle(
+      getByText('Sött och krispigt').element(),
+    )
+
+    expect(parseFloat(description.fontSize)).toBeLessThan(
+      parseFloat(label.fontSize),
+    )
+    expect(description.marginBottom).toBe('0px')
+  })
+
+  it('should show a disabled label in the disabled color', async () => {
+    const { getByText, getByRole } = await render(<TextSlots />)
+
+    expect(getComputedStyle(getByText('Durian').element()).color).toBe(
+      getComputedStyle(getByRole('option', { name: 'Durian' }).element()).color,
+    )
   })
 })

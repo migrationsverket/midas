@@ -135,6 +135,27 @@ Vid många val kan alternativen struktureras i sektioner.
 `ListBox` renderas alltid via React Arias `Virtualizer`, vilket kräver en riktig webbläsares layoutmotor. I miljöer utan detta (t.ex. `happy-dom` eller `jsdom`, vanligt vid testning) kan sektionerade listor sluta rendera alternativ efter den första sektionens rubrik. Sätt `listBoxProps={{ virtualized: false }}` för att stänga av virtualisering, av testskäl eller andra anledningar.
 :::
 
+## Beskrivning för alternativ
+
+Använd `Text` med `slot='label'` och `slot='description'` för att ge ett alternativ en beskrivning under texten. Beskrivningen kopplas till alternativet för skärmläsare. Texten i `slot='label'` används som alternativets `textValue`, alltså det som visas i fältet efter ett val.
+
+```tsx
+<Select label='Frukt'>
+  <ListBoxItem id='apple'>
+    // highlight-start
+    <Text slot='label'>Äpple</Text>
+    <Text slot='description'>Sött och krispigt</Text>
+    // highlight-end
+  </ListBoxItem>
+  <ListBoxItem id='lemon'>
+    <Text slot='label'>Citron</Text>
+    <Text slot='description'>Surt och saftigt</Text>
+  </ListBoxItem>
+</Select>
+```
+
+Om texten i `slot='label'` inte är ren text, ange `textValue` på `ListBoxItem`.
+
 ## Anpassa popover
 
 Det inbyggda popover-fönstret kan konfigureras via `popoverProps`, som skickas vidare till den underliggande `Popover`-komponenten.

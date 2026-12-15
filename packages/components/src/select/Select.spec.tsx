@@ -26,6 +26,7 @@ const {
   RequiredMultipleWithClearAll,
   DS872,
   WithHelpPopover,
+  TextSlots,
 } = composeStories(stories)
 
 const handleSubmit = vi.fn()
@@ -469,5 +470,19 @@ describe('given a Select next to a TextField in rows that size to their content'
     expect(select.getBoundingClientRect().width).toBe(
       textField.getBoundingClientRect().width,
     )
+  })
+})
+
+describe('given a Select with label and description text slots', async () => {
+  it('should only show the label of the selected option in the trigger', async () => {
+    const { getByRole } = await render(<TextSlots />)
+
+    await userEvent.click(getByRole('button'))
+    await userEvent.click(getByRole('option', { name: 'Citron' }))
+
+    await expect.element(getByRole('button')).toHaveTextContent('Citron')
+    await expect
+      .element(getByRole('button'))
+      .not.toHaveTextContent('Surt och saftigt')
   })
 })
