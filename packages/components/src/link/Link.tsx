@@ -20,7 +20,7 @@ export interface LinkComponentProps<C extends React.ElementType> {
   standalone?: boolean
   /** Use stretched to make the entire parent element clickable to the link. The parent must have position: relative; so that the clickable area of the link does not extend too far.*/
   stretched?: boolean
-  /** Optional icon, placed to the left of the link */
+  /** Optional icon, placed to the right of the link */
   icon?: LucideIcon
   className?: string
   /** Replace base component with any Client Side Routing link instead.
