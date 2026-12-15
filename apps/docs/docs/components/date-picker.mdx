@@ -11,7 +11,7 @@ import DatePickerApi from '@midas-ds/api/components/DatePicker.json'
 import DateRangePickerApi from '@midas-ds/api/components/DateRangePicker.json'
 import { ComponentHeader } from '@site/src/components/getComponentMetaData'
 import { DatePickerExample, UnavailableDateExample } from '@site/src/components/examples/date-picker/DatePickerExamples'
-import { DatePicker, DateRangePicker } from '@midas-ds/components'
+import { DatePicker, DateRangePicker, Tab, TabList, TabPanel, Tabs } from '@midas-ds/components'
 import { CalendarDate } from '@internationalized/date'
 
 export const Example = props => {
@@ -32,22 +32,48 @@ export const Example = props => {
 
 Inmatningsfält för att välja ett eller flera datum. Välj `DatePicker` för att val av enstaka datum och `DateRangePicker` för att välja ett spann mellan två datum.
 
-<Playground
-  component={DatePicker}
-  api={DatePickerApi}
-  initialProps={{ label: 'Välj ett datum' }}
-  controls={{
-    label: {},
-    description: {},
-    size: {},
-    isDisabled: {},
-    isReadOnly: {},
-    isClearable: {},
-    isInvalid: {},
-    errorMessage: { showWhen: 'isInvalid' },
-    errorPosition: { showWhen: 'isInvalid' },
-  }}
-/>
+<Tabs>
+  <TabList aria-label='Datumväljare'>
+    <Tab id='datepicker'>DatePicker</Tab>
+    <Tab id='daterangepicker'>DateRangePicker</Tab>
+  </TabList>
+  <TabPanel id='datepicker'>
+    <Playground
+      component={DatePicker}
+      api={DatePickerApi}
+      initialProps={{ label: 'Välj ett datum' }}
+      controls={{
+        label: {},
+        description: {},
+        size: {},
+        isDisabled: {},
+        isReadOnly: {},
+        isClearable: {},
+        isInvalid: {},
+        errorMessage: { showWhen: 'isInvalid' },
+        errorPosition: { showWhen: 'isInvalid' },
+      }}
+    />
+  </TabPanel>
+  <TabPanel id='daterangepicker'>
+    <Playground
+      component={DateRangePicker}
+      api={DateRangePickerApi}
+      initialProps={{ label: 'Ange din semesterperiod' }}
+      controls={{
+        label: {},
+        description: {},
+        size: {},
+        isDisabled: {},
+        isReadOnly: {},
+        isClearable: {},
+        isInvalid: {},
+        errorMessage: { showWhen: 'isInvalid' },
+        errorPosition: { showWhen: 'isInvalid' },
+      }}
+    />
+  </TabPanel>
+</Tabs>
 
 ## Användning
 
@@ -90,25 +116,6 @@ export const DatePickerExample = () => {
 >
   <DatePickerExample />
 </div>
-
-### DateRangePicker
-
-<Playground
-  component={DateRangePicker}
-  api={DateRangePickerApi}
-  initialProps={{ label: 'Ange din semesterperiod' }}
-  controls={{
-    label: {},
-    description: {},
-    size: {},
-    isDisabled: {},
-    isReadOnly: {},
-    isClearable: {},
-    isInvalid: {},
-    errorMessage: { showWhen: 'isInvalid' },
-    errorPosition: { showWhen: 'isInvalid' },
-  }}
-/>
 
 ### Begränsa val
 

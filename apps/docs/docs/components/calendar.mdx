@@ -9,7 +9,7 @@ import { PropTable } from '@site/src/components/PropsTable'
 import { Playground } from '@site/src/components/Playground/Playground'
 import CalendarApi from '@midas-ds/api/components/Calendar.json'
 import RangeCalendarApi from '@midas-ds/api/components/RangeCalendar.json'
-import { Calendar, RangeCalendar } from '@midas-ds/components'
+import { Calendar, RangeCalendar, Tab, TabList, TabPanel, Tabs } from '@midas-ds/components'
 import { ComponentHeader } from '@site/src/components/getComponentMetaData'
 import { RangeCalendarExample } from '@site/src/components/examples/calendar/CalendarExamples'
 
@@ -21,19 +21,41 @@ import { RangeCalendarExample } from '@site/src/components/examples/calendar/Cal
 
 Fristående kalenderkomponent
 
-<Playground
-  component={Calendar}
-  api={CalendarApi}
-  initialProps={{ 'aria-label': 'Kalender' }}
-  controls={{
-    selectionMode: {},
-    showMonthYearPicker: {},
-    isDisabled: {},
-    isReadOnly: {},
-    isInvalid: {},
-    errorMessage: { showWhen: 'isInvalid' },
-  }}
-/>
+<Tabs>
+  <TabList aria-label='Kalender'>
+    <Tab id='calendar'>Calendar</Tab>
+    <Tab id='rangecalendar'>RangeCalendar</Tab>
+  </TabList>
+  <TabPanel id='calendar'>
+    <Playground
+      component={Calendar}
+      api={CalendarApi}
+      initialProps={{ 'aria-label': 'Kalender' }}
+      controls={{
+        selectionMode: {},
+        showMonthYearPicker: {},
+        isDisabled: {},
+        isReadOnly: {},
+        isInvalid: {},
+        errorMessage: { showWhen: 'isInvalid' },
+      }}
+    />
+  </TabPanel>
+  <TabPanel id='rangecalendar'>
+    <Playground
+      component={RangeCalendar}
+      api={RangeCalendarApi}
+      initialProps={{ 'aria-label': 'Kalender' }}
+      controls={{
+        showMonthYearPicker: {},
+        isDisabled: {},
+        isReadOnly: {},
+        isInvalid: {},
+        errorMessage: { showWhen: 'isInvalid' },
+      }}
+    />
+  </TabPanel>
+</Tabs>
 
 ## Användning
 
@@ -49,19 +71,6 @@ uncontrolled value sätts med `defaultValue`.
 ### RangeCalendar
 
 Samma props som [DateRangePicker](../date-picker#daterangepicker).
-
-<Playground
-  component={RangeCalendar}
-  api={RangeCalendarApi}
-  initialProps={{ 'aria-label': 'Kalender' }}
-  controls={{
-    showMonthYearPicker: {},
-    isDisabled: {},
-    isReadOnly: {},
-    isInvalid: {},
-    errorMessage: { showWhen: 'isInvalid' },
-  }}
-/>
 
 Exempel med controlled value:
 
