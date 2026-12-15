@@ -27,6 +27,11 @@ export interface ControlConfig<
    * given as `{ prop: value }`, only when that prop has one of these values
    */
   showWhen?: PropName<P> | ShowWhenValues<P>
+  /**
+   * What the choice that leaves the prop out is called, when it has a meaning
+   * of its own, e.g. `Indeterminate` for `progress`. Defaults to `Standard`
+   */
+  unsetLabel?: string
 }
 
 /** The values of other props a control is enabled for, e.g. `{ status: 'error' }` */
@@ -58,6 +63,8 @@ export interface EnumControl extends BaseControl {
   defaultValue?: string
   /** A required prop without a default can't be left out */
   required?: boolean
+  /** What the choice that leaves the prop out is called */
+  unsetLabel?: string
 }
 
 export interface TextControl extends BaseControl {
@@ -84,7 +91,7 @@ const isStringLiteral = (value: string) => /^['"].*['"]$/.test(value.trim())
 export const getControl = (
   name: string,
   prop: ApiProp | undefined,
-  { options, import: importFrom, showWhen }: ControlConfig = {},
+  { options, import: importFrom, showWhen, unsetLabel }: ControlConfig = {},
 ): Control | null => {
   const base = {
     name,
@@ -98,7 +105,7 @@ export const getControl = (
     const names = Object.keys(options)
     return names.length === 1
       ? { ...base, kind: 'toggle', option: names[0], named: options }
-      : { ...base, kind: 'enum', options: names, named: options }
+      : { ...base, kind: 'enum', options: names, named: options, unsetLabel }
   }
 
   const values = prop?.type.value?.map(({ value }) => value)
@@ -114,6 +121,7 @@ export const getControl = (
       defaultValue:
         defaultValue === undefined ? undefined : unquote(defaultValue),
       required: prop?.required,
+      unsetLabel,
     }
   }
 
@@ -164,7 +172,8 @@ export const getControls = (
   )
 
   return entries.map(([name, controlConfig = {}]) => {
-    assertProp(name)
+    const isNativeProp = NATIVE_PROPS.includes(name) && controlConfig.options
+    if (!isNativeProp) assertProp(name)
     const { showWhen } = controlConfig
     if (typeof showWhen === 'string') assertProp(showWhen)
     else if (showWhen) Object.keys(showWhen).forEach(assertProp)
@@ -193,6 +202,9 @@ const RADIO_LIMIT = 3
 
 export const usesRadios = (control: EnumControl) =>
   enumChoices(control).length <= RADIO_LIMIT
+
+/** Props from React's own types, which the API docs leave out. They need options */
+const NATIVE_PROPS = ['type']
 
 const LINK_PROPS = [
   'href',
