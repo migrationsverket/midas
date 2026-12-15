@@ -102,10 +102,11 @@ const ControlRow = ({
       )
     case 'enum': {
       const choices = enumChoices(control).map(choice => choice ?? UNSET)
-      const selected = (value as string) ?? (choices.includes(UNSET) ? UNSET : null)
+      const selected =
+        (value as string) ?? (choices.includes(UNSET) ? UNSET : null)
       const select = (key: unknown) => onChange(key === UNSET ? undefined : key)
       const choiceLabel = (choice: string) =>
-        choice === UNSET ? 'Standard' : choice
+        choice === UNSET ? (control.unsetLabel ?? 'Standard') : choice
 
       return usesRadios(control) ? (
         <RadioGroup

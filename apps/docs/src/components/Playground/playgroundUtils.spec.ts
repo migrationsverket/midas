@@ -127,6 +127,17 @@ describe('getControl', () => {
     ).toMatchObject({ import: 'lucide-react', showWhen: 'icon' })
   })
 
+  it('should keep the name for leaving the prop out', () => {
+    const progress = prop({ name: 'number', raw: 'number' })
+
+    expect(
+      getControl('progress', progress, {
+        options: { 30: 30, 60: 60 },
+        unsetLabel: 'Indeterminate',
+      }),
+    ).toMatchObject({ kind: 'enum', unsetLabel: 'Indeterminate' })
+  })
+
   it('should map strings to a text control', () => {
     expect(
       getControl('label', prop({ name: 'string', raw: 'string' })),
@@ -527,6 +538,15 @@ describe('getControls', () => {
     expect(() => getControls(api, { varaint: {} })).toThrow(
       'Playground: Button has no prop "varaint"',
     )
+  })
+
+  it('should allow type with options, since the API docs leave out native props', () => {
+    const api = { displayName: 'TextField', props: {} } as ApiDoc
+
+    expect(getControls(api, { type: { options: ['email'] } })).toMatchObject([
+      { name: 'type', kind: 'enum', options: ['email'] },
+    ])
+    expect(() => getControls(api, { type: {} })).toThrow()
   })
 
   it('should throw for a prop that cannot be a control', () => {
