@@ -1,3 +1,9 @@
+## 1.0.1 (2026-12-15)
+
+### 🩹 Fixes
+
+- **components,datepicker-styles,select-styles,table-styles:** require theme 4 ([228bf3cec0c](https://github.com/migrationsverket/midas/commit/228bf3cec0c))
+
 # 1.0.0 (2026-12-14)
 
 ### 🩹 Fixes

@@ -1,3 +1,13 @@
+## 18.1.2 (2026-12-15)
+
+### 🩹 Fixes
+
+- **components,datepicker-styles,select-styles,table-styles:** require theme 4 ([228bf3cec0c](https://github.com/migrationsverket/midas/commit/228bf3cec0c))
+
+### 📖 Documentation changes
+
+- **components,link:** say that the icon is placed to the right ([37c95410357](https://github.com/migrationsverket/midas/commit/37c95410357))
+
 ## 18.1.1 (2026-12-15)
 
 ### 🩹 Fixes

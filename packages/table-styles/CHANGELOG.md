@@ -1,3 +1,13 @@
+## 3.0.3 (2026-12-15)
+
+### 🩹 Fixes
+
+- **components,datepicker-styles,select-styles,table-styles:** require theme 4 ([228bf3cec0c](https://github.com/migrationsverket/midas/commit/228bf3cec0c))
+
+### 🧱 Updated Dependencies
+
+- Updated components to 18.1.2
+
 ## 3.0.2 (2026-12-15)
 
 ### 🧱 Updated Dependencies
