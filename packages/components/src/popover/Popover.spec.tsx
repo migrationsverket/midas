@@ -58,3 +58,19 @@ describe('given a DialogTrigger with a Pressable trigger', async () => {
     await expect.element(getByRole('dialog')).toHaveTextContent('Popover')
   })
 })
+
+describe('given a user who prefers reduced motion', async () => {
+  // The test browsers run with prefers-reduced-motion: reduce
+  it('should close the Popover without a transition', async () => {
+    const { getByRole } = await render(<Primary />)
+
+    await userEvent.click(getByRole('button'))
+    const popover = getByRole('dialog').element().closest(`.${styles.popover}`)
+    popover?.setAttribute('data-exiting', 'true')
+
+    expect(window.matchMedia('(prefers-reduced-motion: reduce)').matches).toBe(
+      true,
+    )
+    expect(getComputedStyle(popover!).transitionDuration).toBe('0s')
+  })
+})
