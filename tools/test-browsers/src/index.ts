@@ -133,9 +133,6 @@ const toInstance = (
         capabilities: {
           ...reducedMotionCapabilities[real.browser],
           browserVersion: real.version,
-          // WebdriverIO 10 removed switchFrame for WebDriver BiDi sessions,
-          // and Vitest's provider uses it to enter the test iframe
-          'wdio:enforceWebDriverClassic': true,
         },
       }),
     }
