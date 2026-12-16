@@ -1,5 +1,7 @@
 import { render as baseRender } from 'vitest-browser-react'
 import { commands, server, userEvent, type Locator } from 'vitest/browser'
+// Types the custom setInputFile command
+import type {} from '@midas-ds/test-browsers'
 
 /**
  * Uploads a file with the given name and contents to a file input.

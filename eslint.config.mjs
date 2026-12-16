@@ -15,6 +15,8 @@ const compat = new FlatCompat({
 })
 
 export default [
+  // Declarations written by the typecheck tasks (tsc --build)
+  { ignores: ['**/out-tsc'] },
   ...nx.configs['flat/base'],
   {
     plugins: {
@@ -135,9 +137,9 @@ export default [
     ignores: ['**/*.{spec,test,stories}.{ts,tsx}'],
   },
   {
-    // Visual regression specs use tools/visual-testing, which isn't built:
-    // fine, since the specs aren't part of any package's build either
-    files: ['**/src/visual.spec.tsx'],
+    // Visual regression specs and test helpers use the test tools, which
+    // aren't built: fine, since they aren't part of any package's build either
+    files: ['**/src/visual.spec.tsx', '**/test-utils.ts'],
     rules: {
       '@nx/enforce-module-boundaries': 'off',
     },
