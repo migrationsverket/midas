@@ -3,7 +3,7 @@
 
   &,
   & > svg {
-    height: var(--midas-base-120);
-    width: var(--midas-base-120);
+    height: var(--midas-size-icon-display);
+    width: var(--midas-size-icon-display);
   }
 }
