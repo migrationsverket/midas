@@ -6,6 +6,7 @@ import { ListBoxSection } from './ListBoxSection'
 import { ListBoxHeader } from './ListBoxHeader'
 import { Collection } from '../aria'
 import { childrenSource } from '../utils/childrenSource'
+import { Text } from '../text'
 
 type Story<T extends object = Fruit> = StoryObj<typeof ListBox<T>>
 
@@ -60,6 +61,46 @@ export const Sectioned: Story<(typeof optionsWithSections)[0]> = {
         </Collection>
       </ListBoxSection>
     ),
+  },
+}
+
+/**
+ * Use `<Text slot='label'>` and `<Text slot='description'>` to add a
+ * description to an option. The label is used as the option's `textValue`.
+ */
+export const TextSlots: Story = {
+  args: {
+    items: undefined,
+    selectionMode: 'single',
+    defaultSelectedKeys: ['apple'],
+    children: (
+      <>
+        <ListBoxItem id='apple'>
+          <Text slot='label'>Äpple</Text>
+          <Text slot='description'>Sött och krispigt</Text>
+        </ListBoxItem>
+        <ListBoxItem id='lemon'>
+          <Text slot='label'>Citron</Text>
+          <Text slot='description'>Surt och saftigt</Text>
+        </ListBoxItem>
+        <ListBoxItem
+          id='durian'
+          isDisabled
+        >
+          <Text slot='label'>Durian</Text>
+          <Text slot='description'>Slut i lager</Text>
+        </ListBoxItem>
+      </>
+    ),
+  },
+}
+
+/** The checkboxes stay aligned with a label and description */
+export const TextSlotsMultiple: Story = {
+  args: {
+    ...TextSlots.args,
+    selectionMode: 'multiple',
+    defaultSelectedKeys: ['apple', 'lemon'],
   },
 }
 

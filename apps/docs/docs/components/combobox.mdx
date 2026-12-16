@@ -232,6 +232,27 @@ return (
   <NameAndCodeExample />
 </div>
 
+## Beskrivning för alternativ
+
+Använd `Text` med `slot='label'` och `slot='description'` för att ge ett alternativ en beskrivning under texten. Beskrivningen kopplas till alternativet för skärmläsare. Texten i `slot='label'` används som alternativets `textValue`, alltså det som visas i fältet efter ett val och det som sökningen matchar mot.
+
+```tsx
+<ComboBox label='Frukt'>
+  <ListBoxItem id='apple'>
+    // highlight-start
+    <Text slot='label'>Äpple</Text>
+    <Text slot='description'>Sött och krispigt</Text>
+    // highlight-end
+  </ListBoxItem>
+  <ListBoxItem id='lemon'>
+    <Text slot='label'>Citron</Text>
+    <Text slot='description'>Surt och saftigt</Text>
+  </ListBoxItem>
+</ComboBox>
+```
+
+Om texten i `slot='label'` inte är ren text, ange `textValue` på `ListBoxItem`.
+
 ## Sökning på servern \{#asynkron-laddning\}
 
 När alternativen hämtas från en server sköter servern sökningen. Lägg listan från servern i `items`, så visar ComboBox den som den är utan att filtrera den på söktexten. Då syns även träffar där sökningen matchade något som inte står i alternativet, till exempel en kod eller ett id.

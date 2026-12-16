@@ -6,6 +6,7 @@ import { Collection, type Key } from '../aria'
 import { Select } from './Select'
 import { ListBoxHeader, ListBoxItem, ListBoxSection } from '../list-box'
 import { childrenSource } from '../utils/childrenSource'
+import { Text } from '../text'
 import type { SelectionMode } from '../common/types'
 
 type Story<
@@ -409,6 +410,34 @@ export const LongWords: Story = {
   },
 }
 
+/**
+ * Use `<Text slot='label'>` and `<Text slot='description'>` to add a
+ * description to an option. The label is used as the option's `textValue`.
+ */
+export const TextSlots: Story = {
+  args: {
+    children: (
+      <>
+        <ListBoxItem id='apple'>
+          <Text slot='label'>Äpple</Text>
+          <Text slot='description'>Sött och krispigt</Text>
+        </ListBoxItem>
+        <ListBoxItem id='lemon'>
+          <Text slot='label'>Citron</Text>
+          <Text slot='description'>Surt och saftigt</Text>
+        </ListBoxItem>
+        <ListBoxItem
+          id='durian'
+          isDisabled
+        >
+          <Text slot='label'>Durian</Text>
+          <Text slot='description'>Slut i lager</Text>
+        </ListBoxItem>
+      </>
+    ),
+  },
+}
+
 export const PrimaryOpen: Story = {
   ...open(Primary),
   tags: ['!dev', '!autodocs'],
@@ -444,6 +473,24 @@ export const StaticSectionsOpen: Story = {
 
 export const LongWordsOpen: Story = {
   ...open(LongWords),
+  tags: ['!dev', '!autodocs'],
+}
+
+export const TextSlotsOpen: Story = {
+  ...open(TextSlots),
+  tags: ['!dev', '!autodocs'],
+}
+
+export const TextSlotsMultiple: Story<Item, 'multiple'> = {
+  args: {
+    children: TextSlots.args?.children,
+    selectionMode: 'multiple',
+    defaultValue: ['apple', 'lemon'],
+  },
+}
+
+export const TextSlotsMultipleOpen: Story<Item, 'multiple'> = {
+  ...open(TextSlotsMultiple),
   tags: ['!dev', '!autodocs'],
 }
 
