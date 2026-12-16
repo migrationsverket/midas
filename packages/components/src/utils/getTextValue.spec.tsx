@@ -26,6 +26,23 @@ describe('getTextValue', () => {
     ).toBe('Kiwi 2')
   })
 
+  it('finds the label slot inside a fragment', () => {
+    const hasDescription = true
+
+    expect(
+      getTextValue(
+        hasDescription ? (
+          <>
+            <Text slot='label'>Kiwi</Text>
+            <Text slot='description'>Grön</Text>
+          </>
+        ) : (
+          'Kiwi'
+        ),
+      ),
+    ).toBe('Kiwi')
+  })
+
   it('returns undefined when the label is not plain text', () => {
     expect(
       getTextValue([

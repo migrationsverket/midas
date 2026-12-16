@@ -1,4 +1,4 @@
-import { Children, isValidElement, type ReactNode } from 'react'
+import { Children, Fragment, isValidElement, type ReactNode } from 'react'
 
 /**
  * Derives a collection item's `textValue`, used for typeahead, filtering and
@@ -14,6 +14,12 @@ export const getTextValue = (children: unknown): string | undefined => {
 
   for (const child of Children.toArray(children as ReactNode)) {
     if (!isValidElement<{ slot?: unknown; children?: unknown }>(child)) continue
+
+    if (child.type === Fragment) {
+      const text = getTextValue(child.props.children)
+      if (text !== undefined) return text
+      continue
+    }
 
     const { slot, children: labelChildren } = child.props
     if (slot !== 'label') continue

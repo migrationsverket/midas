@@ -8,6 +8,7 @@ import { I18nProvider } from '../aria'
 import { Select } from './Select'
 import { ListBoxItem } from '../list-box'
 import { TextField } from '../textfield'
+import { Text } from '../text'
 import styles from './Select.module.css'
 
 const {
@@ -484,5 +485,27 @@ describe('given a Select with label and description text slots', async () => {
     await expect
       .element(getByRole('button'))
       .not.toHaveTextContent('Surt och saftigt')
+  })
+})
+
+describe('given a multiple Select with the text slots in a fragment', async () => {
+  it('should show the label in the tag', async () => {
+    const { getByRole } = await render(
+      <Select
+        label='Frukt'
+        selectionMode='multiple'
+        showTags
+        defaultValue={['apple']}
+      >
+        <ListBoxItem id='apple'>
+          <>
+            <Text slot='label'>Äpple</Text>
+            <Text slot='description'>Sött och krispigt</Text>
+          </>
+        </ListBoxItem>
+      </Select>,
+    )
+
+    await expect.element(getByRole('row', { name: 'Äpple' })).toBeVisible()
   })
 })
