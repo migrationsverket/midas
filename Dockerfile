@@ -1,3 +1,12 @@
+# The package.json files of the root and the npm workspaces, so npm ci can
+# link the workspaces. Only these files reach the next stage, so the install
+# layer stays cached until one of them changes
+FROM node:24-slim AS manifests
+WORKDIR /app
+COPY . .
+RUN find . -type f ! -name package.json ! -name package-lock.json -delete \
+  && find . -type d -empty -delete
+
 FROM node:24-slim
 
 # Install basic utilities
@@ -7,7 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /
 WORKDIR /app
 
 # Copy package files
-COPY package*.json ./
+COPY --from=manifests /app ./
 
 # Install dependencies
 RUN npm ci
