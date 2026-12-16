@@ -21,7 +21,7 @@ const getAction = async (Story: typeof Primary) => {
 describe('given horizontal HeaderActions on a large screen', () => {
   beforeEach(({ skip, task }) => {
     skip(
-      task.file.projectName.startsWith('mobile'),
+      task.file.projectName?.startsWith('mobile') ?? false,
       'Labels are hidden on small screens',
     )
   })
@@ -39,7 +39,7 @@ describe('given horizontal HeaderActions on a large screen', () => {
 describe('given horizontal HeaderActions on a small screen', () => {
   beforeEach(({ skip, task }) => {
     skip(
-      task.file.projectName.startsWith('desktop'),
+      task.file.projectName?.startsWith('desktop') ?? false,
       'Labels are shown on large screens',
     )
   })

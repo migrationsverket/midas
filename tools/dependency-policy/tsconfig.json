@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "types": ["node", "vitest"],
-    "noEmit": true
+    "outDir": "out-tsc"
   },
   "include": ["src/**/*.ts", "vitest.config.mts"]
 }
