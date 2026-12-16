@@ -454,7 +454,13 @@ describe('given a ComboBox with a default multi-value', async () => {
         inputRect.top < lastTag.bottom && inputRect.bottom > lastTag.top
 
       expect(tagRows.size, `at ${width}px`).toBeGreaterThan(1)
-      expect(isOnLastTagRow, `at ${width}px`).toBe(roomAfterLastTag >= minWidth)
+      // Layout rounds to fractions of a pixel, so within a pixel of the
+      // minimum width either row is right. Chrome and Edge wrapped at 338px
+      if (Math.abs(roomAfterLastTag - minWidth) < 1) continue
+      expect(
+        isOnLastTagRow,
+        `at ${width}px, ${roomAfterLastTag}px after the last tag`,
+      ).toBe(roomAfterLastTag >= minWidth)
       if (isOnLastTagRow) {
         expect(inputRect.left).toBeGreaterThan(lastTag.right)
         sameRowWidths.push(width)
