@@ -72,6 +72,7 @@ export const TextSlots: Story = {
   args: {
     items: undefined,
     selectionMode: 'single',
+    defaultSelectedKeys: ['apple'],
     children: (
       <>
         <ListBoxItem id='apple'>
@@ -91,6 +92,15 @@ export const TextSlots: Story = {
         </ListBoxItem>
       </>
     ),
+  },
+}
+
+/** The checkboxes stay aligned with a label and description */
+export const TextSlotsMultiple: Story = {
+  args: {
+    ...TextSlots.args,
+    selectionMode: 'multiple',
+    defaultSelectedKeys: ['apple', 'lemon'],
   },
 }
 

@@ -481,6 +481,19 @@ export const TextSlotsOpen: Story = {
   tags: ['!dev', '!autodocs'],
 }
 
+export const TextSlotsMultiple: Story<Item, 'multiple'> = {
+  args: {
+    children: TextSlots.args?.children,
+    selectionMode: 'multiple',
+    defaultValue: ['apple', 'lemon'],
+  },
+}
+
+export const TextSlotsMultipleOpen: Story<Item, 'multiple'> = {
+  ...open(TextSlotsMultiple),
+  tags: ['!dev', '!autodocs'],
+}
+
 /** Shown on the components index in the docs, hidden from Storybook */
 export const Preview: Story = {
   tags: ['!dev', '!autodocs', '!snapshot'],
