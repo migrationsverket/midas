@@ -39,8 +39,14 @@
     "lucide-react": "^1.1.0"
   },
   "exports": {
-    ".": "./index.js",
-    "./default.css": "./assets/default.css"
+    ".": {
+      "@midas-ds/source": "./src/index.ts",
+      "default": "./index.js"
+    },
+    "./default.css": {
+      "@midas-ds/source": "./src/default.css",
+      "default": "./assets/default.css"
+    }
   },
   "dependencies": {
     "@internationalized/string": "^3.2.10",

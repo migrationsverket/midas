@@ -31,8 +31,14 @@
     "directory": "packages/layout"
   },
   "exports": {
-    ".": "./index.js",
-    "./default.css": "./assets/default.css"
+    ".": {
+      "@midas-ds/source": "./src/index.ts",
+      "default": "./index.js"
+    },
+    "./default.css": {
+      "@midas-ds/source": "./src/default.css",
+      "default": "./assets/default.css"
+    }
   },
   "peerDependencies": {
     "@midas-ds/components": "^18.0.0",
