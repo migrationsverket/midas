@@ -1,3 +1,9 @@
+## 3.0.5 (2026-12-16)
+
+### 🧱 Updated Dependencies
+
+- Updated components to 18.3.0
+
 ## 3.0.4 (2026-12-15)
 
 ### 🧱 Updated Dependencies

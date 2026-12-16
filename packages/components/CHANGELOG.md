@@ -1,3 +1,9 @@
+## 18.3.0 (2026-12-16)
+
+### 🚀 Features
+
+- **components,list-box:** style label and description slots ([#1577](https://github.com/migrationsverket/midas/pull/1577))
+
 ## 18.2.0 (2026-12-15)
 
 ### 🚀 Features
