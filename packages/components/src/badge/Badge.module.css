@@ -1,21 +1,45 @@
+/*
+ * Standalone: a static status label, e.g. in a table cell or a list.
+ * Inside BadgeContainer: the notification bubble on an icon (see below).
+ */
 .badge {
-  font-family: var(--midas-typography-font-family);
-  background-color: var(--midas-badge-background);
-  min-width: 0.5rem;
-  min-height: 0.5rem;
-  border-radius: 0.5rem;
-  font-size: 0.625rem;
-  color: var(--midas-text-on-color);
+  --badge-background: var(--midas-layer-accent-01-base);
+  --badge-border-color: var(--midas-border-color-subtle);
 
-  &.hasChildren {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 0.25rem;
-    min-height: 1rem;
+  align-items: center;
+  background-color: var(--badge-background);
+  border: 1px solid var(--badge-border-color);
+  border-radius: 1rem;
+  color: var(--midas-text-primary);
+  display: inline-flex;
+  font-family: var(--midas-typography-font-family);
+  font-size: var(--midas-typography-font-size-20);
+  line-height: var(--midas-typography-line-height-20);
+  padding: 0 var(--midas-space-small);
+  white-space: nowrap;
+
+  &.success {
+    --badge-background: var(--midas-support-background-success);
+    --badge-border-color: var(--midas-support-border-success);
+  }
+
+  &.info {
+    --badge-background: var(--midas-support-background-info);
+    --badge-border-color: var(--midas-support-border-info);
+  }
+
+  &.important {
+    --badge-background: var(--midas-support-background-important);
+    --badge-border-color: var(--midas-support-border-important);
+  }
+
+  &.warning {
+    --badge-background: var(--midas-support-background-warning);
+    --badge-border-color: var(--midas-support-border-warning);
   }
 }
 
+/* Notification bubble: always red, ignores `color` */
 .badgeContainer {
   display: flex;
   flex-shrink: 0;
@@ -23,10 +47,28 @@
   position: relative;
 
   .badge {
+    background-color: var(--midas-badge-background);
+    border: none;
+    border-radius: 0.5rem;
+    color: var(--midas-text-on-color);
+    display: block;
+    font-size: 0.625rem;
+    line-height: inherit;
+    min-height: 0.5rem;
+    min-width: 0.5rem;
+    padding: 0;
     position: absolute;
-    top: 0;
     right: 0;
+    top: 0;
     transform: translate(50%, -50%);
     transform-origin: center left;
+    white-space: normal;
+
+    &.hasChildren {
+      display: flex;
+      justify-content: center;
+      min-height: 1rem;
+      padding: 0 0.25rem;
+    }
   }
 }
