@@ -444,8 +444,14 @@ describe('given a ComboBox with a default multi-value', async () => {
         tags.map(tag => Math.round(tag.getBoundingClientRect().top)),
       )
       const { columnGap, paddingRight } = getComputedStyle(fieldContent)
+      // clientWidth leaves out a scrollbar, as the tags can overflow the
+      // field's max-height. Chrome and Edge draw one that takes up room
+      const contentRight =
+        fieldContent.getBoundingClientRect().left +
+        fieldContent.clientLeft +
+        fieldContent.clientWidth
       const roomAfterLastTag =
-        fieldContent.getBoundingClientRect().right -
+        contentRight -
         parseFloat(paddingRight) -
         lastTag.right -
         parseFloat(columnGap)
@@ -454,7 +460,10 @@ describe('given a ComboBox with a default multi-value', async () => {
         inputRect.top < lastTag.bottom && inputRect.bottom > lastTag.top
 
       expect(tagRows.size, `at ${width}px`).toBeGreaterThan(1)
-      expect(isOnLastTagRow, `at ${width}px`).toBe(roomAfterLastTag >= minWidth)
+      expect(
+        isOnLastTagRow,
+        `at ${width}px, ${roomAfterLastTag}px after the last tag`,
+      ).toBe(roomAfterLastTag >= minWidth)
       if (isOnLastTagRow) {
         expect(inputRect.left).toBeGreaterThan(lastTag.right)
         sameRowWidths.push(width)
