@@ -1,3 +1,13 @@
+## 18.3.1 (2026-12-17)
+
+### 🩹 Fixes
+
+- **deps:** go back to webdriverio 9 ([#1581](https://github.com/migrationsverket/midas/pull/1581))
+
+### 🧱 Updated Dependencies
+
+- Updated theme to 4.0.1
+
 ## 18.3.0 (2026-12-16)
 
 ### 🚀 Features

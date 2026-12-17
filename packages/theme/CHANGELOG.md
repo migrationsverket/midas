@@ -1,3 +1,9 @@
+## 4.0.1 (2026-12-17)
+
+### 📖 Documentation changes
+
+- **docs,theme:** drop the pre-v18 notices and fix the theme README examples ([f1ff69843f8](https://github.com/migrationsverket/midas/commit/f1ff69843f8))
+
 # 4.0.0 (2026-12-14)
 
 ### 🚀 Features
