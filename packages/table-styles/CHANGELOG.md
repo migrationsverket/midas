@@ -1,3 +1,10 @@
+## 3.0.7 (2026-12-18)
+
+### 🧱 Updated Dependencies
+
+- Updated components to 18.3.2
+- Updated theme to 4.1.0
+
 ## 3.0.6 (2026-12-17)
 
 ### 🧱 Updated Dependencies

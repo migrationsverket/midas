@@ -1,3 +1,9 @@
+## 4.1.0 (2026-12-18)
+
+### 🚀 Features
+
+- **theme:** add size.icon-display and use it in EmptyState ([#1579](https://github.com/migrationsverket/midas/pull/1579))
+
 ## 4.0.1 (2026-12-17)
 
 ### 📖 Documentation changes
