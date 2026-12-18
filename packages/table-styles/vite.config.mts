@@ -1,3 +1,4 @@
+import { defaultClientConditions } from 'vite'
 import type { UserConfig } from 'vite'
 import dts from 'unplugin-dts/vite'
 import { libInjectCss } from 'vite-plugin-lib-inject-css'
@@ -9,19 +10,25 @@ export default {
   root: import.meta.dirname,
   cacheDir: '../../node_modules/.vite/packages/table-styles',
   resolve: {
-    tsconfigPaths: true,
-    alias: {
-      '@midas-ds/components/default.css': '../components/src/default.css',
-    },
+    // Resolves the workspace packages to their sources, see their exports
+    conditions: ['@midas-ds/source', ...defaultClientConditions],
   },
   plugins: [
     libInjectCss(),
     dts({
+      // The published types: no declaration maps, which would point at
+      // sources that aren't published, and not a project references build
+      compilerOptions: { composite: false, declarationMap: false },
       entryRoot: 'src',
       tsconfigPath: 'tsconfig.lib.json',
       // Stories and tests aren't part of the published types
-      exclude: ['**/*.stories.tsx', '**/*.spec.ts', '**/*.spec.tsx'],
-      pathsToAliases: false,
+      exclude: [
+        '**/*.stories.tsx',
+        '**/*.spec.ts',
+        '**/*.spec.tsx',
+        // Imported translations, part of the JavaScript
+        '**/*.json',
+      ],
     }),
     viteStaticCopy({
       targets: [

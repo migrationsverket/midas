@@ -2,14 +2,16 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import Select, { CSSObjectWithLabel, MultiValueProps } from 'react-select'
 import { options } from '@midas-ds/test-utils'
 import { variables } from '@midas-ds/theme'
-import '@midas-ds/select-styles/lib/react-select.css'
+import '@midas-ds/select-styles/react-select.css'
 import { Button, DialogTrigger, Label, Modal, Text } from '@midas-ds/components'
 
 type Story = StoryObj<typeof Select>
 
 const inputId = 'react-select'
 
-export default {
+// Typed rather than inferred: the declaration emitted for the typecheck
+// can't name react-select's internal types
+const meta: Meta<typeof Select> = {
   component: Select,
   title: 'Components/ReactSelect',
   tags: ['autodocs'],
@@ -34,7 +36,9 @@ export default {
       <Select {...args} />
     </div>
   ),
-} satisfies Meta<typeof Select>
+}
+
+export default meta
 
 export const Primary: Story = {}
 

@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig, defaultClientConditions } from 'vite'
 import react from '@vitejs/plugin-react'
 import dts from 'unplugin-dts/vite'
 import { viteStaticCopy } from 'vite-plugin-static-copy'
@@ -18,10 +18,8 @@ export default defineConfig({
   root,
   cacheDir: '../../node_modules/.vite/packages/layout',
   resolve: {
-    tsconfigPaths: true,
-    alias: {
-      '@midas-ds/components/default.css': '../components/src/default.css',
-    },
+    // Resolves the workspace packages to their sources, see their exports
+    conditions: ['@midas-ds/source', ...defaultClientConditions],
   },
   plugins: [
     react(),
@@ -32,16 +30,15 @@ export default defineConfig({
       ],
     }),
     dts({
+      // The published types: no declaration maps, which would point at
+      // sources that aren't published, and not a project references build
+      compilerOptions: { composite: false, declarationMap: false },
       entryRoot: 'src',
       tsconfigPath: join(root, 'tsconfig.lib.json'),
       include: ['src'],
       bundleTypes: false,
       // Stories and tests aren't part of the published types
       exclude: ['**/*.stories.tsx', '**/*.spec.ts', '**/*.spec.tsx'],
-      // Keep @midas-ds/* imports as package imports. By default tsconfig
-      // paths are rewritten to relative paths into the monorepo's sources,
-      // which don't exist in the published package.
-      pathsToAliases: false,
     }),
     libInjectCss(),
     preserveUseClientDirective(),

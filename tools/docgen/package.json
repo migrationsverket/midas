@@ -3,10 +3,17 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "main": "./src/index.js",
-  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "@midas-ds/source": "./src/index.ts",
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./package.json": "./package.json"
+  },
   "dependencies": {
-    "@nx/devkit": "23.1.2",
+    "@nx/devkit": "24.0.4",
     "glob": "^14.0.4",
     "react-docgen-typescript": "^2.2.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
