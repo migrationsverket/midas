@@ -81,7 +81,12 @@
       "specifierSource": "conventional-commits",
       "currentVersionResolver": "git-tag",
       "updateDependents": "auto",
-      "preserveLocalDependencyProtocols": false
+      "preserveLocalDependencyProtocols": false,
+      "preserveMatchingDependencyRanges": [
+        "devDependencies",
+        "peerDependencies",
+        "optionalDependencies"
+      ]
     },
     "releaseTag": {
       "pattern": "{projectName}@v{version}"
