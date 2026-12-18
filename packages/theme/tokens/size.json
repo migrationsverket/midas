@@ -6,6 +6,10 @@
       "$value": "{base.90}",
       "$description": "Standardstorlek för ikoner. 1.25rem / 20px."
     },
+    "icon-display": {
+      "$value": "{base.120}",
+      "$description": "Ikonstorlek för framträdande, dekorativa ikoner, t.ex. i EmptyState. 2rem / 32px."
+    },
     "icon-sm": {
       "$value": "{base.80}",
       "$description": "Liten ikonstorlek för kompakta kontexter. 1rem / 16px."
