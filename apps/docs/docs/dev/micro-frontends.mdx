@@ -13,7 +13,7 @@ Kort sammanfattat:
 
 - Dela `@midas-ds/components`, `react-aria-components`, `react-aria`, `react-stately` och
   `lucide-react` som singletons, inte bara `react` och `react-dom`. Det är samma paket som Midas har som
-  [peer dependencies](/get-started/install#beroenden).
+  [peer dependencies](/get-started/install#beroenden). Använder ni `@midas-ds/layout` delar ni även den.
 - Låt bara skalet (värdappen, "host") importera `default.css` och rendera de globala
   leverantörerna: `I18nProvider`, `GlobalToastRegion`, `RouterProvider` och `ColorSchemeSwitch`.
 - Håll alla appar på samma major-version av Midas, och uppdatera skalet först.
@@ -27,6 +27,10 @@ när bara React delas.
 Midas och React Aria har tillstånd på modulnivå: toast-kön, språkinställning, routing och
 hantering av fokus och overlays. Lucide har `LucideProvider`. Varje kopia av paketen på sidan får sitt
 eget tillstånd. Därför måste alla appar använda samma kopia.
+
+`@midas-ds/layout` har React-kontexter för paneler, navigering och sidhuvud, till exempel den som
+`PanelProvider` och `usePanels` använder. En kontext fungerar bara när leverantören och komponenten
+som läser den kommer från samma kopia av paketet.
 
 ```ts title="vite.config.ts (alla appar, både skal och remotes)"
 import { federation } from '@module-federation/vite'
@@ -46,6 +50,8 @@ export default defineConfig({
         'react-aria': singleton('^3.54.0'),
         'react-stately': singleton('^3.52.0'),
         'lucide-react': singleton('^1.1.0'),
+        // Om appen använder @midas-ds/layout
+        '@midas-ds/layout': singleton('^1.0.0'),
       },
     }),
   ],
@@ -54,7 +60,9 @@ export default defineConfig({
 
 `shared` ser likadan ut med `@module-federation/enhanced` för webpack och Rspack.
 
-Använder ni `@midas-ds/layout` eller `@midas-ds/table-styles` delar ni även dem på samma sätt.
+`@midas-ds/table-styles` har inget eget tillstånd och fungerar även om varje app har sin egen kopia.
+Ni kan dela den för att den bara ska laddas en gång, men ni behöver inte. `@midas-ds/theme`
+installeras tillsammans med `@midas-ds/components` och behöver inte delas.
 
 Ange samma intervall som Midas har för sina peer dependencies, se tabellen under
 [Beroenden](/get-started/install#beroenden). Låt alla appar lista `react-aria-components`, `react-aria` och
@@ -79,6 +87,7 @@ app. Över gränsen mellan apparna slutar de fungera:
 | En `Select` eller `ComboBox` från en remote öppnas inte i skalets `Modal` | Skalets modal och remotens popover hanterar fokus var för sig |
 | Escape stänger skalets modal i stället för remotens popover               | Samma orsak                                                   |
 | Länkar i en remote laddar om sidan                                        | Skalets `RouterProvider` når inte remotens kopia              |
+| `usePanels()` i en remote öppnar ingen panel i skalet                     | Skalets `PanelProvider` når inte remotens kopia av layout     |
 
 När det finns flera kopior av `@midas-ds/components` på sidan varnar Midas i konsolen under
 utveckling:
@@ -122,6 +131,10 @@ export default function Widget() {
   return <Button>Från remoten</Button>
 }
 ```
+
+Samma sak gäller `@midas-ds/layout/default.css`, som sätter stilar på `<html>` och `<body>`, och
+stilarna i `@midas-ds/datepicker-styles` och `@midas-ds/select-styles`. Deras klassnamn är desamma i
+alla versioner, så importera dem också bara i skalet.
 
 Komponenternas egen CSS behöver ni inte göra något åt. Klassnamnen bygger på innehållet i
 CSS:en, så två versioner kan inte skriva över varandras stilar.
