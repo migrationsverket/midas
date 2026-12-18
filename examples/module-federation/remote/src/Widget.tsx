@@ -1,6 +1,6 @@
 // Exposed to the host as remote/Widget. No default.css import here, and no
-// providers: the host's I18nProvider and GlobalToastRegion apply, as long as
-// Midas is shared.
+// providers: the host's I18nProvider, GlobalToastRegion and PanelProvider
+// apply, as long as Midas and layout are shared.
 import {
   Button,
   DatePicker,
@@ -8,8 +8,11 @@ import {
   Select,
   toastQueue,
 } from '@midas-ds/components'
+import { usePanels } from '@midas-ds/layout'
 
 export default function Widget() {
+  const { addPanel } = usePanels()
+
   return (
     <section
       style={{
@@ -40,6 +43,19 @@ export default function Widget() {
         }
       >
         Visa toast
+      </Button>
+      {/* Opens a panel in the host's PanelRegion */}
+      <Button
+        variant='secondary'
+        onPress={() =>
+          addPanel({
+            id: 'remote-panel',
+            title: 'Panel från remoten',
+            children: 'Öppnad av remoten, visas i värdens PanelRegion.',
+          })
+        }
+      >
+        Öppna panel
       </Button>
     </section>
   )
