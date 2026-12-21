@@ -5,6 +5,8 @@ import * as stories from './DatePicker.stories'
 import styles from './DatePicker.module.css'
 import { render } from '../../test-utils'
 import { I18nProvider } from '../aria'
+import { parseDate } from '@internationalized/date'
+import { DatePicker } from './DatePicker'
 
 const {
   Required,
@@ -89,5 +91,39 @@ describe('given a DatePicker in a flex row', async () => {
       `.${styles.datePicker}`,
     ) as HTMLElement
     expect(field.getBoundingClientRect().width).toBe(400)
+  })
+})
+
+describe('given a DatePicker with room below for some months only', async () => {
+  // In en-US, February 2026 spans 4 weeks, March 5 and May 6
+  it('keeps the calendar in place when changing month', async () => {
+    await render(
+      <I18nProvider locale='en-US'>
+        <div style={{ height: '100vh', overflow: 'auto' }}>
+          <div style={{ height: 'calc(100vh - 420px)' }} />
+          <DatePicker
+            label='Date'
+            defaultValue={parseDate('2026-02-10')}
+          />
+          <div style={{ height: '100vh' }} />
+        </div>
+      </I18nProvider>,
+    )
+
+    await page.getByRole('button', { name: /^Open calendar/ }).click()
+    const grid = page.getByRole('grid')
+    await expect.element(grid).toBeVisible()
+    const popover = grid.element().closest('[data-placement]') as HTMLElement
+    const initial = popover.getBoundingClientRect().toJSON()
+    const placement = popover.dataset.placement
+
+    for (const month of ['March 2026', 'April 2026', 'May 2026']) {
+      await userEvent.keyboard('[PageDown]')
+      await expect
+        .element(page.getByRole('heading', { name: month }))
+        .toBeVisible()
+      expect(popover.dataset.placement).toBe(placement)
+      expect(popover.getBoundingClientRect().toJSON()).toEqual(initial)
+    }
   })
 })
