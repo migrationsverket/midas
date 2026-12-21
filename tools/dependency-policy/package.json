@@ -1,0 +1,14 @@
+{
+  "name": "@midas-ds/dependency-policy",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/policy.ts",
+  "types": "./src/policy.ts",
+  "exports": {
+    ".": "./src/policy.ts",
+    "./externals": "./src/externals.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {}
+}
