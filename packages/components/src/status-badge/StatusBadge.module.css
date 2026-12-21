@@ -1,0 +1,36 @@
+.statusBadge {
+  --status-badge-background: var(--midas-layer-accent-01-base);
+  --status-badge-border-color: var(--midas-border-color-subtle);
+
+  align-items: center;
+  background-color: var(--status-badge-background);
+  border: 1px solid var(--status-badge-border-color);
+  border-radius: 1rem;
+  color: var(--midas-text-primary);
+  display: inline-flex;
+  font-family: var(--midas-typography-font-family);
+  font-size: var(--midas-typography-font-size-20);
+  line-height: var(--midas-typography-line-height-20);
+  padding: 0 var(--midas-space-small);
+  white-space: nowrap;
+
+  &.success {
+    --status-badge-background: var(--midas-support-background-success);
+    --status-badge-border-color: var(--midas-support-border-success);
+  }
+
+  &.info {
+    --status-badge-background: var(--midas-support-background-info);
+    --status-badge-border-color: var(--midas-support-border-info);
+  }
+
+  &.important {
+    --status-badge-background: var(--midas-support-background-important);
+    --status-badge-border-color: var(--midas-support-border-important);
+  }
+
+  &.warning {
+    --status-badge-background: var(--midas-support-background-warning);
+    --status-badge-border-color: var(--midas-support-border-warning);
+  }
+}
