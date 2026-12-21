@@ -1,3 +1,13 @@
+## 1.0.9 (2026-12-21)
+
+### 🩹 Fixes
+
+- **layout,header:** size HeaderAction icons in CSS ([599f7bd329d](https://github.com/migrationsverket/midas/commit/599f7bd329d))
+
+### 🔧 Maintenance
+
+- import dependency-policy as an ESM package ([98d7ac62a80](https://github.com/migrationsverket/midas/commit/98d7ac62a80))
+
 ## 1.0.8 (2026-12-21)
 
 ### 🔧 Maintenance
