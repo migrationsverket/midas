@@ -1,3 +1,0 @@
-import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{n as t}from"./iframe-B_LCzC5M.js";import{D as n,O as r,a as i,o as a}from"./blocks-gwNgOIXd.js";function o(e){let t={h1:`h1`,p:`p`,...r(),...e.components};return c.jsxs(c.Fragment,{children:[c.jsx(i,{title:`Components/Intro`}),`
-`,c.jsx(t.h1,{id:`komponenter`,children:`Komponenter`}),`
-`,c.jsx(t.p,{children:`Här listas exempel på hur du kan använda vardera komponent. Props, kodexempel se hur de beter sig responsivt m.m.`})]})}function s(e={}){let{wrapper:t}={...r(),...e.components};return t?c.jsx(t,{...e,children:c.jsx(o,{...e})}):o(e)}var c;function l(){return(l=e((()=>{c=t(),n(),a()})))()}l();export{s as default};
