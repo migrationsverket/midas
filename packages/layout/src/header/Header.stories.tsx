@@ -61,8 +61,8 @@ export const MobileVerticalActions: Story = {
     <Header>
       <HeaderLogo />
       <HeaderActions orientation='vertical'>
-        <HeaderAction icon={<Search size={20} />}>Sök</HeaderAction>
-        <HeaderAction icon={<Globe size={20} />}>Språk</HeaderAction>
+        <HeaderAction icon={<Search />}>Sök</HeaderAction>
+        <HeaderAction icon={<Globe />}>Språk</HeaderAction>
       </HeaderActions>
       <VerticalMobileMenu />
     </Header>

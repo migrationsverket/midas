@@ -13,9 +13,9 @@ import {
 } from '@midas-ds/layout'
 
 const collapsibleActions = [
-  { id: 'profile', label: 'Min profil', icon: <User size={20} /> },
-  { id: 'settings', label: 'Inställningar', icon: <Settings size={20} /> },
-  { id: 'help', label: 'Hjälp', icon: <CircleQuestionMark size={20} /> },
+  { id: 'profile', label: 'Min profil', icon: <User /> },
+  { id: 'settings', label: 'Inställningar', icon: <Settings /> },
+  { id: 'help', label: 'Hjälp', icon: <CircleQuestionMark /> },
 ]
 
 export default function HeaderOverflowExample() {
@@ -27,10 +27,10 @@ export default function HeaderOverflowExample() {
         <HeaderLogo />
         <HeaderTitle>Mitt system</HeaderTitle>
         <HeaderActions>
-          <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
+          <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
           {isNarrow ? (
             <MenuTrigger>
-              <HeaderAction aria-label='Fler alternativ' icon={<Ellipsis size={20} />} />
+              <HeaderAction aria-label='Fler alternativ' icon={<Ellipsis />} />
               <MenuPopover>
                 <Menu>
                   {collapsibleActions.map(action => (

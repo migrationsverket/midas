@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render } from 'vitest-browser-react'
 import { composeStories } from '@storybook/react-vite'
-import { Settings } from 'lucide-react'
+import { Bell, Settings } from 'lucide-react'
 import { HeaderActions } from './HeaderActions'
 import { HeaderAction } from '../header-action'
 import * as stories from './HeaderActions.stories'
@@ -72,7 +72,7 @@ describe('given an icon-only HeaderAction', () => {
       <HeaderActions>
         <HeaderAction
           aria-label='Inställningar'
-          icon={<Settings size={20} />}
+          icon={<Settings />}
         />
       </HeaderActions>,
     )
@@ -81,5 +81,38 @@ describe('given an icon-only HeaderAction', () => {
       .getBoundingClientRect()
 
     expect({ width, height }).toEqual({ width: 40, height: 40 })
+  })
+})
+
+describe('given a HeaderAction with a Lucide icon', () => {
+  it('sizes the icon to 20px without a size on the icon', async () => {
+    const { getByRole } = await render(
+      <HeaderActions>
+        <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
+      </HeaderActions>,
+    )
+    const icon = getByRole('button', { name: 'Notiser' })
+      .element()
+      .querySelector('svg')!
+      .getBoundingClientRect()
+
+    expect({ width: icon.width, height: icon.height }).toEqual({
+      width: 20,
+      height: 20,
+    })
+  })
+
+  it('keeps the icon at 20px when the icon has its own size', async () => {
+    const { getByRole } = await render(
+      <HeaderActions>
+        <HeaderAction icon={<Bell size={32} />}>Notiser</HeaderAction>
+      </HeaderActions>,
+    )
+    const icon = getByRole('button', { name: 'Notiser' })
+      .element()
+      .querySelector('svg')!
+      .getBoundingClientRect()
+
+    expect(icon.width).toBe(20)
   })
 })

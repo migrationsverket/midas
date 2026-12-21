@@ -19,8 +19,8 @@ export default function HeaderMobileExample() {
         <HeaderLogo />
         <HeaderTitle>Mitt system</HeaderTitle>
         <HeaderActions>
-          <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
-          <HeaderAction icon={<User size={20} />}>Min profil</HeaderAction>
+          <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
+          <HeaderAction icon={<User />}>Min profil</HeaderAction>
         </HeaderActions>
         <MobileMenu title='Mitt system'>
           <Navigation>

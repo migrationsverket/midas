@@ -83,7 +83,7 @@ export const MobileMenu = ({
           value={{ orientation: orientation ?? headerActions.orientation }}
         >
           <HeaderAction
-            icon={<Menu size={20} />}
+            icon={<Menu />}
             className={clsx(
               styles.triggerButton,
               placement === 'right' && styles.right,

@@ -16,9 +16,9 @@ export default {
 export const Primary: Story = {
   render: args => (
     <HeaderActions {...args}>
-      <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
-      <HeaderAction icon={<Settings size={20} />}>Inställningar</HeaderAction>
-      <HeaderAction icon={<User size={20} />}>Min profil</HeaderAction>
+      <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
+      <HeaderAction icon={<Settings />}>Inställningar</HeaderAction>
+      <HeaderAction icon={<User />}>Min profil</HeaderAction>
     </HeaderActions>
   ),
 }

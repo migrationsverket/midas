@@ -22,9 +22,9 @@ import {
 } from '@midas-ds/layout'
 
 const collapsibleActions = [
-  { id: 'profile', label: 'Min profil', icon: <User size={20} /> },
-  { id: 'settings', label: 'Inställningar', icon: <Settings size={20} /> },
-  { id: 'help', label: 'Hjälp', icon: <CircleQuestionMark size={20} /> },
+  { id: 'profile', label: 'Min profil', icon: <User /> },
+  { id: 'settings', label: 'Inställningar', icon: <Settings /> },
+  { id: 'help', label: 'Hjälp', icon: <CircleQuestionMark /> },
 ]
 
 export const BasicHeaderExample = () => (
@@ -36,7 +36,7 @@ export const BasicHeaderExample = () => (
       <HeaderLogo />
       <HeaderTitle>Mitt system</HeaderTitle>
       <HeaderActions>
-        <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
+        <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
       </HeaderActions>
       <MobileMenu title='Mitt system'>
         <Navigation>
@@ -67,12 +67,12 @@ export const OverflowHeaderExample = () => {
         <HeaderLogo />
         <HeaderTitle>Mitt system</HeaderTitle>
         <HeaderActions>
-          <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
+          <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
           {isNarrow ? (
             <MenuTrigger>
               <HeaderAction
                 aria-label='Fler alternativ'
-                icon={<Ellipsis size={20} />}
+                icon={<Ellipsis />}
               />
               <MenuPopover>
                 <Menu>
@@ -113,11 +113,9 @@ export const HeaderActionsExample = () => {
         <HeaderLogo />
         <HeaderTitle>Mitt system</HeaderTitle>
         <HeaderActions>
-          <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
-          <HeaderAction icon={<User size={20} />}>Min profil</HeaderAction>
-          <HeaderAction icon={<Settings size={20} />}>
-            Inställningar
-          </HeaderAction>
+          <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
+          <HeaderAction icon={<User />}>Min profil</HeaderAction>
+          <HeaderAction icon={<Settings />}>Inställningar</HeaderAction>
         </HeaderActions>
       </Header>
     </div>
@@ -133,9 +131,9 @@ export const VerticalHeaderActionsExample = () => (
       <HeaderLogo />
       <HeaderTitle>Mitt system</HeaderTitle>
       <HeaderActions orientation='vertical'>
-        <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
-        <HeaderAction icon={<User size={20} />}>Min profil</HeaderAction>
-        <HeaderAction icon={<Settings size={20} />}>Inställningar</HeaderAction>
+        <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
+        <HeaderAction icon={<User />}>Min profil</HeaderAction>
+        <HeaderAction icon={<Settings />}>Inställningar</HeaderAction>
       </HeaderActions>
     </Header>
   </div>
