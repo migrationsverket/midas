@@ -4,6 +4,9 @@ import { page, userEvent } from 'vitest/browser'
 import * as stories from './DateRangePicker.stories'
 import styles from './DatePicker.module.css'
 import { render } from '../../test-utils'
+import { parseDate } from '@internationalized/date'
+import { I18nProvider } from '../aria'
+import { DateRangePicker } from './DateRangePicker'
 
 const { WithClearButton, InFlexRow } = composeStories(stories)
 
@@ -55,5 +58,26 @@ describe('given a DateRangePicker in a flex row', async () => {
       `.${styles.datePicker}`,
     ) as HTMLElement
     expect(field.getBoundingClientRect().width).toBe(400)
+  })
+})
+
+describe('given a DateRangePicker in a month spanning four weeks', async () => {
+  it('shows six weeks in the calendar', async () => {
+    await render(
+      <I18nProvider locale='en-US'>
+        <DateRangePicker
+          label='Dates'
+          defaultValue={{
+            start: parseDate('2026-02-10'),
+            end: parseDate('2026-02-12'),
+          }}
+        />
+      </I18nProvider>,
+    )
+
+    await page.getByRole('button', { name: /^Open calendar/ }).click()
+    const grid = page.getByRole('grid')
+    await expect.element(grid).toBeVisible()
+    expect(grid.element().querySelectorAll('tbody tr')).toHaveLength(6)
   })
 })
