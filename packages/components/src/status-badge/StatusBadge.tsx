@@ -10,16 +10,14 @@ export interface StatusBadgeProps extends React.HTMLAttributes<HTMLSpanElement> 
   type?: FeedbackStatus
 }
 
-export const StatusBadge = ({
-  children,
-  className,
-  type,
-  ...rest
-}: StatusBadgeProps) => (
-  <span
-    className={clsx(styles.statusBadge, type && styles[type], className)}
-    {...rest}
-  >
-    {children}
-  </span>
+export const StatusBadge = React.forwardRef<HTMLSpanElement, StatusBadgeProps>(
+  ({ children, className, type, ...rest }, ref) => (
+    <span
+      ref={ref}
+      className={clsx(styles.statusBadge, type && styles[type], className)}
+      {...rest}
+    >
+      {children}
+    </span>
+  ),
 )
