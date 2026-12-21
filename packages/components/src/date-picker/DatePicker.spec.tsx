@@ -94,84 +94,39 @@ describe('given a DatePicker in a flex row', async () => {
   })
 })
 
-const openAndPageThroughMonths = async (spaceAbove: string) => {
-  await render(
-    <I18nProvider locale='en-US'>
-      <div style={{ height: '100vh', overflow: 'auto' }}>
-        <div style={{ height: spaceAbove }} />
-        <DatePicker
-          label='Date'
-          defaultValue={parseDate('2026-02-10')}
-        />
-        <div style={{ height: '100vh' }} />
-      </div>
-    </I18nProvider>,
-  )
-
-  await page.getByRole('button', { name: /^Open calendar/ }).click()
-  await expect.element(page.getByRole('grid')).toBeVisible()
-  const calendar = page.getByRole('application').element()
-  const popover = calendar.closest('[data-placement]') as HTMLElement
-  const field = page.getByRole('group').element()
-
-  const snapshot = () => ({
-    placement: popover.dataset.placement,
-    popover: popover.getBoundingClientRect().toJSON(),
-    calendar: calendar.getBoundingClientRect(),
-    field: field.getBoundingClientRect(),
-  })
-
-  const months = [snapshot()]
-  // In en-US, February 2026 spans 4 weeks, March 5 and May 6
-  for (const month of ['March 2026', 'April 2026', 'May 2026']) {
-    await userEvent.keyboard('[PageDown]')
-    await expect
-      .element(page.getByRole('heading', { name: month }))
-      .toBeVisible()
-    months.push(snapshot())
-  }
-  return months
-}
-
 describe('given a DatePicker with room below for five weeks but not six', async () => {
-  it('keeps the popover in place when changing month', async () => {
-    const [first, ...rest] = await openAndPageThroughMonths(
-      'calc(100vh - 420px)',
+  it('keeps the calendar in place, showing six weeks, when changing month', async () => {
+    await render(
+      <I18nProvider locale='en-US'>
+        <div style={{ height: '100vh', overflow: 'auto' }}>
+          <div style={{ height: 'calc(100vh - 420px)' }} />
+          <DatePicker
+            label='Date'
+            defaultValue={parseDate('2026-02-10')}
+          />
+          <div style={{ height: '100vh' }} />
+        </div>
+      </I18nProvider>,
     )
 
-    for (const month of rest) {
-      expect(month.placement).toBe(first.placement)
-      expect(month.popover).toEqual(first.popover)
-    }
-  })
-})
+    await page.getByRole('button', { name: /^Open calendar/ }).click()
+    const grid = page.getByRole('grid')
+    await expect.element(grid).toBeVisible()
+    const popover = grid.element().closest('[data-placement]') as HTMLElement
+    const weeks = () => grid.element().querySelectorAll('tbody tr').length
+    const placement = popover.dataset.placement
+    const rect = popover.getBoundingClientRect().toJSON()
+    expect(weeks()).toBe(6)
 
-describe('given a DatePicker that opens below', async () => {
-  it('fits the calendar to the month, right below the field', async () => {
-    const months = await openAndPageThroughMonths('100px')
-
-    expect(months[0].placement).toBe('bottom')
-    expect(months[0].calendar.height).toBeLessThan(months[3].calendar.height)
-    for (const month of months) {
-      expect(month.placement).toBe('bottom')
-      expect(month.calendar.top - month.field.bottom).toBe(
-        months[0].calendar.top - months[0].field.bottom,
-      )
-    }
-  })
-})
-
-describe('given a DatePicker that opens above', async () => {
-  it('fits the calendar to the month, right above the field', async () => {
-    const months = await openAndPageThroughMonths('calc(100vh - 150px)')
-
-    expect(months[0].placement).toBe('top')
-    expect(months[0].calendar.height).toBeLessThan(months[3].calendar.height)
-    for (const month of months) {
-      expect(month.placement).toBe('top')
-      expect(month.field.top - month.calendar.bottom).toBe(
-        months[0].field.top - months[0].calendar.bottom,
-      )
+    // In en-US, February 2026 spans 4 weeks, March 5 and May 6
+    for (const month of ['March 2026', 'April 2026', 'May 2026']) {
+      await userEvent.keyboard('[PageDown]')
+      await expect
+        .element(page.getByRole('heading', { name: month }))
+        .toBeVisible()
+      expect(weeks()).toBe(6)
+      expect(popover.dataset.placement).toBe(placement)
+      expect(popover.getBoundingClientRect().toJSON()).toEqual(rect)
     }
   })
 })

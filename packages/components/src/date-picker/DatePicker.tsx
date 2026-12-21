@@ -83,7 +83,10 @@ export const DatePicker = React.forwardRef(
         </DatePickerInputField>
         {errorPosition === 'bottom' && <FieldError>{errorMessage}</FieldError>}
         <DatePickerPopover>
-          <Calendar />
+          {/* Always six weeks, the most a month can span. Otherwise the popover
+           * changes height with the month and React Aria repositions it,
+           * flipping it between top and bottom near the edge of the screen. */}
+          <Calendar weeksInMonth={6} />
         </DatePickerPopover>
       </AriaDatePicker>
     )

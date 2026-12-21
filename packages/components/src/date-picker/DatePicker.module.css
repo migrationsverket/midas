@@ -85,15 +85,5 @@
 
 .popover {
   composes: dropdownAnimation from '../common/overlay.module.css';
-  display: flex;
-  flex-direction: column;
-
-  /* The calendar keeps transparent room for six weeks around itself, see
-   * Calendar.module.css. Let clicks there through to the page. */
-  pointer-events: none;
-
-  & > * {
-    pointer-events: auto;
-    box-shadow: 0 3px 5px 0 rgb(0 0 0 / 20%);
-  }
+  box-shadow: 0 3px 5px 0 rgb(0 0 0 / 20%);
 }

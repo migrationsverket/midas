@@ -87,35 +87,6 @@
   }
 }
 
-/* In a date picker's popover, keep room for six weeks, the most a month
- * can span. Otherwise the popover changes height with the month and React
- * Aria repositions it, flipping it between top and bottom when there is room
- * below for five weeks but not six. The room is a transparent margin on the
- * side away from the trigger, so the calendar itself fits the month. Each
- * missing week is a row plus the table's 2px border spacing. */
-:is([data-trigger='DatePicker'], [data-trigger='DateRangePicker']) .container {
-  --missing-weeks: 0;
-
-  margin-bottom: calc(
-    var(--missing-weeks) * (var(--midas-size-control-md) + 2px)
-  );
-
-  &:has(tbody > tr:nth-child(5):last-child) {
-    --missing-weeks: 1;
-  }
-
-  &:has(tbody > tr:nth-child(4):last-child) {
-    --missing-weeks: 2;
-  }
-
-  [data-placement='top'] & {
-    margin-top: calc(
-      var(--missing-weeks) * (var(--midas-size-control-md) + 2px)
-    );
-    margin-bottom: 0;
-  }
-}
-
 .header {
   display: flex;
   align-items: center;
