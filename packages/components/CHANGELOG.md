@@ -1,3 +1,15 @@
+## 18.4.0 (2026-12-21)
+
+### 🚀 Features
+
+- **components,date-picker:** always show six weeks in the calendar ([#1586](https://github.com/migrationsverket/midas/pull/1586))
+
+### 🔧 Maintenance
+
+- replace tsconfig paths with project refs ([627d369b34d](https://github.com/migrationsverket/midas/commit/627d369b34d))
+- resolve workspace packages via exports ([25d839843cf](https://github.com/migrationsverket/midas/commit/25d839843cf))
+- link the projects as npm workspaces ([cf682842c55](https://github.com/migrationsverket/midas/commit/cf682842c55))
+
 ## 18.3.2 (2026-12-18)
 
 ### 🚀 Features

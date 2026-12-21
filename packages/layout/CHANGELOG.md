@@ -1,3 +1,15 @@
+## 1.0.8 (2026-12-21)
+
+### 🔧 Maintenance
+
+- replace tsconfig paths with project refs ([627d369b34d](https://github.com/migrationsverket/midas/commit/627d369b34d))
+- resolve workspace packages via exports ([25d839843cf](https://github.com/migrationsverket/midas/commit/25d839843cf))
+- link the projects as npm workspaces ([cf682842c55](https://github.com/migrationsverket/midas/commit/cf682842c55))
+
+### 🧱 Updated Dependencies
+
+- Updated components to 18.4.0
+
 ## 1.0.7 (2026-12-18)
 
 ### 🧱 Updated Dependencies
