@@ -1,9 +1,0 @@
-import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{n as t}from"./iframe-l-twMz_b.js";import{n,t as r}from"./Button-BDs1atW8.js";import{n as i,t as a}from"./bell-CUEeCUFx.js";import{i as o,n as s,r as c,t as l}from"./BadgeContainer-BXPzOLFc.js";var u,d,f,p,m,h;function g(){return(g=e((()=>{i(),o(),n(),s(),u=t(),d={component:c,title:`Components/Badge`,tags:[`autodocs`],parameters:{layout:`centered`},args:{},render:e=>u.jsx(r,{variant:`icon`,"aria-label":`Notiser`,children:u.jsxs(l,{children:[u.jsx(a,{}),u.jsx(c,{...e,"data-testid":`badge`})]})})},f={},p={args:{children:`1`}},m={args:{children:`123`}},h=[`NoLabel`,`WithLabel`,`LongLabel`],f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`{}`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`{
-  args: {
-    children: '1'
-  }
-}`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`{
-  args: {
-    children: '123'
-  }
-}`,...m.parameters?.docs?.source}}}})))()}g();export{m as LongLabel,f as NoLabel,p as WithLabel,h as __namedExportsOrder,d as default};

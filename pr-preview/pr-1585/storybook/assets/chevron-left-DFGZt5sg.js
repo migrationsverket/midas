@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-CRPlNszT.js";import{n as t,t as n}from"./createLucideIcon-BHs48-zD.js";var r,i;function a(){return(a=e((()=>{t(),(r={name:`chevron-left`,size:24,node:[[`path`,{d:`m15 18-6-6 6-6`,key:`1wnfg3`}]]}).node,i=n(r)})))()}export{a as n,i as t};
