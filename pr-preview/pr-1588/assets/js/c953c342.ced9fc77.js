@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_midas_ds_docs=self.webpackChunk_midas_ds_docs||[]).push([["4764"],{1762(e){e.exports=JSON.parse('{"metadata":{"permalink":"/pr-preview/pr-1588/release-notes","page":1,"postsPerPage":10,"totalPages":4,"totalCount":33,"nextPage":"/pr-preview/pr-1588/release-notes/page/2","blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
