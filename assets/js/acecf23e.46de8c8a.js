@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_midas_ds_docs=self.webpackChunk_midas_ds_docs||[]).push([["3220"],{1912(s){s.exports=JSON.parse('{"blogBasePath":"/release-notes","blogTitle":"Blog","authorsListPath":"/release-notes/authors"}')}}]);
