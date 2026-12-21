@@ -47,7 +47,7 @@ import { Bell, House } from 'lucide-react'
   <HeaderLogo />
   <HeaderTitle>Mitt system</HeaderTitle>
   <HeaderActions>
-    <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
+    <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
   </HeaderActions>
   <MobileMenu title='Mitt system'>
     <Navigation>
@@ -101,9 +101,9 @@ I Header läggs globala handlingar, alltså handlingar som användaren ska kunna
   <HeaderLogo />
   <HeaderTitle>Mitt system</HeaderTitle>
   <HeaderActions>
-    <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
-    <HeaderAction icon={<User size={20} />}>Min profil</HeaderAction>
-    <HeaderAction icon={<Settings size={20} />}>Inställningar</HeaderAction>
+    <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
+    <HeaderAction icon={<User />}>Min profil</HeaderAction>
+    <HeaderAction icon={<Settings />}>Inställningar</HeaderAction>
   </HeaderActions>
 </Header>
 ```
@@ -124,9 +124,9 @@ Variant för tjänster som ingår i den externa kundresan och ska likna migratio
 
 ```tsx
 <HeaderActions orientation='vertical'>
-  <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
-  <HeaderAction icon={<User size={20} />}>Min profil</HeaderAction>
-  <HeaderAction icon={<Settings size={20} />}>Inställningar</HeaderAction>
+  <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
+  <HeaderAction icon={<User />}>Min profil</HeaderAction>
+  <HeaderAction icon={<Settings />}>Inställningar</HeaderAction>
 </HeaderActions>
 ```
 
@@ -143,8 +143,8 @@ import { Header, HeaderActions, HeaderAction, HeaderLogo, HeaderTitle } from '@m
 import { Bell, Ellipsis, Settings, User } from 'lucide-react'
 
 const collapsibleActions = [
-  { id: 'profile', label: 'Min profil', icon: <User size={20} /> },
-  { id: 'settings', label: 'Inställningar', icon: <Settings size={20} /> },
+  { id: 'profile', label: 'Min profil', icon: <User /> },
+  { id: 'settings', label: 'Inställningar', icon: <Settings /> },
 ]
 
 function AppHeader() {
@@ -156,12 +156,12 @@ function AppHeader() {
       <HeaderLogo />
       <HeaderTitle>Mitt system</HeaderTitle>
       <HeaderActions>
-        <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
+        <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
         {isNarrow ? (
           <MenuTrigger>
             <HeaderAction
               aria-label='Fler alternativ'
-              icon={<Ellipsis size={20} />}
+              icon={<Ellipsis />}
             />
             <MenuPopover>
               <Menu>
@@ -220,8 +220,8 @@ export const MobileHeaderExample = () => {
       <HeaderLogo />
       <HeaderTitle>Mitt system</HeaderTitle>
       <HeaderActions>
-        <HeaderAction icon={<Bell size={20} />}>Notiser</HeaderAction>
-        <HeaderAction icon={<User size={20} />}>Min profil</HeaderAction>
+        <HeaderAction icon={<Bell />}>Notiser</HeaderAction>
+        <HeaderAction icon={<User />}>Min profil</HeaderAction>
       </HeaderActions>
       <MobileMenu title='Mitt system'>
         <Navigation>

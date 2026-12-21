@@ -11,7 +11,7 @@ export interface HeaderActionProps extends Omit<
   ButtonProps,
   'icon' | 'size' | 'variant'
 > {
-  /** The action's icon, 20px, e.g. `<Bell size={20} />` */
+  /** The action's icon, e.g. `<Bell />`. HeaderAction sets its size */
   icon?: ReactNode
   /**
    * The label. In horizontal HeaderActions it's hidden on small screens,
