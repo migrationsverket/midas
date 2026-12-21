@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_midas_ds_docs=self.webpackChunk_midas_ds_docs||[]).push([["589"],{75388(s,e,c){c.d(e,{createInfoServices:()=>d.v});var d=c(50821);c(64761)}}]);
