@@ -1,0 +1,131 @@
+---
+slug: 18.4.0
+title: Release 18.4.0
+authors: midas
+tags: [release-notes, v18]
+date: 2026-12-21
+---
+
+Sedan 18.0.0 kan `Breadcrumbs` samla brödsmulorna i en meny, alternativ i `Select`, `ComboBox` och `ListBox` kan få en beskrivning och kalendern i `DatePicker` och `DateRangePicker` visar alltid sex veckor. Knappen för att ta bort en `Tag` visas nu när `TagGroup` har `onRemove`.
+
+| Paket                         | Version  |
+| ----------------------------- | -------- |
+| `@midas-ds/components`        | `18.4.0` |
+| `@midas-ds/theme`             | `4.1.0`  |
+| `@midas-ds/layout`            | `1.0.8`  |
+| `@midas-ds/datepicker-styles` | `1.0.3`  |
+| `@midas-ds/table-styles`      | `3.0.8`  |
+
+{/* truncate */}
+
+## ⚠️ Ändringar som kan märkas i din app
+
+Inget i API:et är borttaget, men de här två ändringarna syns i gränssnittet och kan påverka dina tester.
+
+### DatePicker och DateRangePicker: alltid sex veckor
+
+Kalendern i `DatePicker` och `DateRangePicker` visar nu alltid sex veckor, det största antal veckor en månad kan sträcka sig över. Veckorna efter månadens slut fylls med dagar från nästa månad. De är gråa och går inte att välja, precis som de dagar utanför månaden som redan visades. Tidigare ändrade kalendern höjd när man bytte månad, och nära kanten av skärmen hoppade den då mellan att visas ovanför och under fältet.
+
+Det här kan påverka dina tester:
+
+- **Dagar som hittas på sin siffra:** `getByText('5')` kan nu träffa mer än en dag, till exempel både 5 februari och 5 mars. Använd dagens tillgängliga namn i stället, det innehåller veckodag och hela datumet.
+
+  ```diff
+  - await page.getByText('5').click()
+  + await page.getByRole('button', { name: 'torsdag 5 februari 2026' }).click()
+  ```
+
+- **Rader och celler:** tester som räknar raderna eller dagarna i kalendern får nu alltid 6 rader och 42 dagar.
+- **Skärmdumpar:** visuella regressionstester med en öppen kalender ändras för månader som sträcker sig över fyra eller fem veckor.
+
+Kalendern är upp till två rader högre än förut, så nära skärmens nederkant öppnas den oftare ovanför fältet.
+
+### Tag: knappen för att ta bort följer `onRemove`
+
+En `Tag` får nu en knapp för att ta bort den när `TagGroup` har `onRemove`, som i React Aria. `isDismissable` på `Tag` gör inte längre något och är markerad som deprecated.
+
+- Har din `TagGroup` en `onRemove` får taggarna nu en knapp, även utan `isDismissable`.
+- Har taggarna `isDismissable` men `TagGroup` saknar `onRemove` försvinner knappen. Utan `onRemove` tog den ändå inte bort något.
+
+```diff
+- <TagGroup aria-label='Filter'>
++ <TagGroup
++   aria-label='Filter'
++   onRemove={keys => list.remove(...keys)}
++ >
+    <TagList items={list.items}>
+-     {item => <Tag isDismissable>{item.name}</Tag>}
++     {item => <Tag>{item.name}</Tag>}
+    </TagList>
+  </TagGroup>
+```
+
+Se [Tag](/components/tag#dismissable) för ett komplett exempel.
+
+## 🚀 Nya funktioner
+
+### Breadcrumbs: samla brödsmulorna i en meny
+
+Enligt riktlinjen ska alla brödsmulor utom den första och den sista samlas i en meny när de är fler än fyra. Den menyn behöver du inte längre bygga själv. Sätt `collapseOverflow` på `Breadcrumbs` och ge varje `Breadcrumb` en `href`, så renderas den som en länk i brödsmulorna och som ett menyval i menyn.
+
+```tsx
+<Breadcrumbs
+  items={items}
+  // highlight-next-line
+  collapseOverflow
+>
+  {item => (
+    <Breadcrumb
+      id={item.id}
+      href={item.href}
+    >
+      {item.label}
+    </Breadcrumb>
+  )}
+</Breadcrumbs>
+```
+
+Funktionen kräver att brödsmulorna anges med `items`. Lägger du en egen länk i `Breadcrumb`, till exempel `Link` med `as`, anger du menyvalen själv med `renderOverflowItem`. Se [Breadcrumbs](/components/breadcrumbs#overflow), där finns även ett exempel med React Router.
+
+### Beskrivning för alternativ i Select, ComboBox och ListBox
+
+Med `Text` och `slot='label'` och `slot='description'` kan ett alternativ få en beskrivning under texten. Beskrivningen kopplas till alternativet för skärmläsare.
+
+```tsx
+<Select label='Frukt'>
+  <ListBoxItem id='apple'>
+    // highlight-start
+    <Text slot='label'>Äpple</Text>
+    <Text slot='description'>Sött och krispigt</Text>
+    // highlight-end
+  </ListBoxItem>
+</Select>
+```
+
+Texten i `slot='label'` används som alternativets `textValue`, så den visas i fältet efter ett val och används när användaren skriver för att hitta ett alternativ. Samma sak gäller nu `MenuItem`. Är texten i `slot='label'` inte ren text anger du `textValue` som förut. Se [Select](/components/select#beskrivning-för-alternativ) och [ComboBox](/components/combobox#beskrivning-för-alternativ).
+
+### Token för stora ikoner
+
+`@midas-ds/theme` 4.1.0 har en ny token, `size.icon-display` (`--midas-size-icon-display`, 32px), för stora dekorativa ikoner. `EmptyState` använder den för sin ikon.
+
+## 🩹 Fixar
+
+- **ComboBox:** i en read-only eller disabled `ComboBox` med flerval går taggarna inte längre att ta bort med tangentbordet.
+- **Popover:** när användaren har valt minskad rörelse i systemet stängs en `Popover` nu utan övergång, precis som den öppnas.
+- **Theme 4:** `@midas-ds/components`, `@midas-ds/datepicker-styles`, `@midas-ds/select-styles` och `@midas-ds/table-styles` kräver nu `@midas-ds/theme` 4. I 18.0.0 godtogs även 3.18. Har din app själv `@midas-ds/theme` 3 som beroende behöver den uppgraderas till 4, annars installeras två versioner.
+
+Se alla förändringar i detalj på changelog:
+
+- [components@v18.1.0](https://github.com/migrationsverket/midas/releases/tag/components%40v18.1.0)
+- [components@v18.1.1](https://github.com/migrationsverket/midas/releases/tag/components%40v18.1.1)
+- [components@v18.1.2](https://github.com/migrationsverket/midas/releases/tag/components%40v18.1.2)
+- [components@v18.2.0](https://github.com/migrationsverket/midas/releases/tag/components%40v18.2.0)
+- [components@v18.3.0](https://github.com/migrationsverket/midas/releases/tag/components%40v18.3.0)
+- [components@v18.3.1](https://github.com/migrationsverket/midas/releases/tag/components%40v18.3.1)
+- [components@v18.3.2](https://github.com/migrationsverket/midas/releases/tag/components%40v18.3.2)
+- [components@v18.4.0](https://github.com/migrationsverket/midas/releases/tag/components%40v18.4.0)
+- [theme@v4.0.1](https://github.com/migrationsverket/midas/releases/tag/theme%40v4.0.1)
+- [theme@v4.1.0](https://github.com/migrationsverket/midas/releases/tag/theme%40v4.1.0)
+- [datepicker-styles@v1.0.1](https://github.com/migrationsverket/midas/releases/tag/datepicker-styles%40v1.0.1)
+- [select-styles@v1.1.81](https://github.com/migrationsverket/midas/releases/tag/select-styles%40v1.1.81)
+- [table-styles@v3.0.3](https://github.com/migrationsverket/midas/releases/tag/table-styles%40v3.0.3)
