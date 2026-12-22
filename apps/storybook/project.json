@@ -18,6 +18,7 @@
     },
     "build": {
       "executor": "nx:run-commands",
+      "inputs": ["default", "^production", "storybookStories"],
       "outputs": ["{workspaceRoot}/dist/storybook/ui"],
       "options": {
         "command": "npx storybook build",
@@ -28,6 +29,9 @@
     },
     "build:ci": {
       "executor": "nx:run-commands",
+      "cache": true,
+      "dependsOn": ["theme:style-dictionary-generate"],
+      "inputs": ["default", "^production", "storybookStories"],
       "outputs": ["{workspaceRoot}/dist/docs/storybook"],
       "options": {
         "command": "npx storybook build",
