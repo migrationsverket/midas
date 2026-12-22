@@ -22,8 +22,8 @@
           }
         },
         "refactor": {
+          "semverBump": "none",
           "changelog": {
-            "semverBump": "none",
             "title": "🏭 Refactoring"
           }
         },
