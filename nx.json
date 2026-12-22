@@ -213,7 +213,8 @@
       "!{projectRoot}/.storybook/**/*",
       "!{projectRoot}/src/test-setup.[jt]s",
       "!{projectRoot}/tsconfig.storybook.json",
-      "!{projectRoot}/.stylelintrc(.(json|yml|yaml|js))?"
+      "!{projectRoot}/.stylelintrc.json",
+      "!{projectRoot}/**/__screenshots__/**/*"
     ],
     "storybookStories": [
       "{workspaceRoot}/packages/**/*.stories.@(js|jsx|ts|tsx|mdx)"
