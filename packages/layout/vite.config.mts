@@ -7,7 +7,10 @@ import { libInjectCss } from 'vite-plugin-lib-inject-css'
 import { globSync } from 'glob'
 import { fileURLToPath } from 'node:url'
 import preserveUseClientDirective from 'rollup-plugin-preserve-use-client'
-import { externalsFrom } from '@midas-ds/dependency-policy/externals'
+import {
+  externalsFrom,
+  noBundledDependencies,
+} from '@midas-ds/dependency-policy/externals'
 import manifest from './package.json' with { type: 'json' }
 
 const root = import.meta.dirname
@@ -42,6 +45,7 @@ export default defineConfig({
     }),
     libInjectCss(),
     preserveUseClientDirective(),
+    noBundledDependencies(),
   ],
 
   build: {

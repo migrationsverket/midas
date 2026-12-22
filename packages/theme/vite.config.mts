@@ -2,6 +2,7 @@ import { defaultClientConditions } from 'vite'
 import dts from 'unplugin-dts/vite'
 import type { UserConfig } from 'vite'
 import { viteStaticCopy } from 'vite-plugin-static-copy'
+import { noBundledDependencies } from '@midas-ds/dependency-policy/externals'
 
 export default {
   root: import.meta.dirname,
@@ -32,6 +33,7 @@ export default {
         },
       ],
     }),
+    noBundledDependencies(),
   ],
   // Configuration for building your library.
   // See: https://vitejs.dev/guide/build.html#library-mode

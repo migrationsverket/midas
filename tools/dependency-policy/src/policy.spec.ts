@@ -1,9 +1,10 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createRequire } from 'node:module'
+import { build } from 'vite'
 import { describe, expect, it } from 'vitest'
 import { checkManifest, checkPeersAreInstalled, type Manifest } from './policy'
-import { externalsFrom } from './externals'
+import { externalsFrom, noBundledDependencies } from './externals'
 
 const workspaceRoot = join(import.meta.dirname, '../../..')
 const require = createRequire(join(workspaceRoot, 'package.json'))
@@ -122,6 +123,34 @@ describe('externalsFrom', () => {
       expect(isExternal(id)).toBe(false)
     },
   )
+})
+
+describe('noBundledDependencies', () => {
+  // policy.ts imports semver
+  const buildPolicy = (dependencies: Manifest['dependencies']) =>
+    build({
+      configFile: false,
+      root: import.meta.dirname,
+      logLevel: 'silent',
+      plugins: [noBundledDependencies()],
+      build: {
+        write: false,
+        lib: { entry: 'policy.ts', formats: ['es'] },
+        rolldownOptions: {
+          external: externalsFrom({ name: '@midas-ds/example', dependencies }),
+        },
+      },
+    })
+
+  it('accepts a declared dependency', async () => {
+    await expect(buildPolicy({ semver: '^7.0.0' })).resolves.toBeDefined()
+  })
+
+  it('rejects an undeclared dependency', async () => {
+    await expect(buildPolicy({})).rejects.toThrow(
+      /policy\.ts would bundle .*semver/,
+    )
+  })
 })
 
 describe('published packages', () => {
