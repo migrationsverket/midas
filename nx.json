@@ -22,8 +22,8 @@
           }
         },
         "refactor": {
+          "semverBump": "none",
           "changelog": {
-            "semverBump": "none",
             "title": "🏭 Refactoring"
           }
         },
@@ -34,7 +34,9 @@
         },
         "style": {
           "semverBump": "none",
-          "title": "✏️ Code style changes"
+          "changelog": {
+            "title": "✏️ Code style changes"
+          }
         },
         "revert": {
           "changelog": {
@@ -47,11 +49,10 @@
             "title": "🍬 DevOps changes"
           }
         },
-        "types": {
-          "__INVALID__": {
-            "changelog": {
-              "title": "Uncategorized changes"
-            }
+        "__INVALID__": {
+          "semverBump": "none",
+          "changelog": {
+            "title": "Uncategorized changes"
           }
         }
       }
