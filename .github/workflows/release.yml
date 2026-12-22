@@ -27,15 +27,10 @@ jobs:
           # to force triggering on-publish workflow
           token: ${{ secrets.PAT }}
 
-      - name: Setup Node
-        uses: actions/setup-node@v6
+      - name: Install dependencies
+        uses: ./.github/actions/setup
         with:
-          node-version-file: '.nvmrc'
           registry-url: 'https://registry.npmjs.org'
-          cache: npm
-
-      - name: Install packages
-        run: npm ci
 
         # We need to set github email and name as nx release will
         # create new tag with version and create new github release
