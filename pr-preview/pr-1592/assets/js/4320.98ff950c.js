@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_midas_ds_docs=self.webpackChunk_midas_ds_docs||[]).push([["4320"],{12035(s,e,c){c.d(e,{createCynefinServices:()=>d.t});var d=c(2412);c(64761)}}]);
