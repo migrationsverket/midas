@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_midas_ds_docs=self.webpackChunk_midas_ds_docs||[]).push([["9110"],{90597(s,a,e){e.r(a),e.d(a,{Primary:()=>t,default:()=>d});let d={component:e(60732).J,title:"Components/Typography/Label",tags:["autodocs"]},t={args:{children:"I am a label"}}}}]);
