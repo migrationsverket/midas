@@ -12,7 +12,7 @@
 
   /* The attribute selectors outweigh Button's own size classes */
   &[data-icon-only] {
-    padding: calc(var(--midas-space-50) - var(--border-width));
+    padding: calc(var(--midas-space-50) - var(--midas-border-width));
   }
 
   &[data-orientation='vertical'] {
@@ -24,7 +24,7 @@
   /* Horizontal actions show only their icons on small screens. Vertical ones
    * keep their labels, as on migrationsverket.se */
   .headerAction:not([data-orientation='vertical']) {
-    padding-inline: calc(var(--midas-space-50) - var(--border-width));
+    padding-inline: calc(var(--midas-space-50) - var(--midas-border-width));
 
     .label {
       position: absolute;
