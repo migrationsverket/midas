@@ -23,6 +23,10 @@ jobs:
         # we need full repo history with tags, so we are setting fetch-depth: 0
         with:
           fetch-depth: 0
+          # Leave out the old file contents, which are most of the 2.5 GB. Git
+          # fetches the few that Nx compares. With tree:0, as in pr-checks.yml,
+          # it would have to fetch something for every commit Nx looks at
+          filter: blob:none
           # We need to pass Personal Access Token in order
           # to force triggering on-publish workflow
           token: ${{ secrets.PAT }}
