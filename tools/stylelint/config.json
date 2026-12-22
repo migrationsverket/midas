@@ -1,0 +1,14 @@
+{
+  "extends": ["../../.stylelintrc.json"],
+  "reportNeedlessDisables": true,
+  "rules": {
+    "csstools/value-no-unknown-custom-properties": [
+      true,
+      {
+        "importFrom": [
+          "packages/theme/src/lib/style-dictionary-dist/variables.css"
+        ]
+      }
+    ]
+  }
+}
