@@ -144,6 +144,7 @@
       "inputs": ["default", "^production"]
     },
     "test": {
+      "dependsOn": ["theme:style-dictionary-generate"],
       "inputs": [
         "default",
         "^production",
@@ -153,6 +154,7 @@
       "cache": true
     },
     "a11y*": {
+      "dependsOn": ["theme:style-dictionary-generate"],
       "inputs": [
         "default",
         "^production",

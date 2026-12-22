@@ -94,10 +94,6 @@ jobs:
       - name: Derive appropriate SHAs for base and head for `nx affected` commands
         uses: nrwl/nx-set-shas@v5
 
-      # The tests import the generated design tokens
-      - name: Generate theme tokens
-        run: npx nx run theme:style-dictionary-generate
-
       # `serial` runs one test file at a time: Vitest opens a tab per file,
       # and unlike Chromium, Firefox and WebKit throttle timers and
       # animations in the tabs that aren't focused, which made their tests
