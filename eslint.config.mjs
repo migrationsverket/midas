@@ -137,6 +137,30 @@ export default [
     ignores: ['**/*.{spec,test,stories}.{ts,tsx}'],
   },
   {
+    // Consumers can't install private packages, so published code can't use
+    // them. Nx sets these tags from "private" in package.json
+    files: ['**/src/**/*.{ts,tsx}'],
+    ignores: ['**/*.{spec,test,stories}.{ts,tsx}'],
+    rules: {
+      '@nx/enforce-module-boundaries': [
+        'error',
+        {
+          enforceBuildableLibDependency: true,
+          depConstraints: [
+            {
+              sourceTag: 'npm:public',
+              onlyDependOnLibsWithTags: ['npm:public'],
+            },
+            {
+              sourceTag: '*',
+              onlyDependOnLibsWithTags: ['*'],
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // Visual regression specs and test helpers use the test tools, which
     // aren't built: fine, since they aren't part of any package's build either
     files: ['**/src/visual.spec.tsx', '**/test-utils.ts'],
