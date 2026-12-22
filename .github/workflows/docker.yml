@@ -24,8 +24,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      # All services use the same Dockerfile, so building one checks them all
       - name: Build Docker image
-        run: docker compose build
+        run: docker compose build cli
 
       - name: Start CLI and Verdaccio
         run: docker compose up -d cli verdaccio
