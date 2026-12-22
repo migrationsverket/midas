@@ -31,14 +31,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Setup Node
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: '.nvmrc'
-          cache: npm
-
       - name: Install dependencies
-        run: npm ci
+        uses: ./.github/actions/setup
 
       - name: Lint, test and build website
         run: npx nx run-many -t lint,test,build --projects=docs

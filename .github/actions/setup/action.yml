@@ -1,0 +1,22 @@
+name: 'Setup'
+description: 'Sets up Node and installs the dependencies'
+
+inputs:
+  registry-url:
+    description: 'The npm registry to set up authentication for, see actions/setup-node'
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Node
+      uses: actions/setup-node@v6
+      with:
+        node-version-file: '.nvmrc'
+        registry-url: ${{ inputs.registry-url }}
+
+    # The audit takes much longer than the install itself, and nothing uses the
+    # result: the dependency review checks PRs for vulnerabilities. There is no
+    # npm cache, as restoring it takes as long as it saves
+    - name: Install dependencies
+      shell: bash
+      run: npm ci --no-audit
