@@ -120,7 +120,7 @@
   transition:
     opacity 0.15s ease-in-out,
     box-shadow 1s ease-in-out;
-  box-shadow: 0 3px 5px 0 rgba(0 0 0 / 20%);
+  box-shadow: 0 3px 5px 0 rgb(0 0 0 / 20%);
   font-family: var(--midas-typography-font-family);
   border-color: transparent;
   border-radius: 0;
@@ -516,6 +516,6 @@
   backdrop-filter: var(--midas-overlay-blur);
 
   .react-datepicker {
-    box-shadow: 0 3px 5px 0 rgba(0 0 0 / 20%);
+    box-shadow: 0 3px 5px 0 rgb(0 0 0 / 20%);
   }
 }

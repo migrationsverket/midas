@@ -12,7 +12,7 @@
     }
 
     .midas__value-container--is-multi {
-      padding: 4px 0 3px 0;
+      padding: 4px 0 3px;
     }
 
     .midas__indicator {
@@ -48,7 +48,7 @@
     gap: var(--midas-space-xsmall);
     height: 100%;
     overflow-x: auto;
-    padding: 8px 0 7px 0;
+    padding: 8px 0 7px;
 
     &:not(:has(.midas__placeholder, .midas__single-value)) {
       display: flex;
@@ -195,7 +195,7 @@
 
   .midas__menu {
     margin-top: 4px;
-    box-shadow: 0 4px 5px rgba(0 0 0 / 20%);
+    box-shadow: 0 4px 5px rgb(0 0 0 / 20%);
   }
 
   .midas__menu-list {
