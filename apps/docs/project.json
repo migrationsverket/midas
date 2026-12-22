@@ -9,6 +9,7 @@
     "build": {
       "executor": "nx:run-commands",
       "dependsOn": ["theme:style-dictionary-generate", "^build", "^docgen"],
+      "inputs": ["production", "^production", "storybookStories"],
       "outputs": ["{workspaceRoot}/dist/docs"],
       "options": {
         "command": "docusaurus build --out-dir ../../dist/docs",
@@ -27,6 +28,9 @@
         "^docgen",
         "^docgen-watch"
       ]
+    },
+    "test": {
+      "inputs": ["...", "storybookStories"]
     },
     "contrast-check": {
       "executor": "nx:run-commands",
