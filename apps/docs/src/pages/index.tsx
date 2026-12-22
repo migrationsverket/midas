@@ -6,7 +6,6 @@ import Link from '@docusaurus/Link'
 import useBaseUrl from '@docusaurus/useBaseUrl'
 import BrowserOnly from '@docusaurus/BrowserOnly'
 import CodeBlock from '@theme/CodeBlock'
-/* eslint-disable @nx/enforce-module-boundaries */
 import { StorybookIcon, EmptyIcon } from '@site/src/components/icons'
 
 export default function Startpage() {
