@@ -96,7 +96,7 @@
     "typecheck": {
       "dependsOn": ["theme:style-dictionary-generate"],
       "inputs": [
-        "production",
+        "default",
         "^production",
         { "externalDependencies": ["@typescript/native"] }
       ]
