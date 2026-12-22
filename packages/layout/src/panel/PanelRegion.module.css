@@ -8,6 +8,8 @@
 }
 
 .push[data-open] {
+  /* Set on :root in Panel.module.css, which always loads along with this file */
+  /* stylelint-disable-next-line csstools/value-no-unknown-custom-properties */
   width: var(--panel-width);
 }
 
@@ -19,6 +21,8 @@
   }
 
   .push[data-open] {
+    /* Set on :root in Panel.module.css, like --panel-width */
+    /* stylelint-disable-next-line csstools/value-no-unknown-custom-properties */
     height: var(--panel-height-mobile);
     width: 100%;
   }

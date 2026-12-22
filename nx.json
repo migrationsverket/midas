@@ -194,11 +194,14 @@
       }
     },
     "stylelint": {
+      "dependsOn": ["theme:style-dictionary-generate"],
       "inputs": [
         "default",
         "{workspaceRoot}/.stylelintrc.json",
         "{workspaceRoot}/.stylelintignore",
-        "{workspaceRoot}/.prettierrc"
+        "{workspaceRoot}/.prettierrc",
+        "{workspaceRoot}/tools/stylelint/**/*",
+        { "dependentTasksOutputFiles": "**/variables.css" }
       ],
       "cache": true
     },
@@ -353,6 +356,9 @@
     },
     {
       "plugin": "./tools/visual-testing/src/plugin.ts"
+    },
+    {
+      "plugin": "./tools/stylelint/plugin.ts"
     }
   ],
   "analytics": false
