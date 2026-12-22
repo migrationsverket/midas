@@ -81,10 +81,6 @@ jobs:
       - name: Allow the browser sandbox
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
-      # The tests import the generated design tokens
-      - name: Generate theme tokens
-        run: npx nx run theme:style-dictionary-generate
-
       # Once, as the packages' test runs would race to download them
       - name: Download the browser and its driver
         run: node tools/test-browsers/src/install.ts

@@ -4,9 +4,13 @@
   "sourceRoot": "packages/theme/src",
   "projectType": "library",
   "tags": ["theme"],
+  "implicitDependencies": ["style-dictionary"],
   "targets": {
     "style-dictionary-generate": {
       "executor": "@midas-ds/style-dictionary:build-tokens",
+      "cache": true,
+      "inputs": ["{projectRoot}/tokens/**/*.json", "^production"],
+      "outputs": ["{projectRoot}/src/lib/style-dictionary-dist"],
       "options": {
         "source": ["{workspaceRoot}/{projectRoot}/tokens/**/*.json"],
         "buildPath": "{workspaceRoot}/{projectRoot}/src/lib/style-dictionary-dist/"
