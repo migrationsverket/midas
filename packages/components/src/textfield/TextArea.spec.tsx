@@ -129,3 +129,46 @@ describe('given a TextArea with rows', () => {
     ).toBe('5')
   })
 })
+
+// The touch styles need field-sizing, so these only run with a coarse pointer
+// in a browser that supports it, like the mobile-chrome profile
+const growsOnTouch =
+  window.matchMedia('(pointer: coarse)').matches &&
+  CSS.supports('field-sizing', 'content')
+
+describe('given a TextArea on a touch screen', () => {
+  const height = (element: Element) => element.getBoundingClientRect().height
+  const lines = (count: number) => new Array(count).fill('rad').join('\n')
+
+  it.runIf(growsOnTouch)(
+    'should grow past many rows with the text',
+    async () => {
+      const { getByRole } = await render(<Rows rows={15} />)
+      const textbox = getByRole('textbox')
+      const before = height(textbox.element())
+
+      await textbox.fill(lines(30))
+
+      await expect.poll(() => height(textbox.element())).toBeGreaterThan(before)
+    },
+  )
+
+  it.runIf(growsOnTouch)(
+    'should keep a height set by the consumer',
+    async () => {
+      const style = document.createElement('style')
+      style.textContent = '.consumer-height { height: 30rem }'
+      document.head.append(style)
+      const rem = parseFloat(
+        getComputedStyle(document.documentElement).fontSize,
+      )
+
+      const { getByRole } = await render(
+        <Primary className='consumer-height' />,
+      )
+
+      expect(height(getByRole('textbox').element())).toBe(30 * rem)
+      style.remove()
+    },
+  )
+})
