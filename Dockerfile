@@ -18,8 +18,8 @@ WORKDIR /app
 # Copy package files
 COPY --from=manifests /app ./
 
-# Install dependencies
-RUN npm ci
+# Install dependencies, without npm's audit, which takes longer than the install
+RUN npm ci --no-audit
 
 # Install Playwright browsers and system dependencies
 RUN npx playwright install --with-deps
