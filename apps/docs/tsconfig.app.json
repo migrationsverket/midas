@@ -1,7 +1,6 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "noEmit": true,
     "allowJs": true,
     "lib": ["DOM", "dom.iterable"],
     "noImplicitAny": false,
@@ -15,6 +14,18 @@
   "include": ["**/*"],
   "exclude": ["**/*.test.*", "**/*.spec.*", "eslint.config.mjs", "out-tsc"],
   "references": [
+    {
+      "path": "../../packages/table-styles/tsconfig.lib.json"
+    },
+    {
+      "path": "../../tools/test-utils/tsconfig.lib.json"
+    },
+    {
+      "path": "../../packages/select-styles/tsconfig.lib.json"
+    },
+    {
+      "path": "../../packages/datepicker-styles/tsconfig.lib.json"
+    },
     {
       "path": "../../packages/layout/tsconfig.lib.json"
     },

@@ -204,6 +204,7 @@ describe('getPlaygroundProps', () => {
   const Plus = () => null
   const icon: Control = {
     name: 'icon',
+    label: 'icon',
     kind: 'toggle',
     option: 'Plus',
     named: { Plus },
@@ -211,6 +212,7 @@ describe('getPlaygroundProps', () => {
   }
   const iconPlacement: Control = {
     name: 'iconPlacement',
+    label: 'iconPlacement',
     kind: 'enum',
     options: ['left', 'right'],
     showWhen: 'icon',
@@ -242,11 +244,13 @@ describe('getPlaygroundProps', () => {
   it('should leave out a prop whose showWhen prop is false, and disable its control', () => {
     const isInvalid: Control = {
       name: 'isInvalid',
+      label: 'isInvalid',
       kind: 'boolean',
       defaultValue: false,
     }
     const errorMessage: Control = {
       name: 'errorMessage',
+      label: 'errorMessage',
       kind: 'text',
       showWhen: 'isInvalid',
     }
@@ -260,11 +264,13 @@ describe('getPlaygroundProps', () => {
   it('should enable a control only for the given values of another prop', () => {
     const status: Control = {
       name: 'status',
+      label: 'status',
       kind: 'enum',
       options: ['idle', 'error'],
     }
     const errorMessage: Control = {
       name: 'errorMessage',
+      label: 'errorMessage',
       kind: 'text',
       showWhen: { status: ['error'] },
     }
@@ -294,7 +300,7 @@ describe('getPlaygroundProps', () => {
 })
 
 describe('elementToCode', () => {
-  const Item: FC<{ id: string; children: string }> = () => null
+  const Item: FC<{ id: string; children?: string }> = () => null
   Item.displayName = 'Item'
 
   it('should render a component without props', () => {
