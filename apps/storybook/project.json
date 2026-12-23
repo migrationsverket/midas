@@ -41,12 +41,6 @@
         "output-dir": "../../dist/docs/storybook"
       }
     },
-    "test": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "echo 'not implemented'"
-      }
-    },
     "a11y": {
       "options": {
         "config": "vitest.config.mts",
