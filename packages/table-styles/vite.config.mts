@@ -3,7 +3,10 @@ import type { UserConfig } from 'vite'
 import dts from 'unplugin-dts/vite'
 import { libInjectCss } from 'vite-plugin-lib-inject-css'
 import { viteStaticCopy } from 'vite-plugin-static-copy'
-import { externalsFrom } from '@midas-ds/dependency-policy/externals'
+import {
+  externalsFrom,
+  noBundledDependencies,
+} from '@midas-ds/dependency-policy/externals'
 import manifest from './package.json' with { type: 'json' }
 
 export default {
@@ -36,6 +39,7 @@ export default {
         { src: 'package.json', dest: '.' },
       ],
     }),
+    noBundledDependencies(),
   ],
   build: {
     outDir: '../../dist/packages/table-styles',

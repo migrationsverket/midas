@@ -7,5 +7,10 @@
     "outDir": "out-tsc/lib"
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["**/*.spec.*", "**/*.test.*"]
+  "exclude": ["**/*.spec.*", "**/*.test.*"],
+  "references": [
+    {
+      "path": "../../tools/dependency-policy"
+    }
+  ]
 }

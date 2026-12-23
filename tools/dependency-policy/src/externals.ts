@@ -1,3 +1,5 @@
+import { isAbsolute, relative } from 'node:path'
+import type { Plugin } from 'vite'
 import type { Manifest } from './policy'
 
 /**
@@ -19,4 +21,26 @@ export function externalsFrom(manifest: Manifest) {
 
   return (id: string) =>
     names.some(name => id === name || id.startsWith(`${name}/`))
+}
+
+/**
+ * Fails the build if the package would bundle code from outside itself, such
+ * as an undeclared dependency or another project's source
+ */
+export function noBundledDependencies(): Plugin {
+  return {
+    name: 'midas:no-bundled-dependencies',
+    moduleParsed({ id, importedIds, dynamicallyImportedIds }) {
+      const { root } = this.environment.config
+      const bundled = [...importedIds, ...dynamicallyImportedIds].find(
+        imported => isAbsolute(imported) && !imported.startsWith(`${root}/`),
+      )
+
+      if (bundled) {
+        this.error(
+          `${relative(root, id)} would bundle ${relative(root, bundled)}. Declare its package in package.json so it stays an import`,
+        )
+      }
+    },
+  }
 }
