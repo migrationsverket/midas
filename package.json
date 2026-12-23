@@ -121,7 +121,7 @@
     "rollup-plugin-preserve-use-client": "^3.0.1",
     "semver": "^7.8.5",
     "storybook": "^10.6.5",
-    "style-dictionary": "^5.4.4",
+    "style-dictionary": "^5.8.1",
     "stylelint": "^17.14.0",
     "stylelint-config-css-modules": "^4.6.0",
     "stylelint-config-recommended": "^18.0.0",
@@ -142,7 +142,7 @@
     "vite-plugin-static-copy": "^4.1.1",
     "vitest": "^5.0.5",
     "vitest-browser-react": "^2.0.2",
-    "webdriverio": "^9.33.1"
+    "webdriverio": "^10.2.0"
   },
   "engines": {
     "node": ">=24.0"
