@@ -279,7 +279,8 @@
       "options": {
         "testTargetName": "test",
         "testMode": "watch"
-      }
+      },
+      "exclude": ["apps/storybook/**/*"]
     },
     {
       "plugin": "@nx/playwright/plugin",
