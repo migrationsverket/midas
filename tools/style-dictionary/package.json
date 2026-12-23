@@ -7,7 +7,7 @@
   "types": "./src/index.d.ts",
   "dependencies": {
     "@nx/devkit": "24.0.4",
-    "style-dictionary": "^5.4.4",
+    "style-dictionary": "^5.8.1",
     "tslib": "^2.3.0"
   },
   "executors": "./executors.json"
