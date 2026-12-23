@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_midas_ds_docs=self.webpackChunk_midas_ds_docs||[]).push([["3220"],{1912(e){e.exports=JSON.parse('{"blogBasePath":"/pr-preview/pr-1601/release-notes","blogTitle":"Blog","authorsListPath":"/pr-preview/pr-1601/release-notes/authors"}')}}]);
